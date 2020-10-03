@@ -1,5 +1,6 @@
 /* Ionic Variables and Theming. For more info, please see:
 http://ionicframework.com/docs/theming/ */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa&display=swap');
 
 /** Ionic CSS Variables **/
 :root {
@@ -74,6 +75,8 @@ http://ionicframework.com/docs/theming/ */
   --ion-color-light-contrast-rgb: 0, 0, 0;
   --ion-color-light-shade: #d7d8da;
   --ion-color-light-tint: #f5f6f9;
+
+  --ion-font-family: 'Comfortaa', cursive;
 }
 
 @media (prefers-color-scheme: dark) {
