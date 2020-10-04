@@ -40,7 +40,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </IonList>
                 {/* TODO: add some top margin here */}
                 <div className="location-background">
-                    <IonButton fill="clear" size="large" >
+                    <IonButton fill="clear" size="large" href="/new-soundwalk" >
                         {/* onClick={e => playValue ? setPlayValue(false) : setPlayValue(true)} */}
                         <IonIcon icon={addCircleOutline} slot="icon-only"></IonIcon>
                     </IonButton>

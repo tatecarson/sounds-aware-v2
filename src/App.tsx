@@ -15,6 +15,7 @@ import Home from './pages/Home';
 import Discover from './pages/Discover';
 import Create from './pages/Create';
 import Play from './pages/Play';
+import NewSoundwalk from './pages/NewSoundwalk';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -46,6 +47,7 @@ const App: React.FC = () => (
           <Route path="/discover" component={Discover} exact={true} />
           <Route path="/create" component={Create} />
           <Route path="/play" component={Play} />
+          <Route path="/new-soundwalk" component={NewSoundwalk} />
 
           <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
         </IonRouterOutlet>

@@ -9,6 +9,12 @@ import './Map.css';
 
 interface MapProps {
     height: string;
+    showModal?: boolean;
+    setShowModal?: any;
+    showMySoundwalks: boolean;
+    setShowMySoundwalks: any;
+    showStoppingPlace: boolean;
+    setShowStoppingPlace: any;
 }
 
 const Map = ReactMapboxGl({
@@ -17,12 +23,7 @@ const Map = ReactMapboxGl({
 });
 
 
-const CreateSoundwalkMap: React.FC<MapProps> = ({ height }) => {
-
-    const [showModal, setShowModal] = useState(false);
-    const [showStoppingPlace, setShowStoppingPlace] = useState(false);
-    const [showMySoundwalks, setShowMySoundwalks] = useState(false);
-
+const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const lineLayout = {
         'line-cap': 'round' as 'round',
         'line-join': 'round' as 'round'
@@ -35,23 +36,21 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height }) => {
 
     const route = [[-91.163, 30.414], [-91.161, 30.414]]
 
-    let drawerContent;
-
     const onClickMarker = () => {
         setShowModal(true);
-        // setShowStoppingPlace(true);
-        // setShowMySoundwalks(false);
-        drawerContent = <StoppingPlace
-            onDismissModal={() => setShowModal(false)}
-        />
+        setShowStoppingPlace(true);
+        setShowMySoundwalks(false);
+        console.log('clicking on marker')
     }
 
-    const onClickMap = () => {
-        setShowModal(true);
-        drawerContent = <MySoundwalks onDismissModal={() => setShowModal(false)}></MySoundwalks>;
-
-        // setShowMySoundwalks(true);
-        // setShowStoppingPlace(false);
+    const renderDrawerContent = () => {
+        if (showStoppingPlace) {
+            return <StoppingPlace
+                onDismissModal={() => setShowModal(false)}
+            />
+        } else if (showMySoundwalks) {
+            return <MySoundwalks onDismissModal={() => setShowModal(false)}></MySoundwalks>;
+        }
     }
 
     return (
@@ -65,7 +64,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height }) => {
                     height: height
                 }}
                 onStyleLoad={(map) => map.resize()}
-                onClick={onClickMap}
+            // onClick={onClickMap}
             >
                 <Layer type="line" layout={lineLayout} paint={linePaint}>
                     <Feature coordinates={route} />
@@ -82,14 +81,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height }) => {
                 onClose={() => setShowModal(false)}
                 anchor={ANCHOR.bottom}
             >
-                {drawerContent
-                    // showMySoundwalks ?
-                    //     <MySoundwalks onDismissModal={() => setShowModal(false)}></MySoundwalks> :
-                    //     <StoppingPlace
-                    //         onDismissModal={() => setShowModal(false)}
-                    //     />
-                }
-
+                {renderDrawerContent()}
             </Drawer>
         </>
     );
