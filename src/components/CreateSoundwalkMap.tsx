@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput } from '@ionic/react';
 
 // FIXME: need some padding after the input
@@ -19,9 +19,12 @@ const NewSoundwalk: React.FC = () => {
                     <IonItem>
                         <IonInput placeholder="name" ></IonInput>
                     </IonItem>
-                    <IonButton expand="block" fill="outline">Next</IonButton>
 
-                    <IonButton expand="block" fill="outline">Cancel</IonButton>
+                    {/* goes back to create but filled in with a new blank soundwalk */}
+                    <IonButton expand="block" fill="outline" href="create">Next</IonButton>
+
+                    {/* goes back to whaterver was there before */}
+                    <IonButton expand="block" fill="outline" href="create">Cancel</IonButton>
 
                 </div>
 

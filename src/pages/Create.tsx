@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonHeader, IonToolbar, IonButton, IonButtons } from '@ionic/react';
-import { create } from 'ionicons/icons';
+import { IonContent, IonPage, IonFab, IonFabButton, IonIcon } from '@ionic/react';
+import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 
 const Create: React.FC = () => {
@@ -16,18 +16,16 @@ const Create: React.FC = () => {
 
   return (
     <IonPage>
-      <IonContent fullscreen>
-        <IonHeader>
-          <IonToolbar>
-            <IonButtons slot="end">
-              {/* TODO: when clicked it adds a stopping whereever user is*/}
-              <IonButton fill="outline">+ New stopping place</IonButton>
-            </IonButtons>
+      <IonContent>
 
-          </IonToolbar>
-        </IonHeader>
+
+        {/* DO THIS NEXXTTTTT */}
+        {/* TODO: when clicked it adds a stopping wherever user is with the survey */}
         <IonFab vertical="top" horizontal="start" slot="fixed">
           <IonFabButton onClick={onClickEdit} ><IonIcon icon={create} /></IonFabButton>
+        </IonFab>
+        <IonFab vertical="top" horizontal="end" slot="fixed">
+          <IonFabButton href="/new-stopping-place" ><IonIcon icon={addCircle} /></IonFabButton>
         </IonFab>
 
         <CreateSoundwalkMap
