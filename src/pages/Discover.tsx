@@ -3,7 +3,7 @@ import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/rea
 import NearbySoundwalks from '../components/NearbySoundwalks';
 import AllSoundwalks from '../components/AllSoundwalks';
 
-import './Tab2.css';
+// import './Tab2.css';
 
 const Discover: React.FC = () => {
   return (
@@ -21,7 +21,7 @@ const Discover: React.FC = () => {
         </IonHeader>
 
         {/* Nearby */}
-        <NearbySoundwalks name={'hi'}/>
+        <NearbySoundwalks name={'hi'} />
         {/* BrowseAll */}
         <AllSoundwalks name={'placeholder'}></AllSoundwalks>
       </IonContent>
