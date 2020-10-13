@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "dependencies": {
+    "3box": "^1.22.2",
     "@capacitor/core": "2.4.0",
     "@ionic/react": "^5.0.7",
     "@ionic/react-router": "^5.0.7",
@@ -38,7 +39,8 @@
     "survey-react": "^1.8.6",
     "surveyjs-widgets": "^1.8.6",
     "swiper": "^6.2.0",
-    "typescript": "3.8.3"
+    "typescript": "3.8.3",
+    "use-async-effect": "^2.2.2"
   },
   "scripts": {
     "start": "react-scripts start",
