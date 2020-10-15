@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Context from "./services/appContext";
 import { Redirect, Route } from 'react-router-dom';
 import {
   IonApp,
@@ -7,11 +8,12 @@ import {
   IonRouterOutlet,
   IonTabBar,
   IonTabButton,
-  IonTabs
+  IonTabs,
+  IonModal, IonButton,
 } from '@ionic/react';
 
 import { IonReactRouter } from '@ionic/react-router';
-import { searchOutline, walkOutline, home, logIn } from 'ionicons/icons';
+import { searchOutline, walkOutline, home } from 'ionicons/icons';
 import Home from './pages/Home';
 import Discover from './pages/Discover';
 import Create from './pages/Create';
@@ -19,7 +21,12 @@ import Play from './pages/Play';
 import NewSoundwalk from './pages/NewSoundwalk';
 import NewStoppingPlace from './pages/NewStoppingPlace';
 
-
+import { initialState } from "./types/app";
+import appReducer from "./services/appReducer";
+import useAsyncEffect from "use-async-effect";
+import { initApp } from "./services/blogActions";
+import { login } from "./services/userActions";
+import { WALLET_TYPE } from "./types/app";
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -41,40 +48,72 @@ import '@ionic/react/css/display.css';
 import './theme/variables.css';
 
 const App: React.FC = () => {
+  // TODO: only init app if not already logged in 
+
+  const [state, dispatch] = React.useReducer(appReducer, initialState);
+  const [showModal, setShowModal] = useState(true);
+
+  useAsyncEffect(async () => {
+    console.time("finish initApp()");
+    await initApp({ state, dispatch })();
+    console.timeLog("finish initApp()");
+    // setLoading(false);
+  }, []);
+
+  // FIXME: how to stay logged in on page refreshes?
+  const handleLogin = async (wallet: WALLET_TYPE) => {
+    try {
+      // toggleModalOpen();
+      await login({ state, dispatch })(wallet);
+      console.log(state.user.walletAddress)
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   // TODO: render tabs for all routes except Play
   return (
-    <IonApp>
-      <IonReactRouter>
-        <IonTabs>
-          <IonRouterOutlet>
-            <Route path="/home" component={Home} exact={true} />
-            <Route path="/discover" component={Discover} exact={true} />
-            <Route path="/create" component={Create} />
-            <Route path="/play" component={Play} />
-            <Route path="/new-soundwalk" component={NewSoundwalk} />
-            <Route path="/new-stopping-place" component={NewStoppingPlace} />
+    <Context.Provider value={{ state, dispatch }}>
+      <IonApp>
+        <IonModal isOpen={showModal} swipeToClose={true}>
 
-            <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
-          </IonRouterOutlet>
-          <IonTabBar slot="bottom">
-            <IonTabButton tab="home" href="/home" >
-              <IonIcon icon={home} />
-              <IonLabel>Home</IonLabel>
-            </IonTabButton>
-            <IonTabButton tab="discover" href="/discover">
-              <IonIcon icon={searchOutline} />
-              <IonLabel>Discover</IonLabel>
-            </IonTabButton>
-            <IonTabButton tab="create" href="/create">
-              <IonIcon icon={walkOutline} />
-              <IonLabel>Create</IonLabel>
-            </IonTabButton>
-          </IonTabBar>
-        </IonTabs>
-      </IonReactRouter>
+          {/* <p>This is modal content</p> */}
+          <IonButton onClick={() => handleLogin('web3')}>Login</IonButton>
+          <IonButton onClick={() => setShowModal(false)}>Cancel</IonButton>
+        </IonModal>
+        <IonReactRouter>
+          <IonTabs>
+            <IonRouterOutlet>
+              <Route path="/home" component={Home} exact={true} />
+              <Route path="/discover" component={Discover} exact={true} />
+              <Route path="/create" component={Create} />
+              <Route path="/play" component={Play} />
+              <Route path="/new-soundwalk" component={NewSoundwalk} />
+              <Route path="/new-stopping-place" component={NewStoppingPlace} />
 
-    </IonApp>
+              <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
+            </IonRouterOutlet>
+
+            <IonTabBar slot="bottom">
+              <IonTabButton tab="home" href="/home" >
+                <IonIcon icon={home} />
+                <IonLabel>Home</IonLabel>
+              </IonTabButton>
+              <IonTabButton tab="discover" href="/discover">
+                <IonIcon icon={searchOutline} />
+                <IonLabel>Discover</IonLabel>
+              </IonTabButton>
+              <IonTabButton tab="create" href="/create">
+                <IonIcon icon={walkOutline} />
+                <IonLabel>Create</IonLabel>
+              </IonTabButton>
+            </IonTabBar>
+          </IonTabs>
+        </IonReactRouter>
+
+      </IonApp>
+    </Context.Provider>
+
   )
 }
 

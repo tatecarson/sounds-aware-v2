@@ -53,11 +53,10 @@ export const login = ({ state, dispatch }: AppContext) => async (
             provider,
         });
         const space = await box.openSpace(spaceName);
-        console.timeLog("finish open space ");
+        console.timeLog("finish open space");
         console.time("finish space sync");
         await space.syncDone;
         console.timeLog("finish space sync");
-        console.log(`Space: ${spaceName}`)
 
         console.log("join thread", threadAddress);
         console.time("finish open thread");
@@ -100,10 +99,21 @@ export const login = ({ state, dispatch }: AppContext) => async (
             },
         });
         console.timeLog("finish login");
+        console.log('user: ', user)
         return user as User;
     } catch (error) {
         console.error(error);
-        // await logout({ state, dispatch })();
+        await logout({ state, dispatch })();
         return { loggedIn: false, loading: false, walletAddress: "" };
     }
+};
+
+export const logout = ({ state, dispatch }: AppContext) => async () => {
+    dispatch({ type: UPDATE_AUTH });
+    const { box } = state;
+    if ((window as any).walletConnect) {
+        window.walletConnect.close();
+    }
+    await box.logout();
+    dispatch({ type: LOG_OUT });
 };

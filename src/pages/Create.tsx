@@ -1,17 +1,32 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonFab, IonFabButton, IonIcon } from '@ionic/react';
+import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader } from '@ionic/react';
 import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
+import ProfileHover from 'profile-hover';
+import { getSurvey } from '../services/blogActions'
+import appContext from "../services/appContext";
 
 const Create: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
+  const { state, dispatch } = React.useContext(appContext);
 
   const onClickEdit = () => {
     setShowModal(true);
     setShowMySoundwalks(true);
     setShowStoppingPlace(false);
+  }
+
+  // FIXME: not admin user error
+  const handleSurvey = async () => {
+    try {
+      console.log("state: ", state)
+      const survey = getSurvey({ state, dispatch })()
+      console.log(survey)
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -25,9 +40,16 @@ const Create: React.FC = () => {
           <IonFabButton onClick={onClickEdit} ><IonIcon icon={create} /></IonFabButton>
         </IonFab>
         <IonFab vertical="top" horizontal="end" slot="fixed">
-          <IonFabButton href="/new-stopping-place" ><IonIcon icon={addCircle} /></IonFabButton>
+          <IonFabButton routerLink="/new-stopping-place" ><IonIcon icon={addCircle} /></IonFabButton>
         </IonFab>
-
+        <IonHeader collapse="condense">
+          <IonToolbar>
+            {/* <IonTitle size="large">Survey</IonTitle>
+                         */}
+            <IonButton onClick={handleSurvey}>Hello</IonButton>
+            <ProfileHover address={state.user.walletAddress}></ProfileHover>
+          </IonToolbar>
+        </IonHeader>
         <CreateSoundwalkMap
           height="100vh"
           showModal={showModal}

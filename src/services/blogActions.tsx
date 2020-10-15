@@ -1,6 +1,6 @@
 import Box from "3box";
-import { AppContext, ConfigFile, AppState } from '../types/app'
-import { SET_CONFIG } from '../types/actions'
+import { AppContext, ConfigFile, AppState, BlogPost } from '../types/app'
+import { SET_CONFIG, ADD_POST } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -17,9 +17,48 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
         //   theme,
         box,
     };
-    // console.log(new)
+
     dispatch({
         type: SET_CONFIG,
         value: newState,
     });
+};
+
+const msToSec = (a: number) => (a - (a % 1000)) / 1000;
+
+export const addSurvey = ({ state, dispatch }: AppContext) => async () => {
+    const {
+        space,
+        user: { isAdmin },
+    } = state;
+    console.log(state)
+    const timestamp = msToSec(new Date().getTime());
+
+    if (!space) {
+        throw new Error("No space found. Must authenticate");
+    }
+    if (!isAdmin) {
+        throw new Error("Not admin user");
+    }
+
+    await space.private.set("drafts", JSON.stringify({ "countries": "American Samoa" }));
+};
+
+export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
+    const {
+        space,
+        user: { isAdmin },
+    } = state;
+    console.log(state)
+    const timestamp = msToSec(new Date().getTime());
+
+    if (!space) {
+        throw new Error("No space found. Must authenticate");
+    }
+    // if (!isAdmin) {
+    //     throw new Error("Not admin user");
+    // }
+
+    const draft = await space.private.get("drafts");
+    console.log(JSON.parse(draft))
 };

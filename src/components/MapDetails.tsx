@@ -3,7 +3,6 @@
 import React from 'react';
 import { IonCard, IonCardContent } from '@ionic/react'
 import ReactMapboxGl from 'react-mapbox-gl';
-
 import Username from './Username'
 
 interface ContainerProps {
@@ -21,7 +20,7 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom }) => {
 
     return (
         <>
-            <IonCard button={true} href="/play">
+            <IonCard button={true} routerLink="/play">
                 <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
