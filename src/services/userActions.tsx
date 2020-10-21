@@ -20,14 +20,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
             window.alert(web3Alert);
             throw new Error("Local storage is not enabled to use 3Box profiles");
         }
-        // else if (walletConnect) {
-        //     if (windowObj.walletConnect) {
-        //         windowObj.walletConnect.close();
-        //     }
-        //     windowObj.walletConnect = new WalletConnect({
-        //         infuraId: process.env.REACT_APP_INFURA_KEY,
-        //     });
-        // } 
         else if (
             typeof window.ethereum === "undefined" &&
             (typeof window.web3 === "undefined" ||
@@ -99,7 +91,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
             },
         });
         console.timeLog("finish login");
-        console.log('user: ', user)
         return user as User;
     } catch (error) {
         console.error(error);

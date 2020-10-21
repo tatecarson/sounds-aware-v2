@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Context from "./services/appContext";
 import { Redirect, Route } from 'react-router-dom';
 import {
@@ -10,6 +10,7 @@ import {
   IonTabButton,
   IonTabs,
   IonModal, IonButton,
+  IonLoading
 } from '@ionic/react';
 
 import { IonReactRouter } from '@ionic/react-router';
@@ -51,13 +52,14 @@ const App: React.FC = () => {
   // TODO: only init app if not already logged in 
 
   const [state, dispatch] = React.useReducer(appReducer, initialState);
-  const [showModal, setShowModal] = useState(true);
+  const [loading, setLoading] = React.useState<boolean>(true);
+  const [showModal, setShowModal] = useState(false);
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");
     await initApp({ state, dispatch })();
     console.timeLog("finish initApp()");
-    // setLoading(false);
+    setLoading(false);
   }, []);
 
   // FIXME: how to stay logged in on page refreshes?
@@ -65,7 +67,6 @@ const App: React.FC = () => {
     try {
       // toggleModalOpen();
       await login({ state, dispatch })(wallet);
-      console.log(state.user.walletAddress)
     } catch (error) {
       console.error(error);
     }
@@ -74,44 +75,57 @@ const App: React.FC = () => {
   // TODO: render tabs for all routes except Play
   return (
     <Context.Provider value={{ state, dispatch }}>
-      <IonApp>
-        <IonModal isOpen={showModal} swipeToClose={true}>
+      {
+        loading ? (
+          <IonLoading
+            cssClass='my-custom-class'
+            isOpen={loading}
+            onDidDismiss={() => setLoading(false)}
+            message={'Please wait...'}
+            duration={5000}
+          />
+        ) : (
+            <IonApp>
+              <IonModal isOpen={showModal} swipeToClose={true}>
 
-          {/* <p>This is modal content</p> */}
-          <IonButton onClick={() => handleLogin('web3')}>Login</IonButton>
-          <IonButton onClick={() => setShowModal(false)}>Cancel</IonButton>
-        </IonModal>
-        <IonReactRouter>
-          <IonTabs>
-            <IonRouterOutlet>
-              <Route path="/home" component={Home} exact={true} />
-              <Route path="/discover" component={Discover} exact={true} />
-              <Route path="/create" component={Create} />
-              <Route path="/play" component={Play} />
-              <Route path="/new-soundwalk" component={NewSoundwalk} />
-              <Route path="/new-stopping-place" component={NewStoppingPlace} />
+                {/* <p>This is modal content</p> */}
+                <IonButton onClick={() => handleLogin('web3')}>Login</IonButton>
+                <IonButton onClick={() => setShowModal(false)}>Cancel</IonButton>
+              </IonModal>
+              <IonReactRouter>
+                <IonTabs>
+                  <IonRouterOutlet>
+                    <Route path="/home" component={Home} exact={true} />
+                    <Route path="/discover" component={Discover} exact={true} />
+                    <Route path="/create" component={Create} />
+                    <Route path="/play" component={Play} />
+                    <Route path="/new-soundwalk" component={NewSoundwalk} />
+                    <Route path="/new-stopping-place" component={NewStoppingPlace} />
 
-              <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
-            </IonRouterOutlet>
+                    <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
+                  </IonRouterOutlet>
 
-            <IonTabBar slot="bottom">
-              <IonTabButton tab="home" href="/home" >
-                <IonIcon icon={home} />
-                <IonLabel>Home</IonLabel>
-              </IonTabButton>
-              <IonTabButton tab="discover" href="/discover">
-                <IonIcon icon={searchOutline} />
-                <IonLabel>Discover</IonLabel>
-              </IonTabButton>
-              <IonTabButton tab="create" href="/create">
-                <IonIcon icon={walkOutline} />
-                <IonLabel>Create</IonLabel>
-              </IonTabButton>
-            </IonTabBar>
-          </IonTabs>
-        </IonReactRouter>
+                  <IonTabBar slot="bottom">
+                    <IonTabButton tab="home" href="/home" >
+                      <IonIcon icon={home} />
+                      <IonLabel>Home</IonLabel>
+                    </IonTabButton>
+                    <IonTabButton tab="discover" href="/discover">
+                      <IonIcon icon={searchOutline} />
+                      <IonLabel>Discover</IonLabel>
+                    </IonTabButton>
+                    <IonTabButton tab="create" href="/create">
+                      <IonIcon icon={walkOutline} />
+                      <IonLabel>Create</IonLabel>
+                    </IonTabButton>
+                  </IonTabBar>
+                </IonTabs>
+              </IonReactRouter>
 
-      </IonApp>
+            </IonApp>
+          )
+      }
+
     </Context.Provider>
 
   )

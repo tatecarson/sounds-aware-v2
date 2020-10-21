@@ -3,6 +3,8 @@ import { AppContext, ConfigFile, AppState, BlogPost } from '../types/app'
 import { SET_CONFIG, ADD_POST } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
+    console.log("initApp -> dispatch", dispatch)
+    console.log("initApp -> state", state)
     const boxPromise = Box.create();
     const configPromise: Promise<ConfigFile> = fetch(
         `${process.env.PUBLIC_URL}/config.json`
@@ -17,6 +19,7 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
         //   theme,
         box,
     };
+    console.log("initApp -> newState", newState)
 
     dispatch({
         type: SET_CONFIG,
