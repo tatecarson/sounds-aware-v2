@@ -3,7 +3,7 @@ import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolb
 import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import ProfileHover from 'profile-hover';
-import { getSurvey } from '../services/blogActions'
+import { getSurvey } from '../services/walkActions'
 import appContext from "../services/appContext";
 
 const Create: React.FC = () => {
@@ -18,11 +18,10 @@ const Create: React.FC = () => {
     setShowStoppingPlace(false);
   }
 
-  // FIXME: not admin user error
   const handleSurvey = async () => {
     try {
-      console.log("state: ", state)
-      const survey = getSurvey({ state, dispatch })()
+      // console.log("state: ", state)
+      const survey = await getSurvey({ state, dispatch })()
       console.log(survey)
     } catch (error) {
       console.error(error);
@@ -44,8 +43,6 @@ const Create: React.FC = () => {
         </IonFab>
         <IonHeader collapse="condense">
           <IonToolbar>
-            {/* <IonTitle size="large">Survey</IonTitle>
-                         */}
             <IonButton onClick={handleSurvey}>Hello</IonButton>
             <ProfileHover address={state.user.walletAddress}></ProfileHover>
           </IonToolbar>

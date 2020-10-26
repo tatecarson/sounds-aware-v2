@@ -25,7 +25,7 @@ import NewStoppingPlace from './pages/NewStoppingPlace';
 import { initialState } from "./types/app";
 import appReducer from "./services/appReducer";
 import useAsyncEffect from "use-async-effect";
-import { initApp } from "./services/blogActions";
+import { initApp } from "./services/walkActions";
 import { login } from "./services/userActions";
 import { WALLET_TYPE } from "./types/app";
 
@@ -49,8 +49,6 @@ import '@ionic/react/css/display.css';
 import './theme/variables.css';
 
 const App: React.FC = () => {
-  // TODO: only init app if not already logged in 
-
   const [state, dispatch] = React.useReducer(appReducer, initialState);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
@@ -62,7 +60,8 @@ const App: React.FC = () => {
     setLoading(false);
   }, []);
 
-  // FIXME: how to stay logged in on page refreshes?
+  // FIXME: getting a strange error that might be an issue later 
+  // Uncaught TypeError: Cannot set property message of  which has only a getter
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
       // toggleModalOpen();
@@ -75,6 +74,7 @@ const App: React.FC = () => {
   // TODO: render tabs for all routes except Play
   return (
     <Context.Provider value={{ state, dispatch }}>
+
       {
         loading ? (
           <IonLoading
@@ -87,8 +87,6 @@ const App: React.FC = () => {
         ) : (
             <IonApp>
               <IonModal isOpen={showModal} swipeToClose={true}>
-
-                {/* <p>This is modal content</p> */}
                 <IonButton onClick={() => handleLogin('web3')}>Login</IonButton>
                 <IonButton onClick={() => setShowModal(false)}>Cancel</IonButton>
               </IonModal>

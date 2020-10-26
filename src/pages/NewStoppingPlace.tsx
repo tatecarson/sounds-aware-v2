@@ -1,32 +1,22 @@
 import React from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle, IonButton } from '@ionic/react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
+import { AppContext } from '../types/app'
+import appContext from "../services/appContext";
+
 import * as Survey from "survey-react";
 import * as widgets from "surveyjs-widgets"
 import { json } from "../data/survey_json";
-
 import "survey-react/survey.css";
 import "./NewStoppingPlace.css"
-import { addSurvey } from '../services/blogActions';
-import { initialState } from "../types/app";
-import appReducer from "../services/appReducer";
+import { addSurvey } from '../services/walkActions';
 
 Survey.StylesManager.applyTheme("stone");
 widgets.microphone(Survey);
 
-// function sendDataToServer(survey: any) {
-//     //send Ajax request to your web server.
-//     alert("The results are:" + JSON.stringify(survey.data));
-// }
-
 
 const NewStoppingPlace: React.FC = () => {
+    const { state, dispatch } = React.useContext(appContext);
 
-    // const {
-    //     space,
-    //     user: { isAdmin },
-    // } = state;
-
-    // console.log("state at newstoppingplace: " + space)
     return (
         <IonPage>
 
@@ -37,10 +27,11 @@ const NewStoppingPlace: React.FC = () => {
                     </IonToolbar>
                 </IonHeader>
 
-                <Survey.Survey json={json} onComplete={addSurvey} />
+                {/* TODO: actually add the survey to the thread/space */}
+                {/* ALSO add to the state?? */}
+                <Survey.Survey json={json} onComplete={addSurvey({ state, dispatch })} />
                 <div className="ion-padding">
 
-                    {/* <IonButton expand="block" fill="outline" onClick={addSurvey}>Submit</IonButton> */}
 
                 </div>
 

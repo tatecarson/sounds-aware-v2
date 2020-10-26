@@ -23,6 +23,7 @@
     "@types/styletron-standard": "^2.0.1",
     "baseui": "^9.99.0",
     "dotenv": "^8.2.0",
+    "front-matter": "^4.0.2",
     "ionicons": "^5.0.0",
     "mapbox-gl": "^1.12.0",
     "node-sass": "^4.14.1",
