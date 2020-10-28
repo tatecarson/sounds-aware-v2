@@ -8,7 +8,6 @@ interface OwnProps {
     onDismissModal: () => void;
 }
 
-
 type SessionListFilterProps = OwnProps
 
 const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
@@ -40,7 +39,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </IonList>
                 {/* TODO: add some top margin here */}
                 <div className="location-background">
-                    <IonButton fill="clear" size="large" href="/new-soundwalk" >
+                    <IonButton fill="clear" size="large" onClick={onDismissModal} routerLink="/new-soundwalk" >
                         {/* onClick={e => playValue ? setPlayValue(false) : setPlayValue(true)} */}
                         <IonIcon icon={addCircleOutline} slot="icon-only"></IonIcon>
                     </IonButton>

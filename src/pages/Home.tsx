@@ -13,8 +13,6 @@ const Home: React.FC = () => {
 
   useAsyncEffect(async () => {
     console.time('start login')
-    // is this actually working? 
-    // FIXME: I don't think it's getting the state from the context 
     await handleLogin('web3');
     console.timeLog("finish login")
     // setLoading(false);

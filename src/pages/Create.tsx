@@ -22,7 +22,8 @@ const Create: React.FC = () => {
     try {
       // console.log("state: ", state)
       const survey = await getSurvey({ state, dispatch })()
-      console.log(survey)
+      console.log("handleSurvey -> survey", survey)
+
     } catch (error) {
       console.error(error);
     }

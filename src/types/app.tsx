@@ -41,6 +41,7 @@ export interface AppState {
     thread: any;
     user: User;
     posts?: BlogPost[];
+    soundwalks?: any;
     // theme: Theme;
     domain: string;
     title: string;
@@ -89,6 +90,7 @@ export const initialState: AppState = {
         loading: false,
     },
     posts: undefined,
+    soundwalks: undefined,
     // theme: defaultTheme,
     domain: "",
     title: "",

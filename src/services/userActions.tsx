@@ -50,9 +50,9 @@ export const login = ({ state, dispatch }: AppContext) => async (
         await space.syncDone;
         console.timeLog("finish space sync");
 
+        // TODO: eventually get rid of this thread but not yet because it has a lot attached to it
         console.log("join thread", threadAddress);
         console.time("finish open thread");
-        // const thread = await space.joinThreadByAddress(threadAddress);
         const thread = await space.joinThread('soundwalks_list', {
             firstModerator: walletAddress
         })

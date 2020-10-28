@@ -5,6 +5,7 @@ export const UPDATE_AUTH = "UPDATE_AUTH";
 export const LOG_IN = "LOG_IN";
 export const LOG_OUT = "LOG_OUT";
 export const ADD_POST = "ADD_POST";
+export const ADD_SOUNDWALK = "ADD_SOUNDWALK";
 export const SET_POSTS = "SET_POSTS";
 export const DELETE_POST = "DELETE_POST";
 export const SET_MODERATORS = "SET_MODERATORS";
@@ -16,6 +17,7 @@ export type ActionTypes =
     | typeof LOG_IN
     | typeof LOG_OUT
     | typeof ADD_POST
+    | typeof ADD_SOUNDWALK
     | typeof SET_POSTS
     | typeof DELETE_POST
     | typeof SET_MODERATORS

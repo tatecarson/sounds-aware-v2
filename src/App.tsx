@@ -52,6 +52,7 @@ const App: React.FC = () => {
   const [state, dispatch] = React.useReducer(appReducer, initialState);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
+  const { loggedIn } = state.user;
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");
@@ -60,8 +61,7 @@ const App: React.FC = () => {
     setLoading(false);
   }, []);
 
-  // FIXME: getting a strange error that might be an issue later 
-  // Uncaught TypeError: Cannot set property message of  which has only a getter
+
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
       // toggleModalOpen();
