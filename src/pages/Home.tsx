@@ -2,7 +2,6 @@ import React from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, } from '@ionic/react';
 import Map from '../components/Map'
 import { login } from "../services/userActions";
-import { getSubscribedSoundwalks } from '../services/walkActions'
 import useAsyncEffect from "use-async-effect";
 import './Home.css';
 import ProfileHover from 'profile-hover';
@@ -16,7 +15,6 @@ const Home: React.FC = () => {
     console.time('start login')
     await handleLogin('web3');
     console.timeLog("finish login")
-    // await getSubscribedSoundwalks({ state, dispatch })()
     // setLoading(false);
   }, []);
 

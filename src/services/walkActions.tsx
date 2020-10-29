@@ -40,7 +40,6 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     const {
         thread,
         space,
-        soundwalks,
         user: { did3, walletAddress },
     } = state;
 
@@ -48,44 +47,21 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
         throw new Error("No space found. Must authenticate");
     }
 
+    // TODO: tried to add the display name in but it conflicts with loading the thread during login
+    // I will just use lowercase names for now i guess 
     const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
 
     // just doing this so I can subscribe to the thread
     await soundwalk.post('first');
 
-
-    // await thread.post(soundwalkName)
-
+    // const soundwalk = { soundwalkThread, soundwalkName }
+    // TODO: add display name to state
     dispatch({
         type: ADD_SOUNDWALK,
         value: { soundwalk },
     });
 
 }
-
-export const getSubscribedSoundwalks = ({ state, dispatch }: AppContext) => async () => {
-    const {
-        space,
-    } = state;
-    console.log("getSubscribedSoundwalks -> space", space)
-    const soundwalk = await space.subscribedThreads()
-
-    // get soundwalks list 
-    dispatch({
-        type: ADD_SOUNDWALK,
-        value: { soundwalk },
-    });
-}
-
-// export const addSoundwalktoSpace = ({ state, dispatch }: AppContext) => async () => {
-//     const { space, thread, soundwalks } = state;
-//     // add a list of thread names to the space
-//     // FIXME: not updating with only one item
-//     // also, this is replacing the old names instead of adding to them
-
-//     await space.public.set("soundwalks", JSON.stringify(soundwalks))
-
-// }
 
 export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
     const {

@@ -61,9 +61,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
 
         const soundwalks = await space.subscribedThreads()
 
-        // this works but it doesn't show up in state 
-        console.log("soundwalks", soundwalks)
-
         const moderators: string[] = (
             await thread.listModerators()
         ).map((m: string) => m.toLowerCase());

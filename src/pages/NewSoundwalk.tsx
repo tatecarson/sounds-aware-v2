@@ -16,7 +16,6 @@ const NewSoundwalk: React.FC = () => {
         setLoading(true);
         try {
             await addSoundwalk({ state, dispatch })(name)
-            // await addSoundwalktoSpace({ state, dispatch })()
         } catch (error) {
             console.error(error)
         }
