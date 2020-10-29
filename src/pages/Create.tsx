@@ -3,7 +3,7 @@ import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolb
 import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import ProfileHover from 'profile-hover';
-import { getSurvey } from '../services/walkActions'
+import { getSurvey, getSubscribedSoundwalks } from '../services/walkActions'
 import appContext from "../services/appContext";
 
 const Create: React.FC = () => {
@@ -23,7 +23,7 @@ const Create: React.FC = () => {
       // console.log("state: ", state)
       const survey = await getSurvey({ state, dispatch })()
       console.log("handleSurvey -> survey", survey)
-
+      await getSubscribedSoundwalks({ state, dispatch })()
     } catch (error) {
       console.error(error);
     }
@@ -45,7 +45,7 @@ const Create: React.FC = () => {
         <IonHeader collapse="condense">
           <IonToolbar>
             <IonButton onClick={handleSurvey}>Hello</IonButton>
-            <ProfileHover address={state.user.walletAddress}></ProfileHover>
+            {/* <ProfileHover address={state.user.walletAddress}></ProfileHover> */}
           </IonToolbar>
         </IonHeader>
         <CreateSoundwalkMap

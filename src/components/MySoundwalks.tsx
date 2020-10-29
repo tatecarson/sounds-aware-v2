@@ -1,4 +1,6 @@
 import React from 'react';
+import appContext from "../services/appContext";
+
 import { IonButton, IonContent, IonList, IonItem, IonLabel, IonIcon } from '@ionic/react';
 import { addCircleOutline } from 'ionicons/icons';
 
@@ -10,8 +12,15 @@ interface OwnProps {
 
 type SessionListFilterProps = OwnProps
 
-const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
+// TODO: list subscribed walks here
+// TODO: add a button to remove soundwalk 
 
+const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
+    const { state, dispatch } = React.useContext(appContext);
+
+    // await getSubscribedSoundwalks({ state, dispatch })()
+
+    // const {soundwalk}
     return (
         <>
 

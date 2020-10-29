@@ -3,7 +3,7 @@ import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonIte
 
 // FIXME: need some padding after the input
 import './NewSoundwalks.css'
-import { addSoundwalk, addSoundwalktoSpace } from '../services/walkActions';
+import { addSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
 
 const NewSoundwalk: React.FC = () => {
@@ -16,7 +16,7 @@ const NewSoundwalk: React.FC = () => {
         setLoading(true);
         try {
             await addSoundwalk({ state, dispatch })(name)
-            await addSoundwalktoSpace({ state, dispatch })()
+            // await addSoundwalktoSpace({ state, dispatch })()
         } catch (error) {
             console.error(error)
         }

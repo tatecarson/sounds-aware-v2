@@ -59,6 +59,11 @@ export const login = ({ state, dispatch }: AppContext) => async (
         console.timeLog("finish open thread");
         const userDid3 = thread._user.DID;
 
+        const soundwalks = await space.subscribedThreads()
+
+        // this works but it doesn't show up in state 
+        console.log("soundwalks", soundwalks)
+
         const moderators: string[] = (
             await thread.listModerators()
         ).map((m: string) => m.toLowerCase());
@@ -89,6 +94,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
                 box,
                 space,
                 thread,
+                soundwalks,
                 user,
                 moderators,
             },

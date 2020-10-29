@@ -1,6 +1,7 @@
 import Box from "3box";
 import { AppContext, ConfigFile, AppState, BlogPost, ThreadObject } from '../types/app'
 import { SET_CONFIG, ADD_SOUNDWALK } from '../types/actions'
+import appContext from "./appContext";
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -19,6 +20,7 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
         type: SET_CONFIG,
         value: newState,
     });
+
 };
 
 const msToSec = (a: number) => (a - (a % 1000)) / 1000;
@@ -31,9 +33,6 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async () => {
     } = state;
 
     console.log("addSurvey -> state", state)
-
-
-
 }
 
 export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
@@ -49,27 +48,53 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
         throw new Error("No space found. Must authenticate");
     }
 
-    const soundwalk = await space.joinThread(soundwalkName, {
-        firstModerator: walletAddress
-    });
+    const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
 
-    await thread.post(soundwalkName)
+    // just doing this so I can subscribe to the thread
+    await soundwalk.post('first');
+
+
+    // await thread.post(soundwalkName)
 
     dispatch({
         type: ADD_SOUNDWALK,
-        value: { soundwalkName },
+        value: { soundwalk },
     });
 
 }
 
-export const addSoundwalktoSpace = ({ state, dispatch }: AppContext) => async () => {
-    const { space, thread, soundwalks } = state;
-    // add a list of thread names to the space
-    // FIXME: not updating with only one item
-    // also, this is replacing the old names instead of adding to them
+export const getSubscribedSoundwalks = ({ state, dispatch }: AppContext) => async () => {
+    const {
+        space,
+    } = state;
+    console.log("getSubscribedSoundwalks -> space", space)
+    const soundwalk = await space.subscribedThreads()
 
-    await space.public.set("soundwalks", JSON.stringify(soundwalks))
+    // get soundwalks list 
+    dispatch({
+        type: ADD_SOUNDWALK,
+        value: { soundwalk },
+    });
+}
 
+// export const addSoundwalktoSpace = ({ state, dispatch }: AppContext) => async () => {
+//     const { space, thread, soundwalks } = state;
+//     // add a list of thread names to the space
+//     // FIXME: not updating with only one item
+//     // also, this is replacing the old names instead of adding to them
+
+//     await space.public.set("soundwalks", JSON.stringify(soundwalks))
+
+// }
+
+export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
+    const {
+        space,
+        moderatorNames,
+        user: { did3 },
+    } = state;
+
+    await space.unsubscribeThread(soundwalkName)
 }
 
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
@@ -78,16 +103,26 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
         thread,
         space,
         moderatorNames,
+        soundwalks,
         user: { did3 },
     } = state;
+
     console.log("state", state)
 
+    // const subscribed = await space.subscribedThreads()
+    // console.log("subscribed threads: ", subscribed)
+
+    // // get soundwalks list 
+    // dispatch({
+    //     type: ADD_SOUNDWALK,
+    //     value: { subscribed },
+    // });
 
     // const soundwalkNames = await space.public.get("soundwalks");
     // NOTE: THIS IS WORKINGGGGG 
     // TODO: take this list of names and populate the draw with the acutal names 
-    const soundwalkNames = await thread.getPosts();
-    console.log("getSurvey -> soundwalkNames", soundwalkNames)
+    // const soundwalkNames = await thread.getPosts();
+    // console.log("getSurvey -> soundwalkNames", soundwalkNames)
 
-    return soundwalkNames;
+    // return soundwalkNames;
 }

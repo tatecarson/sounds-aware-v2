@@ -11,8 +11,8 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, user: { ...state.user, loading: true } } as AppState;
         }
         case LOG_IN: {
-            const { user, thread, space, box, moderators } = action.value;
-            return { ...state, user, thread, space, box, moderators } as AppState;
+            const { user, thread, space, box, moderators, soundwalks } = action.value;
+            return { ...state, user, thread, space, box, moderators, soundwalks } as AppState;
         }
         case LOG_OUT: {
             return {
@@ -30,7 +30,7 @@ const appReducer = (state: AppState, action: AppAction) => {
         case ADD_SOUNDWALK: {
             const soundwalks = state.soundwalks || [];
 
-            soundwalks.unshift(action.value.soundwalkName);
+            soundwalks.unshift(action.value.soundwalk);
             // console.log("appReducer -> action.value", action.value)
             return { ...state, soundwalks } as AppState;
         }
