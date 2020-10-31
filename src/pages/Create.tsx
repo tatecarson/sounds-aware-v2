@@ -2,15 +2,36 @@ import React, { useState } from 'react';
 import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader } from '@ionic/react';
 import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
-import ProfileHover from 'profile-hover';
 import { getSurvey } from '../services/walkActions'
+import { login } from "../services/userActions";
+import useAsyncEffect from "use-async-effect";
 import appContext from "../services/appContext";
+import { WALLET_TYPE } from "../types/app";
 
 const Create: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const { state, dispatch } = React.useContext(appContext);
+
+  // Login 
+  useAsyncEffect(async () => {
+    if (!state.user.loggedIn) {
+      console.time('start login')
+      await handleLogin('web3');
+      console.timeLog("finish login")
+    }
+    // setLoading(false);
+  }, []);
+
+  const handleLogin = async (wallet: WALLET_TYPE) => {
+    try {
+      // toggleModalOpen();
+      await login({ state, dispatch })(wallet);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const onClickEdit = () => {
     setShowModal(true);

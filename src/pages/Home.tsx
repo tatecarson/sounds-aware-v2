@@ -22,7 +22,6 @@ const Home: React.FC = () => {
     try {
       // toggleModalOpen();
       await login({ state, dispatch })(wallet);
-      console.log(state.soundwalks)
     } catch (error) {
       console.error(error);
     }

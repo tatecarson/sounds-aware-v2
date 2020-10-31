@@ -15,10 +15,13 @@ type SessionListFilterProps = OwnProps
 // TODO: After clicking on a soundwalk display that name in the header
 // TODO: add a button to remove soundwalk 
 
+
 const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const { state, dispatch } = React.useContext(appContext);
-
     const { soundwalks } = state;
+
+    // filter out the walks that I added before, might be able to remove this later
+    const hasName = soundwalks.map((item: any) => item.message).filter((item: any) => typeof item == 'object')
 
     return (
         <>
@@ -29,12 +32,11 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </div>
 
                 <IonList>
-
-                    {soundwalks.map((item: any, index: number) => (
+                    {hasName.map((item: any, index: number) =>
                         <IonItem button detail onClick={onDismissModal} key={index}>
-                            <IonLabel>{item.name.replace('3box.thread.soundwalk.', '')}</IonLabel>
+                            <IonLabel>{item.name}</IonLabel>
                         </IonItem>
-                    ))}
+                    )}
 
                 </IonList>
                 {/* TODO: add some top margin here */}

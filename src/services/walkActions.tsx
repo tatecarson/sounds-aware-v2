@@ -54,11 +54,15 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     // just doing this so I can subscribe to the thread
     await soundwalk.post('first');
 
+    // post to the soundwalk list!
+    const soundwalks = { address: soundwalk.address, name: soundwalkName }
+    await thread.post(soundwalks)
+
     // const soundwalk = { soundwalkThread, soundwalkName }
     // TODO: add display name to state
     dispatch({
         type: ADD_SOUNDWALK,
-        value: { soundwalk },
+        value: { soundwalks },
     });
 
 }
@@ -84,6 +88,10 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     } = state;
 
     console.log("state", state)
+
+    const soundwalksList = await thread.getPosts()
+    console.log("getSurvey -> soundwalksList", soundwalksList)
+    console.log("getSurvey -> soundwalks", soundwalks)
 
     // const subscribed = await space.subscribedThreads()
     // console.log("subscribed threads: ", subscribed)
