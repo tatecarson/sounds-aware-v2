@@ -93,20 +93,4 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     console.log("getSurvey -> soundwalksList", soundwalksList)
     console.log("getSurvey -> soundwalks", soundwalks)
 
-    // const subscribed = await space.subscribedThreads()
-    // console.log("subscribed threads: ", subscribed)
-
-    // // get soundwalks list 
-    // dispatch({
-    //     type: ADD_SOUNDWALK,
-    //     value: { subscribed },
-    // });
-
-    // const soundwalkNames = await space.public.get("soundwalks");
-    // NOTE: THIS IS WORKINGGGGG 
-    // TODO: take this list of names and populate the draw with the acutal names 
-    // const soundwalkNames = await thread.getPosts();
-    // console.log("getSurvey -> soundwalkNames", soundwalkNames)
-
-    // return soundwalkNames;
 }

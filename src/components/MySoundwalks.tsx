@@ -18,11 +18,14 @@ type SessionListFilterProps = OwnProps
 
 const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const { state, dispatch } = React.useContext(appContext);
-    const { soundwalks } = state;
+    const { soundwalks, user: { did3 } } = state;
 
     // filter out the walks that I added before, might be able to remove this later
-    const hasName = soundwalks.map((item: any) => item.message).filter((item: any) => typeof item == 'object')
+    const mySoundwalks = soundwalks.filter((item: any) => item.author === did3)
+        .map((item: any) => item.message)
+        .filter((item: any) => typeof item == 'object')
 
+    // TODO: only show soundwalks that were created by current user 
     return (
         <>
 
@@ -32,7 +35,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </div>
 
                 <IonList>
-                    {hasName.map((item: any, index: number) =>
+                    {mySoundwalks.map((item: any, index: number) =>
                         <IonItem button detail onClick={onDismissModal} key={index}>
                             <IonLabel>{item.name}</IonLabel>
                         </IonItem>
