@@ -62,6 +62,7 @@ export interface User {
     bookmarksSpace?: any;
     isAdmin?: boolean;
     did3?: string;
+    selectedSoundwalk?: string;
 }
 
 export interface ThreadObject {
@@ -88,10 +89,10 @@ export const initialState: AppState = {
     user: {
         loggedIn: false,
         loading: false,
+        selectedSoundwalk: undefined,
     },
     posts: undefined,
     soundwalks: undefined,
-    // theme: defaultTheme,
     domain: "",
     title: "",
     threadAddress: "",

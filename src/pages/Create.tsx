@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader } from '@ionic/react';
+import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader, IonTitle } from '@ionic/react';
 import { create, addCircle } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
-import { getSurvey } from '../services/walkActions'
+import { getSurvey, selectSoundwalk } from '../services/walkActions'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
 import appContext from "../services/appContext";
@@ -13,6 +13,7 @@ const Create: React.FC = () => {
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const { state, dispatch } = React.useContext(appContext);
+  const { soundwalks, user: { did3, selectedSoundwalk } } = state;
 
   // Login 
   useAsyncEffect(async () => {
@@ -33,6 +34,7 @@ const Create: React.FC = () => {
     }
   };
 
+  // TODO: add IonSelectOption here 
   const onClickEdit = () => {
     setShowModal(true);
     setShowMySoundwalks(true);
@@ -41,9 +43,7 @@ const Create: React.FC = () => {
 
   const handleSurvey = async () => {
     try {
-      // console.log("state: ", state)
       const survey = await getSurvey({ state, dispatch })()
-      console.log("handleSurvey -> survey", survey)
     } catch (error) {
       console.error(error);
     }
@@ -52,8 +52,6 @@ const Create: React.FC = () => {
   return (
     <IonPage>
       <IonContent>
-
-
         {/* DO THIS NEXXTTTTT */}
         {/* TODO: when clicked it adds a stopping wherever user is with the survey */}
         <IonFab vertical="top" horizontal="start" slot="fixed">
@@ -64,8 +62,8 @@ const Create: React.FC = () => {
         </IonFab>
         <IonHeader collapse="condense">
           <IonToolbar>
+            <IonTitle>{selectedSoundwalk ?? "Choose a Soundwalk"}</IonTitle>
             <IonButton onClick={handleSurvey}>Hello</IonButton>
-            {/* <ProfileHover address={state.user.walletAddress}></ProfileHover> */}
           </IonToolbar>
         </IonHeader>
         <CreateSoundwalkMap

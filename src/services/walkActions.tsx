@@ -1,7 +1,6 @@
 import Box from "3box";
-import { AppContext, ConfigFile, AppState, BlogPost, ThreadObject } from '../types/app'
-import { SET_CONFIG, ADD_SOUNDWALK } from '../types/actions'
-import appContext from "./appContext";
+import { AppContext, ConfigFile, AppState } from '../types/app'
+import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -58,8 +57,6 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     const soundwalks = { address: soundwalk.address, name: soundwalkName }
     await thread.post(soundwalks)
 
-    // const soundwalk = { soundwalkThread, soundwalkName }
-    // TODO: add display name to state
     dispatch({
         type: ADD_SOUNDWALK,
         value: { soundwalks },
@@ -77,8 +74,16 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
     await space.unsubscribeThread(soundwalkName)
 }
 
+export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
+    const { space, user } = state;
+
+    dispatch({
+        type: PICK_SOUNDWALK,
+        value: { soundwalkName }
+    })
+}
+
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
-    console.log('hit this function!!')
     const {
         thread,
         space,
@@ -90,7 +95,4 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     console.log("state", state)
 
     const soundwalksList = await thread.getPosts()
-    console.log("getSurvey -> soundwalksList", soundwalksList)
-    console.log("getSurvey -> soundwalks", soundwalks)
-
 }

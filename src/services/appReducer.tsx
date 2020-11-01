@@ -1,6 +1,6 @@
 import { AppState } from "../types/app";
 
-import { AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK } from "../types/actions"
+import { AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK, PICK_SOUNDWALK } from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
     switch (action.type) {
@@ -34,6 +34,12 @@ const appReducer = (state: AppState, action: AppAction) => {
             // console.log("appReducer -> action.value", action.value)
             return { ...state, soundwalks } as AppState;
         }
+
+        case PICK_SOUNDWALK: {
+            const soundwalk = action.value.soundwalkName.selected;
+            return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
+        }
+
         //   case ADD_POST: {
         //     const posts = state.posts || [];
         //     posts.unshift(action.value.post);
