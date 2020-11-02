@@ -11,15 +11,12 @@ interface OwnProps {
 
 type SessionListFilterProps = OwnProps
 
-// TODO: After clicking on a soundwalk display that name in the header
 // TODO: add a button to remove soundwalk 
-
 const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const { state, dispatch } = React.useContext(appContext);
     const [selected, setSelected] = useState<string>('Lake');
 
     const { soundwalks, user: { did3 } } = state;
-
 
     const handleSelectSoundwalk = async (soundwalkName: any) => {
         try {
@@ -45,10 +42,9 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </div>
 
                 <IonList>
-                    {/* FIXME: sort of working but items are all off by one */}
                     <IonRadioGroup value={selected} onIonChange={e => {
                         setSelected(e.detail.value)
-                        handleSelectSoundwalk({ selected })
+                        // handleSelectSoundwalk({ selected })
                     }}>
                         {mySoundwalks.map((item: any, index: number) =>
                             <IonItem key={index}>
@@ -56,13 +52,14 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                                 <IonRadio value={item.name} />
                             </IonItem>
                         )}
+
                     </IonRadioGroup>
                 </IonList>
 
 
                 {/* TODO: add some top margin here */}
                 <div className="location-background">
-                    <IonButton expand="block" onClick={onDismissModal}>Select Soundwalk</IonButton>
+                    <IonButton expand="block" onClick={() => { onDismissModal(); handleSelectSoundwalk({ selected }) }}>Select Soundwalk</IonButton>
                     <IonButton fill="clear" size="large" onClick={onDismissModal} routerLink="/new-soundwalk" >
                         <IonIcon icon={addCircleOutline} slot="icon-only"></IonIcon>
                     </IonButton>
