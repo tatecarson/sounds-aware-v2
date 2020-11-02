@@ -18,6 +18,8 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
 
     const { soundwalks, user: { did3 } } = state;
 
+    console.log("soundwalks at MySoundwalks", soundwalks)
+
     const handleSelectSoundwalk = async (soundwalkName: any) => {
         try {
             console.log(state.user.selectedSoundwalk)
@@ -42,10 +44,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </div>
 
                 <IonList>
-                    <IonRadioGroup value={selected} onIonChange={e => {
-                        setSelected(e.detail.value)
-                        // handleSelectSoundwalk({ selected })
-                    }}>
+                    <IonRadioGroup value={selected} onIonChange={e => setSelected(e.detail.value)}>
                         {mySoundwalks.map((item: any, index: number) =>
                             <IonItem key={index}>
                                 <IonLabel>{item.name}</IonLabel>

@@ -34,7 +34,6 @@ const Create: React.FC = () => {
     }
   };
 
-  // TODO: add IonSelectOption here 
   const onClickEdit = () => {
     setShowModal(true);
     setShowMySoundwalks(true);
@@ -44,6 +43,7 @@ const Create: React.FC = () => {
   const handleSurvey = async () => {
     try {
       const survey = await getSurvey({ state, dispatch })()
+      console.log(selectedSoundwalk)
     } catch (error) {
       console.error(error);
     }

@@ -28,10 +28,11 @@ const appReducer = (state: AppState, action: AppAction) => {
         }
 
         case ADD_SOUNDWALK: {
-            const soundwalks = state.soundwalks || [];
+            // FIXME: this is not adding the whole object to state
+            // const soundwalks = state.soundwalks || [];
 
-            soundwalks.unshift(action.value.soundwalk);
-            // console.log("appReducer -> action.value", action.value)
+            const { soundwalks } = action.value
+
             return { ...state, soundwalks } as AppState;
         }
 

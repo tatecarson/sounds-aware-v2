@@ -46,22 +46,20 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
         throw new Error("No space found. Must authenticate");
     }
 
-    // TODO: tried to add the display name in but it conflicts with loading the thread during login
-    // I will just use lowercase names for now i guess 
+    // New soundwalk 
     const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
-
-    // just doing this so I can subscribe to the thread
     await soundwalk.post('first');
 
     // post to the soundwalk list!
-    const soundwalks = { address: soundwalk.address, name: soundwalkName }
-    await thread.post(soundwalks)
+    await thread.post({ address: soundwalk.address, name: soundwalkName })
+
+    // get what you just posted to add formatted bit to state
+    const soundwalks = await thread.getPosts()
 
     dispatch({
         type: ADD_SOUNDWALK,
         value: { soundwalks },
     });
-
 }
 
 export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
