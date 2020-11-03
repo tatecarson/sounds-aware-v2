@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader, IonTitle, IonFabList } from '@ionic/react';
-import { create, addCircle, settings, chevronUpCircleOutline } from 'ionicons/icons';
-import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
-import { getSurvey, selectSoundwalk } from '../services/walkActions'
-import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
+import {
+  IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
+  IonTitle, IonFabList, IonAlert
+} from '@ionic/react';
+import { create, addCircle, settings, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
+import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
+import { getSurvey } from '../services/walkActions'
+import { login } from "../services/userActions";
 import appContext from "../services/appContext";
+import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 import { WALLET_TYPE } from "../types/app";
 
 const Create: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
   const { state, dispatch } = React.useContext(appContext);
   const { soundwalks, user: { did3, selectedSoundwalk } } = state;
 
@@ -49,6 +54,19 @@ const Create: React.FC = () => {
     }
   }
 
+
+  const handleDeleteSoundwalk = async () => {
+    try {
+      if (selectedSoundwalk) {
+        await removeSoundwalk({ state, dispatch })(selectedSoundwalk)
+        await selectSoundwalk({ state, dispatch })('Choose a soundwalk')
+      } else {
+        console.log('please select a soundwalk')
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
   return (
     <IonPage>
       <IonHeader collapse="condense">
@@ -58,13 +76,39 @@ const Create: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent>
+        <IonAlert
+          isOpen={showAlert}
+          onDidDismiss={() => setShowAlert(false)}
+          cssClass='my-custom-class'
+          header={'Are you sure?'}
+          message={"You can not get your soundwalk data back if you delete."}
+          buttons={[
+            {
+              text: 'Cancel',
+              role: 'cancel',
+              cssClass: 'secondary',
+              handler: blah => {
+                console.log('Confirm Cancel: blah');
+
+              }
+            },
+            {
+              text: 'Okay',
+              handler: () => {
+                console.log('Confirm Okay');
+                handleDeleteSoundwalk()
+              }
+            }
+          ]}
+        />
+
         {/* DO THIS NEXXTTTTT */}
         {/* TODO: when clicked it adds a stopping wherever user is with the survey */}
         <IonFab horizontal="start" vertical="bottom" slot="fixed">
           <IonFabButton color="dark"><IonIcon icon={chevronUpCircleOutline} /></IonFabButton>
           <IonFabList side="top">
             <IonFabButton color="light" onClick={onClickEdit} ><IonIcon icon={create} /></IonFabButton>
-            <IonFabButton routerLink="edit-soundwalk"><IonIcon icon={settings} /></IonFabButton>
+            <IonFabButton onClick={() => setShowAlert(true)}><IonIcon icon={trashOutline} /></IonFabButton>
 
 
           </IonFabList>

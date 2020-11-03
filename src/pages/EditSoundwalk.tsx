@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput } from '@ionic/react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput, IonAlert } from '@ionic/react';
 
 // FIXME: need some padding after the input
 import './NewSoundwalks.css'
@@ -11,13 +11,16 @@ const NewSoundwalk: React.FC = () => {
     const [name, setName] = useState<string>();
     const [loading, setLoading] = React.useState<boolean>(true);
 
+    const [showAlert, setShowAlert] = useState(false);
+
     const { user: { selectedSoundwalk } } = state;
     console.log("NewSoundwalk:React.FC -> selectedSoundwalk ", selectedSoundwalk)
 
     const handleEditSoundwalkName = async (name: any) => {
         setLoading(true);
         try {
-            // TODO: change soundwalk name
+            // TODO:  Acutally you can't edit posts, maybe come back to this
+            // if there's a better way 
         } catch (error) {
             console.error(error)
         }
@@ -46,16 +49,48 @@ const NewSoundwalk: React.FC = () => {
                     </IonToolbar>
                 </IonHeader>
                 <div className="ion-padding">
+
+                    <IonButton onClick={() => setShowAlert(true)} expand="block">Show Alert 3</IonButton>
+
+
+                    <IonAlert
+                        isOpen={showAlert}
+                        onDidDismiss={() => setShowAlert(false)}
+                        cssClass='my-custom-class'
+                        header={'Are you sure?'}
+                        message={"You can not get your soundwalk data back if you delete."}
+                        buttons={[
+                            {
+                                text: 'Cancel',
+                                role: 'cancel',
+                                cssClass: 'secondary',
+                                handler: blah => {
+                                    console.log('Confirm Cancel: blah');
+
+                                }
+                            },
+                            {
+                                text: 'Okay',
+                                handler: () => {
+                                    console.log('Confirm Okay');
+                                    handleEditSoundwalkName(name)
+                                }
+                            }
+                        ]}
+                    />
+
+
+
                     <IonItem>
                         <IonInput value={name} placeholder="Enter new soundwalk name" onIonChange={e => setName(e.detail.value!)}></IonInput>
                     </IonItem>
 
                     {/* goes back to create but filled in with a new blank soundwalk */}
-                    <IonButton expand="block" fill="outline" onClick={() => handleEditSoundwalkName(name)} routerLink="create">Next</IonButton>
+                    <IonButton expand="block" fill="outline" onClick={() => handleEditSoundwalkName(name)} routerLink="create">Save</IonButton>
                     {/* goes back to whaterver was there before */}
                     <IonButton expand="block" fill="outline" routerLink="create">Cancel</IonButton>
 
-                    <IonButton expand="block" fill="outline" color="danger" onClick={() => handleDeleteSoundwalk()} routerLink="create">Delete Soundwalk</IonButton>
+                    <IonButton expand="block" fill="outline" color="danger" onClick={() => setShowAlert(true)} routerLink="create">Delete Soundwalk</IonButton>
 
                 </div>
 

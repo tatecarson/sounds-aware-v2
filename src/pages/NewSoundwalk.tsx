@@ -18,6 +18,7 @@ const NewSoundwalk: React.FC = () => {
 
             // make selected 
             await selectSoundwalk({ state, dispatch })({ selected: name })
+            setName('')
         } catch (error) {
             console.error(error)
         }
