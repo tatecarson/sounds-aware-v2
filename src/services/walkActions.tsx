@@ -1,6 +1,6 @@
 import Box from "3box";
 import { AppContext, ConfigFile, AppState } from '../types/app'
-import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK } from '../types/actions'
+import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -62,14 +62,22 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     });
 }
 
-export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
+export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
     const {
-        space,
-        moderatorNames,
+        soundwalks,
+        thread,
         user: { did3 },
     } = state;
 
-    await space.unsubscribeThread(soundwalkName)
+    const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
+    console.log("removeSoundwalk -> getWalkbyName ", getWalkbyName)
+    await thread.deletePost(getWalkbyName[0].postId)
+
+    dispatch({
+        type: DELETE_SOUNDWALK,
+        value: { soundwalkName },
+    });
+
 }
 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {

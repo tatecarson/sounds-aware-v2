@@ -1,6 +1,9 @@
 import { AppState } from "../types/app";
 
-import { AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK, PICK_SOUNDWALK } from "../types/actions"
+import {
+    AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
+    PICK_SOUNDWALK, DELETE_SOUNDWALK
+} from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
     switch (action.type) {
@@ -28,9 +31,6 @@ const appReducer = (state: AppState, action: AppAction) => {
         }
 
         case ADD_SOUNDWALK: {
-            // FIXME: this is not adding the whole object to state
-            // const soundwalks = state.soundwalks || [];
-
             const { soundwalks } = action.value
 
             return { ...state, soundwalks } as AppState;
@@ -41,6 +41,19 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
         }
 
+        case DELETE_SOUNDWALK: {
+            const soundwalks = state.soundwalks || []
+            const { soundwalkName } = action.value
+
+            // return an array of true false values where the walk is true
+            const getWalkbyName = soundwalks.map((soundwalk: any) => soundwalk.message.name === soundwalkName.selected)
+            // get the index of that true walk 
+            const indexOfName = getWalkbyName.indexOf(true)
+            // remove that index from the original state array 
+            const removed = soundwalks.splice(indexOfName, 1)
+
+            return { ...state, soundwalks } as AppState;
+        }
         //   case ADD_POST: {
         //     const posts = state.posts || [];
         //     posts.unshift(action.value.post);

@@ -21,6 +21,7 @@ import Create from './pages/Create';
 import Play from './pages/Play';
 import NewSoundwalk from './pages/NewSoundwalk';
 import NewStoppingPlace from './pages/NewStoppingPlace';
+import EditSoundwalk from './pages/EditSoundwalk';
 
 import { initialState } from "./types/app";
 import appReducer from "./services/appReducer";
@@ -99,6 +100,7 @@ const App: React.FC = () => {
                     <Route path="/play" component={Play} />
                     <Route path="/new-soundwalk" component={NewSoundwalk} />
                     <Route path="/new-stopping-place" component={NewStoppingPlace} />
+                    <Route path="/edit-soundwalk" component={EditSoundwalk} />
 
                     <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
                   </IonRouterOutlet>
