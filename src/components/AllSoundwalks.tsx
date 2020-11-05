@@ -16,7 +16,7 @@ const AllSoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
     for (let i = 0; i < 5; i++) {
         const randZoom = Math.random() * 15
-        maps.push(<MapDetails zoom={randZoom} key={`map+${i}`}></MapDetails>)
+        maps.push(<MapDetails zoom={randZoom} mapCenter={[-30, 89]} username={'Suppp'} name={"Lake"} key={`map+${i}`}></MapDetails>)
     }
     return (
         <>

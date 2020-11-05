@@ -1,13 +1,16 @@
 // map thumbnail plus username of soundwalk creator 
 
 import React from 'react';
-import { IonCard, IonCardContent } from '@ionic/react'
+import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
 import ReactMapboxGl from 'react-mapbox-gl';
+import ProfileHover from 'profile-hover'
 import Username from './Username'
 
 interface ContainerProps {
     zoom: number;
-    // details: string;
+    mapCenter: [number, number];
+    username: string;
+    name: string;
 }
 
 const Map = ReactMapboxGl({
@@ -15,9 +18,8 @@ const Map = ReactMapboxGl({
     interactive: false
 });
 
-const MapDetails: React.FC<ContainerProps> = ({ zoom }) => {
-
-
+// TODO: actually use each center point and name from the soundwalks array here!
+const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name }) => {
     return (
         <>
             <IonCard button={true} routerLink="/play">
@@ -25,15 +27,21 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom }) => {
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[zoom]}
-                    center={[-91.163, 30.414]}
+                    center={mapCenter}
                     containerStyle={{
                         height: "40vh",
                         width: "92.5vw" // had to do this to get it to line up with maps above 
                     }}
                 >
                 </Map>
+                <IonCardHeader>
+                    <IonCardTitle>{name}</IonCardTitle>
+                    <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
+                </IonCardHeader>
                 <IonCardContent>
-                    <Username name="Brianna" details="@Brie"></Username>
+                    {/* <ProfileHover address={username}></ProfileHover> */}
+
+                    <Username name={username} details="@Brie"></Username>
                 </IonCardContent>
             </IonCard>
         </>

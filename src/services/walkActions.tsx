@@ -46,12 +46,13 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
         throw new Error("No space found. Must authenticate");
     }
 
-    // New soundwalk 
+    // Join new soundwalk when first created
     const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
     await soundwalk.post('first');
 
     // post to the soundwalk list!
-    await thread.post({ address: soundwalk.address, name: soundwalkName })
+    // center - draw the map from this coordinate 
+    await thread.post({ address: soundwalk.address, name: soundwalkName, mapCenter: [-91.163, 30.414] })
 
     // get what you just posted to add formatted bit to state
     const soundwalks = await thread.getPosts()
@@ -70,7 +71,6 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
     } = state;
 
     const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
-    console.log("removeSoundwalk -> getWalkbyName ", getWalkbyName)
     await thread.deletePost(getWalkbyName[0].postId)
 
     dispatch({
@@ -80,8 +80,11 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 
 }
 
+// Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
     const { space, user } = state;
+
+    // TODO: join thread when picked 
 
     dispatch({
         type: PICK_SOUNDWALK,
@@ -92,8 +95,6 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     const {
         thread,
-        space,
-        moderatorNames,
         soundwalks,
         user: { did3 },
     } = state;

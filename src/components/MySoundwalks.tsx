@@ -16,8 +16,6 @@ interface OwnProps {
 
 type SessionListFilterProps = OwnProps
 
-// TODO: add a button to remove soundwalk 
-// figure out how to actually select them to remove 
 const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const { state, dispatch } = React.useContext(appContext);
     const [selected, setSelected] = useState<string>('Lake');
@@ -39,9 +37,6 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
             console.log(state.user.selectedSoundwalk)
             await selectSoundwalk({ state, dispatch })(soundwalkName)
 
-            // TODO: move this to an place where you can chang the name of the walk 
-            // but also delete it altogether 
-            // Swipe right delete, left update name? 
             // run this to get rid of sample sounwalks
             // getData().then((data: any) => {
             //     console.log("data: ", data)

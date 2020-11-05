@@ -100,6 +100,8 @@ const App: React.FC = () => {
                     <Route path="/play" component={Play} />
                     <Route path="/new-soundwalk" component={NewSoundwalk} />
                     <Route path="/new-stopping-place" component={NewStoppingPlace} />
+
+                    {/* Currently not using this route, might come back to later */}
                     <Route path="/edit-soundwalk" component={EditSoundwalk} />
 
                     <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
