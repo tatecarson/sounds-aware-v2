@@ -70,6 +70,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
         user: { did3 },
     } = state;
 
+    // TODO: remove by id
     const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
     await thread.deletePost(getWalkbyName[0].postId)
 
@@ -81,11 +82,20 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 }
 
 // Selects soundwalk from create and discover page 
-export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
-    const { space, user } = state;
+// TODO: actually maybe match by the id, not the name so you don't have dupes?
+export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
+    const { space, user, soundwalks } = state;
 
-    // TODO: join thread when picked 
+    // convert back from ID to name
+    const picked = soundwalks.filter((item: any) => item.postId === postId)
 
+
+    const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
+    const soundwalkName = picked[0].message.name
+
+    console.log("selectSoundwalk -> soundwalkName", soundwalkName)
+
+    // TODO: write this to state 
     dispatch({
         type: PICK_SOUNDWALK,
         value: { soundwalkName }

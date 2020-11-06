@@ -34,8 +34,10 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
 
     const handleSelectSoundwalk = async (soundwalkName: any) => {
         try {
-            console.log(state.user.selectedSoundwalk)
-            await selectSoundwalk({ state, dispatch })(soundwalkName)
+            const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName.selected)
+            console.log("picked", picked)
+
+            await selectSoundwalk({ state, dispatch })(picked[0].postId)
 
             // run this to get rid of sample sounwalks
             // getData().then((data: any) => {
@@ -51,6 +53,8 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const mySoundwalks = soundwalks.filter((item: any) => item.author === did3)
         .map((item: any) => item.message)
         .filter((item: any) => typeof item == 'object')
+        .map((item: any) => item.name)
+        .filter((item: any) => typeof item !== "object")
 
     return (
         <>
@@ -63,12 +67,10 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                     <IonRadioGroup value={selected} onIonChange={e => setSelected(e.detail.value)}>
                         {mySoundwalks.map((item: any, index: number) =>
                             <IonItem key={index}>
-                                <IonLabel>{item.name}</IonLabel>
-                                <IonRadio value={item.name} />
+                                <IonLabel>{item}</IonLabel>
+                                <IonRadio value={item} />
                             </IonItem>
                         )}
-
-
                     </IonRadioGroup>
                 </IonList>
 

@@ -37,7 +37,7 @@ const appReducer = (state: AppState, action: AppAction) => {
         }
 
         case PICK_SOUNDWALK: {
-            const soundwalk = action.value.soundwalkName.selected;
+            const soundwalk = action.value.soundwalkName;
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
         }
 

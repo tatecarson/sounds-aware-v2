@@ -63,6 +63,7 @@ export interface User {
     isAdmin?: boolean;
     did3?: string;
     selectedSoundwalk?: string;
+    selectedSoundwalkThread?: any;
 }
 
 export interface ThreadObject {
@@ -90,6 +91,7 @@ export const initialState: AppState = {
         loggedIn: false,
         loading: false,
         selectedSoundwalk: undefined,
+        selectedSoundwalkThread: undefined
     },
     posts: undefined,
     soundwalks: undefined,
