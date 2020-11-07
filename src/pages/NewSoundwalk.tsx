@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput } from '@ionic/react';
 
 // FIXME: need some padding after the input
 import './NewSoundwalks.css'
 import { addSoundwalk, selectSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
+import useAsyncEffect from 'use-async-effect';
 
 const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState<string>();
     const [loading, setLoading] = React.useState<boolean>(true);
+    const [addedSoundwalk, setAddedSoundwalk] = useState<boolean>(false)
+    const { soundwalks } = state;
 
     const handleAddSoundwalk = async (name: any) => {
         setLoading(true);
@@ -17,12 +20,21 @@ const NewSoundwalk: React.FC = () => {
             await addSoundwalk({ state, dispatch })(name)
 
             // make selected 
-            await selectSoundwalk({ state, dispatch })({ selected: name })
-            setName('')
+            setAddedSoundwalk(true)
         } catch (error) {
             console.error(error)
         }
     }
+
+    // do this to wait for state to update
+    useAsyncEffect(async () => {
+        if (addedSoundwalk) {
+            await selectSoundwalk({ state, dispatch })({ selected: name })
+            setName('')
+            setAddedSoundwalk(false)
+        }
+    }, [addedSoundwalk])
+
     return (
         <IonPage>
 

@@ -17,6 +17,7 @@ const Create: React.FC = () => {
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const { state, dispatch } = React.useContext(appContext);
   const { soundwalks, user: { did3, selectedSoundwalk } } = state;
 
@@ -58,8 +59,9 @@ const Create: React.FC = () => {
   const handleDeleteSoundwalk = async () => {
     try {
       if (selectedSoundwalk) {
+        console.log("selectedSoundwalk", selectedSoundwalk)
         await removeSoundwalk({ state, dispatch })(selectedSoundwalk)
-        await selectSoundwalk({ state, dispatch })('Choose a soundwalk')
+        setDeletedSoundwalk(true)
       } else {
         console.log('please select a soundwalk')
       }
@@ -67,6 +69,14 @@ const Create: React.FC = () => {
       console.error(error)
     }
   }
+
+  useAsyncEffect(async () => {
+    if (deletedSoundwalk) {
+      await selectSoundwalk({ state, dispatch })('Choose a soundwalk')
+      setDeletedSoundwalk(false)
+    }
+
+  }, [deletedSoundwalk])
   return (
     <IonPage>
       <IonHeader collapse="condense">

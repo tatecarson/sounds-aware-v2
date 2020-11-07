@@ -37,6 +37,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
             const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName.selected)
             console.log("picked", picked)
 
+            // add the ID of the selected walk instead of the name 
             await selectSoundwalk({ state, dispatch })(picked[0].postId)
 
             // run this to get rid of sample sounwalks

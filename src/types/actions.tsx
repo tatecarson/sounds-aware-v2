@@ -7,6 +7,7 @@ export const LOG_OUT = "LOG_OUT";
 export const ADD_POST = "ADD_POST";
 export const ADD_SOUNDWALK = "ADD_SOUNDWALK";
 export const PICK_SOUNDWALK = "PICK_SOUNDWALK";
+export const ADD_SOUNDWALK_THREAD = "ADD_SOUNDWALK_THREAD";
 export const DELETE_SOUNDWALK = "DELETE_SOUNDWALK";
 export const SET_POSTS = "SET_POSTS";
 export const SET_MODERATORS = "SET_MODERATORS";
@@ -22,6 +23,7 @@ export type ActionTypes =
     | typeof PICK_SOUNDWALK
     | typeof SET_POSTS
     | typeof DELETE_SOUNDWALK
+    | typeof ADD_SOUNDWALK_THREAD
     | typeof SET_MODERATORS
     | typeof SET_MODERATOR_NAMES;
 

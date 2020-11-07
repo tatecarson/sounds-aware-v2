@@ -2,7 +2,7 @@ import { AppState } from "../types/app";
 
 import {
     AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
-    PICK_SOUNDWALK, DELETE_SOUNDWALK
+    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD
 } from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
@@ -40,17 +40,24 @@ const appReducer = (state: AppState, action: AppAction) => {
             const soundwalk = action.value.soundwalkName;
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
         }
+        case ADD_SOUNDWALK_THREAD: {
+            const thread = action.value;
 
+            return { ...state, user: { ...state.user, selectedSoundwalkThread: thread } } as AppState;
+        }
         case DELETE_SOUNDWALK: {
             const soundwalks = state.soundwalks || []
             const { soundwalkName } = action.value
 
             // return an array of true false values where the walk is true
-            const getWalkbyName = soundwalks.map((soundwalk: any) => soundwalk.message.name === soundwalkName.selected)
+            const getWalkbyName = soundwalks.map((soundwalk: any) => soundwalk.message.name === soundwalkName)
+
             // get the index of that true walk 
             const indexOfName = getWalkbyName.indexOf(true)
+
             // remove that index from the original state array 
             const removed = soundwalks.splice(indexOfName, 1)
+
 
             return { ...state, soundwalks } as AppState;
         }

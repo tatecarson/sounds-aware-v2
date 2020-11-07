@@ -1,6 +1,6 @@
 import Box from "3box";
 import { AppContext, ConfigFile, AppState } from '../types/app'
-import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK } from '../types/actions'
+import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -70,7 +70,6 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
         user: { did3 },
     } = state;
 
-    // TODO: remove by id
     const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
     await thread.deletePost(getWalkbyName[0].postId)
 
@@ -82,24 +81,40 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 }
 
 // Selects soundwalk from create and discover page 
-// TODO: actually maybe match by the id, not the name so you don't have dupes?
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const { space, user, soundwalks } = state;
+    let picked;
 
+    // handles selecting by name when adding 
+    if (typeof postId === 'object') {
+        picked = soundwalks.filter((item: any) => item.message.name === postId.selected)
+    } else {
+        // if an id is padded in instead of a name
+        picked = soundwalks.filter((item: any) => item.postId === postId)
+    }
     // convert back from ID to name
-    const picked = soundwalks.filter((item: any) => item.postId === postId)
 
 
-    const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
-    const soundwalkName = picked[0].message.name
+    if (picked.length > 0) {
+        const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
+        const soundwalkName = picked[0].message.name
 
-    console.log("selectSoundwalk -> soundwalkName", soundwalkName)
+        dispatch({
+            type: PICK_SOUNDWALK,
+            value: { soundwalkName }
+        })
 
-    // TODO: write this to state 
-    dispatch({
-        type: PICK_SOUNDWALK,
-        value: { soundwalkName }
-    })
+        dispatch({
+            type: ADD_SOUNDWALK_THREAD,
+            value: selectedSoundwalkThread
+        })
+    } else {
+        // if no match is found still update the state to change the title 
+        dispatch({
+            type: PICK_SOUNDWALK,
+            value: { postId }
+        })
+    }
 }
 
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
