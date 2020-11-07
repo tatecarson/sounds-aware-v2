@@ -41,9 +41,9 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
         }
         case ADD_SOUNDWALK_THREAD: {
-            const thread = action.value;
 
-            return { ...state, user: { ...state.user, selectedSoundwalkThread: thread } } as AppState;
+            const { thread, stops } = action.value;
+            return { ...state, user: { ...state.user, selectedSoundwalkThread: { thread, stops } } } as AppState;
         }
         case DELETE_SOUNDWALK: {
             const soundwalks = state.soundwalks || []

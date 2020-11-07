@@ -22,17 +22,27 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
 
 };
 
-const msToSec = (a: number) => (a - (a % 1000)) / 1000;
 
-export const addSurvey = ({ state, dispatch }: AppContext) => async () => {
+export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
 
     const {
-        moderatorNames,
-        user: { did3 },
+        user: { selectedSoundwalkThread: { thread } }
     } = state;
 
-    console.log("addSurvey -> state", state)
+    console.log("addSurvey -> selectedSoundwalkThread", thread)
+    await thread.post(result)
+    console.log("addSurvey -> json", result)
+
+    const stops = await thread.getPosts()
+    console.log("addSurvey -> stops", stops)
+
+    dispatch({
+        type: ADD_SOUNDWALK_THREAD,
+        value: { thread, stops }
+    })
 }
+
+// TODO: remove survey 
 
 export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
 
@@ -98,6 +108,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
     if (picked.length > 0) {
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
         const soundwalkName = picked[0].message.name
+        const stops = await selectedSoundwalkThread.getPosts();
 
         dispatch({
             type: PICK_SOUNDWALK,
@@ -106,7 +117,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
 
         dispatch({
             type: ADD_SOUNDWALK_THREAD,
-            value: selectedSoundwalkThread
+            value: { thread: selectedSoundwalkThread, stops }
         })
     } else {
         // if no match is found still update the state to change the title 

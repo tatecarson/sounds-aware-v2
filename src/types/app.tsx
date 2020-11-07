@@ -6,6 +6,7 @@ declare global {
         ethereum?: any;
         walletConnect?: any;
         web3?: any;
+        survey?: any;
     }
 }
 

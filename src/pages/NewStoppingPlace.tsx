@@ -1,6 +1,6 @@
 import React from 'react';
+import { useHistory } from "react-router-dom";
 import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
-import { AppContext } from '../types/app'
 import appContext from "../services/appContext";
 
 import * as Survey from "survey-react";
@@ -11,30 +11,35 @@ import "./NewStoppingPlace.css"
 import { addSurvey } from '../services/walkActions';
 
 Survey.StylesManager.applyTheme("stone");
+const model = new Survey.Model(json)
+window.survey = model;
+
 widgets.microphone(Survey);
 
-
+// FIXME: after add survey it doesn't let you add anymore
+// this is only sort of working
+// showCompletedPage: false, is not working either..
 const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
+    const history = useHistory();
 
+    const handleAddStop = async (result: any) => {
+        try {
+            await addSurvey({ state, dispatch })(result.data)
+            history.push('/create')
+        } catch (error) {
+            console.error(error)
+        }
+    }
     return (
         <IonPage>
-
             <IonContent>
                 <IonHeader collapse="condense">
                     <IonToolbar>
                         <IonTitle size="large">Survey</IonTitle>
                     </IonToolbar>
                 </IonHeader>
-
-                {/* TODO: actually add the survey to the thread/space */}
-                {/* ALSO add to the state?? */}
-                <Survey.Survey json={json} onComplete={addSurvey({ state, dispatch })} />
-                <div className="ion-padding">
-
-
-                </div>
-
+                <Survey.Survey model={model} onComplete={handleAddStop} />
             </IonContent>
         </IonPage>
     );
