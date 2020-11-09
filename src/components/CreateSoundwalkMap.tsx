@@ -6,6 +6,7 @@ import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 
 import './Map.css';
+import { stopSharp } from 'ionicons/icons';
 
 interface MapProps {
     height: string;
@@ -25,12 +26,7 @@ const Map = ReactMapboxGl({
 
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state, dispatch } = React.useContext(appContext);
-    // const { user: { selectedSoundwalkThread: { stops } } } = state
-
-    // just because stops is blank before you pick one 
-    // TODO: set the selected thread by the one the user previously had open
-    // console.log("stops", stops)
-
+    const { user: { selectedSoundwalkThread: { stops } } } = state
 
     const lineLayout = {
         'line-cap': 'round' as 'round',
@@ -61,14 +57,16 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         }
     }
 
-    // TODO: display stops for chosen soundwalk here 
+    // draw the first stop in the center 
+    const center = stops[0].message.location
+
     return (
         <>
             <Map
                 // eslint-disable-next-line
                 style="mapbox://styles/mapbox/streets-v8"
                 zoom={[14.37]}
-                center={[-91.163, 30.414]}
+                center={[center.lng, center.lat]}
                 containerStyle={{
                     height: height
                 }}
@@ -79,8 +77,9 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                     <Feature coordinates={route} />
                 </Layer>
                 <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
-                    <Feature coordinates={[-91.163, 30.414]} onClick={onClickMarker} />
-                    <Feature coordinates={[-91.161, 30.414]} onClick={onClickMarker} />
+                    {stops.length > 0 && stops.map((stop: any) => stop.message.location).map((location: any, index: any) =>
+                        <Feature coordinates={[location.lng, location.lat]} onClick={onClickMarker} key={index} />
+                    )}
                 </Layer>
 
             </Map>

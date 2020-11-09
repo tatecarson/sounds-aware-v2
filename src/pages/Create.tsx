@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import useAsyncEffect from "use-async-effect";
 import {
   IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
-  IonTitle, IonFabList, IonAlert
+  IonTitle, IonFabList, IonAlert, IonLoading
 } from '@ionic/react';
 import { create, addCircle, settings, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
@@ -19,26 +19,38 @@ const Create: React.FC = () => {
   const [showAlert, setShowAlert] = useState(false);
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const { state, dispatch } = React.useContext(appContext);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const { soundwalks, user: { did3, selectedSoundwalk } } = state;
 
   // Login 
+  const handleLogin = async (wallet: WALLET_TYPE) => {
+    try {
+      // toggleModalOpen();
+      await login({ state, dispatch })(wallet);
+      setLoggedIn(true)
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useAsyncEffect(async () => {
     if (!state.user.loggedIn) {
       console.time('start login')
       await handleLogin('web3');
       console.timeLog("finish login")
     }
-    // setLoading(false);
   }, []);
 
-  const handleLogin = async (wallet: WALLET_TYPE) => {
-    try {
-      // toggleModalOpen();
-      await login({ state, dispatch })(wallet);
-    } catch (error) {
-      console.error(error);
+
+  useAsyncEffect(async () => {
+    if (loggedIn) {
+      await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
+      console.log("loading -> async ", loading)
+      setLoading(false)
     }
-  };
+  }, [loggedIn])
+
 
   const onClickEdit = () => {
     setShowModal(true);
@@ -77,6 +89,7 @@ const Create: React.FC = () => {
     }
 
   }, [deletedSoundwalk])
+
   return (
     <IonPage>
       <IonHeader collapse="condense">
@@ -127,15 +140,27 @@ const Create: React.FC = () => {
           <IonFabButton routerLink="/new-stopping-place" ><IonIcon icon={addCircle} /></IonFabButton>
         </IonFab>
 
-        <CreateSoundwalkMap
-          height="100vh"
-          showModal={showModal}
-          setShowModal={setShowModal}
-          showMySoundwalks={showMySoundwalks}
-          setShowMySoundwalks={setShowMySoundwalks}
-          showStoppingPlace={showStoppingPlace}
-          setShowStoppingPlace={setShowStoppingPlace}
-        ></CreateSoundwalkMap>
+        {
+          loading ? (
+            <IonLoading
+              cssClass='my-custom-class'
+              isOpen={loading}
+              // onDidDismiss={() => setLoading(false)}
+              message={'Please wait...'}
+            // duration={10000}
+            />
+          ) : (
+              <CreateSoundwalkMap
+                height="100vh"
+                showModal={showModal}
+                setShowModal={setShowModal}
+                showMySoundwalks={showMySoundwalks}
+                setShowMySoundwalks={setShowMySoundwalks}
+                showStoppingPlace={showStoppingPlace}
+                setShowStoppingPlace={setShowStoppingPlace}
+              ></CreateSoundwalkMap>
+            )
+        }
 
       </IonContent>
     </IonPage>

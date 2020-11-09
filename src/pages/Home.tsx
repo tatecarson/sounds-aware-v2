@@ -11,7 +11,7 @@ import { selectSoundwalk } from "../services/walkActions";
 
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
-  const { soundwalks, user: { selectedSoundwalk } } = state;
+  const { user: { selectedSoundwalk } } = state;
   const [loggedIn, setLoggedIn] = useState(false);
 
   useAsyncEffect(async () => {
@@ -32,14 +32,9 @@ const Home: React.FC = () => {
     }
   };
 
-
-
+  // wait for state to update 
   useAsyncEffect(async () => {
-    // FIXME: not creating selectedSoundwalkThread
-
     if (loggedIn) {
-      console.log("soundwalks -> handleLogin", soundwalks)
-      console.log("selectedSoundwalk", selectedSoundwalk)
       await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
       // setLoggedIn(false)
     }
