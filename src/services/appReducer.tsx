@@ -2,7 +2,7 @@ import { AppState } from "../types/app";
 
 import {
     AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
-    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD
+    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP
 } from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
@@ -36,14 +36,25 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, soundwalks } as AppState;
         }
 
+
+
+
         case PICK_SOUNDWALK: {
             const soundwalk = action.value.soundwalkName;
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
         }
         case ADD_SOUNDWALK_THREAD: {
-
+            // add stop and thread when adding survey stop 
             const { thread, stops } = action.value;
             return { ...state, user: { ...state.user, selectedSoundwalkThread: { thread, stops } } } as AppState;
+        }
+
+        case REMOVE_SOUNDWALK_STOP: {
+            const { user: { selectedSoundwalkThread: { stops } } } = state
+
+            console.log("appReducer -> stops", stops)
+
+            return { ...state, stops } as AppState;
         }
         case DELETE_SOUNDWALK: {
             const soundwalks = state.soundwalks || []

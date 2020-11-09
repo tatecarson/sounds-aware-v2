@@ -24,17 +24,12 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
 
 
 export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
-
     const {
         user: { selectedSoundwalkThread: { thread } }
     } = state;
 
-    console.log("addSurvey -> selectedSoundwalkThread", thread)
     await thread.post(result)
-    console.log("addSurvey -> json", result)
-
     const stops = await thread.getPosts()
-    console.log("addSurvey -> stops", stops)
 
     dispatch({
         type: ADD_SOUNDWALK_THREAD,
@@ -43,6 +38,15 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any
 }
 
 // TODO: remove survey 
+export const removeSurvey = ({ state, dispatch }: AppContext) => async () => {
+    const {
+        user: { selectedSoundwalkThread: { thread, stops } }
+    } = state;
+
+
+    console.log("removeSurvey -> thread, stops", thread, stops)
+}
+
 
 export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
 
@@ -58,7 +62,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 
     // Join new soundwalk when first created
     const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
-    await soundwalk.post('first');
+    // await soundwalk.post('first');
 
     // post to the soundwalk list!
     // center - draw the map from this coordinate 
@@ -109,6 +113,9 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
         const soundwalkName = picked[0].message.name
         const stops = await selectedSoundwalkThread.getPosts();
+
+        // add to the users state to get back later
+        await space.public.set("selectedSoundwalk", postId)
 
         dispatch({
             type: PICK_SOUNDWALK,

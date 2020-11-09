@@ -1,7 +1,7 @@
 import React from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
-
+import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 
@@ -24,6 +24,14 @@ const Map = ReactMapboxGl({
 
 
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
+    const { state, dispatch } = React.useContext(appContext);
+    // const { user: { selectedSoundwalkThread: { stops } } } = state
+
+    // just because stops is blank before you pick one 
+    // TODO: set the selected thread by the one the user previously had open
+    // console.log("stops", stops)
+
+
     const lineLayout = {
         'line-cap': 'round' as 'round',
         'line-join': 'round' as 'round'
@@ -53,6 +61,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         }
     }
 
+    // TODO: display stops for chosen soundwalk here 
     return (
         <>
             <Map

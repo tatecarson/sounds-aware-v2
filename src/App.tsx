@@ -53,6 +53,7 @@ const App: React.FC = () => {
   const [state, dispatch] = React.useReducer(appReducer, initialState);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
+
   const { loggedIn } = state.user;
 
   useAsyncEffect(async () => {

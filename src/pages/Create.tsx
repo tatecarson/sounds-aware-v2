@@ -119,8 +119,6 @@ const Create: React.FC = () => {
           <IonFabList side="top">
             <IonFabButton color="light" onClick={onClickEdit} ><IonIcon icon={create} /></IonFabButton>
             <IonFabButton onClick={() => setShowAlert(true)}><IonIcon icon={trashOutline} /></IonFabButton>
-
-
           </IonFabList>
         </IonFab>
 

@@ -61,6 +61,9 @@ export const login = ({ state, dispatch }: AppContext) => async (
 
         const soundwalks = await thread.getPosts()
 
+        const selectedSoundwalk = await space.public.get('selectedSoundwalk') || ""
+        console.log("selectedSoundwalk", selectedSoundwalk)
+
         const moderators: string[] = (
             await thread.listModerators()
         ).map((m: string) => m.toLowerCase());
@@ -82,7 +85,8 @@ export const login = ({ state, dispatch }: AppContext) => async (
             loading: false,
             profileImg,
             bookmarksSpace: space,
-            selectedSoundwalk: '',
+            selectedSoundwalk,
+            selectedSoundwalkThread: "",
             isAdmin: moderators.includes(userDid3),
             did3: userDid3,
         };
@@ -97,6 +101,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
                 moderators,
             },
         });
+
         console.timeLog("finish login");
         return user as User;
     } catch (error) {

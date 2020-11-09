@@ -91,8 +91,8 @@ export const initialState: AppState = {
     user: {
         loggedIn: false,
         loading: false,
-        selectedSoundwalk: undefined,
-        selectedSoundwalkThread: undefined
+        selectedSoundwalk: "Home",
+        selectedSoundwalkThread: { stops: [""], thread: null }
     },
     posts: undefined,
     soundwalks: undefined,

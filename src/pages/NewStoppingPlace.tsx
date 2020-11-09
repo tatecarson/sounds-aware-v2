@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useHistory } from "react-router-dom";
 import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
 import appContext from "../services/appContext";
-
 import * as Survey from "survey-react";
 import * as widgets from "surveyjs-widgets"
 import { json } from "../data/survey_json";
+import useGeolocation from '@rooks/use-geolocation';
 import "survey-react/survey.css";
 import "./NewStoppingPlace.css"
 import { addSurvey } from '../services/walkActions';
@@ -16,21 +16,28 @@ window.survey = model;
 
 widgets.microphone(Survey);
 
-// FIXME: after add survey it doesn't let you add anymore
-// this is only sort of working
-// showCompletedPage: false, is not working either..
 const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
+    const location = useGeolocation()
 
     const handleAddStop = async (result: any) => {
         try {
-            await addSurvey({ state, dispatch })(result.data)
+            const addLocation = Object.assign({ location }, result.data)
+            await addSurvey({ state, dispatch })(addLocation)
+
+            model.showCompletedPage = false; //not working
+            // allows retaking of survey
+            model.clear();
+            model.render()
+
+            // go back to create without an onClick event
             history.push('/create')
         } catch (error) {
             console.error(error)
         }
     }
+
     return (
         <IonPage>
             <IonContent>
@@ -39,7 +46,7 @@ const NewStoppingPlace: React.FC = () => {
                         <IonTitle size="large">Survey</IonTitle>
                     </IonToolbar>
                 </IonHeader>
-                <Survey.Survey model={model} onComplete={handleAddStop} />
+                <Survey.Survey model={model} onComplete={handleAddStop} showCompletedPage={false} />
             </IonContent>
         </IonPage>
     );
