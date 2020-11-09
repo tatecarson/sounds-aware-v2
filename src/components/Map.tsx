@@ -61,7 +61,7 @@ const Map: React.FC<MapProps> = ({ height }) => {
                 onClose={() => setShowModal(false)}
                 anchor={ANCHOR.bottom}
             >
-                <StoppingPlace
+                <StoppingPlace stop={'test'}
                     onDismissModal={() => setShowModal(false)}
                 />
             </Drawer>

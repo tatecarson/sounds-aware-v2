@@ -27,6 +27,8 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
     // TODO: only show soundwalks that the current user didn't make 
     // TODO: add name to the soundwalk playing screen when clicked on 
+
+    // FIXME: broke this somehow OOPS
     soundwalks.map((soundwalks: any) => soundwalks.message.mapCenter)
         .forEach((mapCenter: [number, number], index: any) => {
             const randZoom = Math.random() * 15

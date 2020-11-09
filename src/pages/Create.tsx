@@ -13,12 +13,13 @@ import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 import { WALLET_TYPE } from "../types/app";
 
 const Create: React.FC = () => {
+  const { state, dispatch } = React.useContext(appContext);
+
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
-  const { state, dispatch } = React.useContext(appContext);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
   const { soundwalks, user: { did3, selectedSoundwalk } } = state;

@@ -38,13 +38,19 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any
 }
 
 // TODO: remove survey 
-export const removeSurvey = ({ state, dispatch }: AppContext) => async () => {
+// postId - id of the previously clicked on post
+export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const {
         user: { selectedSoundwalkThread: { thread, stops } }
     } = state;
 
 
+    await thread.deletePost(postId)
+
+    // TODO: add thhis to state
     console.log("removeSurvey -> thread, stops", thread, stops)
+
+    console.log("removeSurvey -> postId", postId)
 }
 
 

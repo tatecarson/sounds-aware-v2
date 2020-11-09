@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 import appContext from "../services/appContext";
@@ -26,6 +26,7 @@ const Map = ReactMapboxGl({
 
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state, dispatch } = React.useContext(appContext);
+    const [pressStop, setPressStop] = useState()
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
     const lineLayout = {
@@ -44,14 +45,13 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         setShowModal(true);
         setShowStoppingPlace(true);
         setShowMySoundwalks(false);
-        console.log('clicking on marker')
     }
 
-    const renderDrawerContent = () => {
+    const renderDrawerContent = (stop: any) => {
         if (showStoppingPlace) {
-            return <StoppingPlace
-                onDismissModal={() => setShowModal(false)}
-            />
+
+            // console.log("renderDrawerContent -> stop", stop)
+            return <StoppingPlace stop={stop} onDismissModal={() => setShowModal(false)} />
         } else if (showMySoundwalks) {
             return <MySoundwalks onDismissModal={() => setShowModal(false)}></MySoundwalks>;
         }
@@ -71,14 +71,14 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                     height: height
                 }}
                 onStyleLoad={(map) => map.resize()}
-            // onClick={onClickMap}
             >
                 <Layer type="line" layout={lineLayout} paint={linePaint}>
                     <Feature coordinates={route} />
                 </Layer>
                 <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
-                    {stops.length > 0 && stops.map((stop: any) => stop.message.location).map((location: any, index: any) =>
-                        <Feature coordinates={[location.lng, location.lat]} onClick={onClickMarker} key={index} />
+                    {stops.length > 0 && stops.map((stop: any, index: any) =>
+                        <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                            onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />
                     )}
                 </Layer>
 
@@ -89,7 +89,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                 onClose={() => setShowModal(false)}
                 anchor={ANCHOR.bottom}
             >
-                {renderDrawerContent()}
+                {renderDrawerContent(pressStop)}
             </Drawer>
         </>
     );
