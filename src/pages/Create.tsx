@@ -40,6 +40,8 @@ const Create: React.FC = () => {
       console.time('start login')
       await handleLogin('web3');
       console.timeLog("finish login")
+    } else {
+      setLoading(false)
     }
   }, []);
 

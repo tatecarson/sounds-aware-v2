@@ -9,6 +9,7 @@ import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk } from "../services/walkActions";
 
+
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
@@ -18,15 +19,15 @@ const Home: React.FC = () => {
     console.time('start login')
     await handleLogin('web3');
     console.timeLog("finish login")
-    // setLoading(false);
-    // setLoggedIn(true)
   }, []);
 
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
       // toggleModalOpen();
-      await login({ state, dispatch })(wallet);
-      setLoggedIn(true)
+      if (!state.user.loggedIn) {
+        await login({ state, dispatch })(wallet);
+        setLoggedIn(true)
+      }
     } catch (error) {
       console.error(error);
     }

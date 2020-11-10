@@ -60,6 +60,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     // draw the first stop in the center 
     const center = stops[0].message.location || { center: { lat: 30, lng: -90 } }
 
+    console.log("center", center)
     return (
         <>
             <Map
