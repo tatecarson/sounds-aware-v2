@@ -46,13 +46,10 @@ const Home: React.FC = () => {
       <IonContent >
         <IonHeader collapse="condense">
           <IonToolbar>
-            {/* <IonTitle size="large">Survey</IonTitle>
-                         */}
+
             <ProfileHover address={state.user.walletAddress}></ProfileHover>
           </IonToolbar>
         </IonHeader>
-
-        {/* <IonButton onClick={() => setShowModal(true)}>Show Modal</IonButton> */}
         <Map height="100%"></Map>
       </IonContent>
     </IonPage>

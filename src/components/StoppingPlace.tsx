@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent } from '@ionic/react';
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent, IonAlert } from '@ionic/react';
 import { IonIcon } from '@ionic/react'
 import { trashOutline } from 'ionicons/icons'
 import appContext from "../services/appContext";
@@ -12,15 +12,12 @@ interface OwnProps {
   stop: any;
 }
 
-
 type SessionListFilterProps = OwnProps
 
-
-
-// TODO: add the alert to tell the user deleting is permanent
 const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop }) => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
+
 
   const handleRemoveSurvey = async (stop: any) => {
     try {
@@ -31,7 +28,6 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
     }
   }
 
-  console.log("stop ->>>", stop)
   return (
     <>
       <IonHeader translucent={true}>
@@ -44,7 +40,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
 
           <IonTitle>
             Stopping Place
-              </IonTitle>
+          </IonTitle>
 
           <IonButtons slot="end">
             <IonButton onClick={onDismissModal} strong>Done</IonButton>
@@ -52,6 +48,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
         </IonToolbar>
       </IonHeader>
 
+      {/* Can't figure out the alert coming from the drawer, it cancels the alert */}
       <IonContent>
         <div className="location-background">
           <h2>{selectedSoundwalk}</h2>

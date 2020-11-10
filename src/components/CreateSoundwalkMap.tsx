@@ -6,7 +6,6 @@ import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 
 import './Map.css';
-import { stopSharp } from 'ionicons/icons';
 
 interface MapProps {
     height: string;
@@ -27,6 +26,8 @@ const Map = ReactMapboxGl({
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state, dispatch } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
+    const [showAlert, setShowAlert] = useState(true);
+
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
     const lineLayout = {
@@ -49,8 +50,6 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
 
     const renderDrawerContent = (stop: any) => {
         if (showStoppingPlace) {
-
-            // console.log("renderDrawerContent -> stop", stop)
             return <StoppingPlace stop={stop} onDismissModal={() => setShowModal(false)} />
         } else if (showMySoundwalks) {
             return <MySoundwalks onDismissModal={() => setShowModal(false)}></MySoundwalks>;
@@ -58,9 +57,9 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     }
 
     // draw the first stop in the center 
-    const center = stops[0].message.location || { center: { lat: 30, lng: -90 } }
+    // if there are no stops give it a value 
+    const center = stops.length > 0 ? stops[0].message.location : { lat: 30, lng: -90 }
 
-    console.log("center", center)
     return (
         <>
             <Map

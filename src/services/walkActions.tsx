@@ -1,6 +1,6 @@
 import Box from "3box";
 import { AppContext, ConfigFile, AppState } from '../types/app'
-import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD } from '../types/actions'
+import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -37,20 +37,18 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any
     })
 }
 
-// TODO: remove survey 
 // postId - id of the previously clicked on post
 export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const {
         user: { selectedSoundwalkThread: { thread, stops } }
     } = state;
 
-
     await thread.deletePost(postId)
 
-    // TODO: add thhis to state
-    console.log("removeSurvey -> thread, stops", thread, stops)
-
-    console.log("removeSurvey -> postId", postId)
+    dispatch({
+        type: REMOVE_SOUNDWALK_STOP,
+        value: postId
+    })
 }
 
 

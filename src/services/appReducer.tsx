@@ -51,8 +51,14 @@ const appReducer = (state: AppState, action: AppAction) => {
 
         case REMOVE_SOUNDWALK_STOP: {
             const { user: { selectedSoundwalkThread: { stops } } } = state
-
+            const postId = action.value;
             console.log("appReducer -> stops", stops)
+
+            const getStopIndexById = stops.map((stop: any) => stop.postId === postId)
+
+            const indexOfId = getStopIndexById.indexOf(true)
+
+            const removed = stops.splice(indexOfId, 1)
 
             return { ...state, stops } as AppState;
         }
