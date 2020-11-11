@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
+import useGeolocation from '@rooks/use-geolocation';
+import get from 'lodash.get'
 
 import './Map.css';
 
@@ -27,6 +29,9 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     const { state, dispatch } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
     const [showAlert, setShowAlert] = useState(true);
+    const [geolocation, setGeolocation] = useState<any>()
+    const location: any = useGeolocation()
+    console.log("location", location)
 
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
@@ -56,33 +61,31 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         }
     }
 
-    // draw the first stop in the center 
-    // if there are no stops give it a value 
-    const center = stops.length > 0 ? stops[0].message.location : { lat: 30, lng: -90 }
-
     return (
         <>
-            <Map
-                // eslint-disable-next-line
-                style="mapbox://styles/mapbox/streets-v8"
-                zoom={[14.37]}
-                center={[center.lng, center.lat]}
-                containerStyle={{
-                    height: height
-                }}
-                onStyleLoad={(map) => map.resize()}
-            >
-                <Layer type="line" layout={lineLayout} paint={linePaint}>
-                    <Feature coordinates={route} />
-                </Layer>
-                <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
-                    {stops.length > 0 && stops.map((stop: any, index: any) =>
-                        <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                            onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />
-                    )}
-                </Layer>
+            {
+                location && <Map
+                    // eslint-disable-next-line
+                    style="mapbox://styles/mapbox/streets-v8"
+                    zoom={[14.37]}
+                    center={[location.lng, location.lat]}
+                    containerStyle={{
+                        height: height
+                    }}
+                    onStyleLoad={(map) => map.resize()}
+                >
+                    <Layer type="line" layout={lineLayout} paint={linePaint}>
+                        <Feature coordinates={route} />
+                    </Layer>
+                    <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
+                        {stops.length > 0 && stops.map((stop: any, index: any) =>
+                            <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                                onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />
+                        )}
+                    </Layer>
 
-            </Map>
+                </Map>
+            }
             <Drawer
                 isOpen={showModal}
                 autoFocus
