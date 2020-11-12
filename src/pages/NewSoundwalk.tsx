@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput } from '@ionic/react';
 
 // FIXME: need some padding after the input
@@ -7,15 +7,16 @@ import { addSoundwalk, selectSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
 import useAsyncEffect from 'use-async-effect';
 
+// FIXME: an error displaying map when adding a new soundwalk
 const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState<string>();
-    const [loading, setLoading] = React.useState<boolean>(true);
+    // const [loading, setLoading] = React.useState<boolean>(true);
     const [addedSoundwalk, setAddedSoundwalk] = useState<boolean>(false)
-    const { soundwalks } = state;
+    // const { soundwalks } = state;
 
     const handleAddSoundwalk = async (name: any) => {
-        setLoading(true);
+        // setLoading(true);
         try {
             await addSoundwalk({ state, dispatch })(name)
 

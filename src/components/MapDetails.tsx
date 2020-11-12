@@ -3,7 +3,6 @@
 import React from 'react';
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
 import ReactMapboxGl from 'react-mapbox-gl';
-import ProfileHover from 'profile-hover'
 import Username from './Username'
 
 interface ContainerProps {

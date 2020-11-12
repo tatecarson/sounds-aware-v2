@@ -20,17 +20,18 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     const { state, dispatch } = React.useContext(appContext);
     const [selected, setSelected] = useState<string>('Lake');
 
-    const { soundwalks, user: { did3 }, thread } = state;
+    const { soundwalks, user: { did3 } } = state;
 
+    // const {thread } = state; 
     // very useful for flushing out soundwalks list 
-    const anAsyncFunction = async (item: any) => {
-        return thread.deletePost(item)
-    }
+    // const anAsyncFunction = async (item: any) => {
+    //     return thread.deletePost(item)
+    // }
 
-    const ids = soundwalks.map((sw: any) => sw.postId)
-    const getData = async () => {
-        return Promise.all(ids.map((item: any) => anAsyncFunction(item)))
-    }
+    // const ids = soundwalks.map((sw: any) => sw.postId)
+    // const getData = async () => {
+    //     return Promise.all(ids.map((item: any) => anAsyncFunction(item)))
+    // }
 
     const handleSelectSoundwalk = async (soundwalkName: any) => {
         try {

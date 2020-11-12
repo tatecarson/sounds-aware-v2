@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 import useGeolocation from '@rooks/use-geolocation';
-import get from 'lodash.get'
 
 import './Map.css';
 
@@ -26,10 +25,8 @@ const Map = ReactMapboxGl({
 
 
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
-    const { state, dispatch } = React.useContext(appContext);
+    const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
-    const [showAlert, setShowAlert] = useState(true);
-    const [geolocation, setGeolocation] = useState<any>()
     const location: any = useGeolocation()
     console.log("location", location)
 

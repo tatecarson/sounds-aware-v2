@@ -40,7 +40,7 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any
 // postId - id of the previously clicked on post
 export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const {
-        user: { selectedSoundwalkThread: { thread, stops } }
+        user: { selectedSoundwalkThread: { thread } }
     } = state;
 
     await thread.deletePost(postId)
@@ -57,7 +57,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     const {
         thread,
         space,
-        user: { did3, walletAddress },
+        user: { walletAddress },
     } = state;
 
     if (!space) {
@@ -84,8 +84,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
     const {
         soundwalks,
-        thread,
-        user: { did3 },
+        thread
     } = state;
 
     const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
@@ -100,7 +99,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 
 // Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
-    const { space, user, soundwalks } = state;
+    const { space, soundwalks } = state;
     let picked;
 
     // handles selecting by name when adding 
@@ -142,11 +141,10 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     const {
         thread,
-        soundwalks,
-        user: { did3 },
     } = state;
 
     console.log("state", state)
 
     const soundwalksList = await thread.getPosts()
+    return soundwalksList;
 }

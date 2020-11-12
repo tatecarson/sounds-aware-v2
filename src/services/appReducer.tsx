@@ -58,7 +58,7 @@ const appReducer = (state: AppState, action: AppAction) => {
 
             const indexOfId = getStopIndexById.indexOf(true)
 
-            const removed = stops.splice(indexOfId, 1)
+            stops.splice(indexOfId, 1)
 
             return { ...state, stops } as AppState;
         }
@@ -73,7 +73,7 @@ const appReducer = (state: AppState, action: AppAction) => {
             const indexOfName = getWalkbyName.indexOf(true)
 
             // remove that index from the original state array 
-            const removed = soundwalks.splice(indexOfName, 1)
+            soundwalks.splice(indexOfName, 1)
 
 
             return { ...state, soundwalks } as AppState;

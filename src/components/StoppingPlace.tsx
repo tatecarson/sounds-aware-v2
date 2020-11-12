@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
-import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent, IonAlert } from '@ionic/react';
+import React from 'react';
+import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent } from '@ionic/react';
 import { IonIcon } from '@ionic/react'
 import { trashOutline } from 'ionicons/icons'
 import appContext from "../services/appContext";

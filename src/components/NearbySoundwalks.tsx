@@ -2,14 +2,13 @@ import React from 'react';
 import SwiperCore, { Scrollbar, A11y } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import appContext from "../services/appContext";
-import { AppContext, AppState } from '../types/app'
 import MapDetails from './MapDetails';
 import './NearbySoundwalks.css'
 
 // Import Swiper styles
 import 'swiper/swiper.scss';
 import 'swiper/components/scrollbar/scrollbar.scss';
-import { any } from 'prop-types';
+
 
 
 // install Swiper components
@@ -20,8 +19,8 @@ interface ContainerProps {
 }
 
 const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
-    const { state, dispatch } = React.useContext(appContext);
-    const { soundwalks, user: { did3, selectedSoundwalk } } = state;
+    const { state } = React.useContext(appContext);
+    const { soundwalks } = state;
 
     const slides: JSX.Element[] = [];
 

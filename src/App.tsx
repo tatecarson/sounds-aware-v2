@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Context from "./services/appContext";
 import { Redirect, Route } from 'react-router-dom';
 import {
@@ -54,7 +54,7 @@ const App: React.FC = () => {
   const [loading, setLoading] = React.useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
 
-  const { loggedIn } = state.user;
+  // const { loggedIn } = state.user;
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");

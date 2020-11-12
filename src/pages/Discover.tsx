@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import useAsyncEffect from "use-async-effect";
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import { WALLET_TYPE } from "../types/app";

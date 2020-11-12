@@ -4,7 +4,7 @@ import {
   IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
   IonTitle, IonFabList, IonAlert, IonLoading
 } from '@ionic/react';
-import { create, addCircle, settings, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
+import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import { getSurvey } from '../services/walkActions'
 import { login } from "../services/userActions";
@@ -22,7 +22,7 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const { soundwalks, user: { did3, selectedSoundwalk } } = state;
+  const { user: { selectedSoundwalk } } = state;
 
   // Login 
   const handleLogin = async (wallet: WALLET_TYPE) => {
@@ -64,7 +64,7 @@ const Create: React.FC = () => {
   const handleSurvey = async () => {
     try {
       const survey = await getSurvey({ state, dispatch })()
-      console.log(selectedSoundwalk)
+      console.log(selectedSoundwalk, survey)
     } catch (error) {
       console.error(error);
     }
