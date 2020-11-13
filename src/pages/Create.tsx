@@ -64,7 +64,8 @@ const Create: React.FC = () => {
   const handleSurvey = async () => {
     try {
       const survey = await getSurvey({ state, dispatch })()
-      console.log(selectedSoundwalk, survey)
+      console.log("survey", survey)
+      console.log(selectedSoundwalk)
     } catch (error) {
       console.error(error);
     }
@@ -92,6 +93,7 @@ const Create: React.FC = () => {
     }
 
   }, [deletedSoundwalk])
+
 
   return (
     <IonPage>

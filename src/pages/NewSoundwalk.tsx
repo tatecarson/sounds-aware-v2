@@ -7,7 +7,6 @@ import { addSoundwalk, selectSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
 import useAsyncEffect from 'use-async-effect';
 
-// FIXME: an error displaying map when adding a new soundwalk
 const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState<string>();

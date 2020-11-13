@@ -23,7 +23,6 @@ const Map = ReactMapboxGl({
     interactive: true
 });
 
-
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
@@ -31,6 +30,8 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     console.log("location", location)
 
     const { user: { selectedSoundwalkThread: { stops } } } = state
+
+    console.log("stops", stops, stops.length > 0)
 
     const lineLayout = {
         'line-cap': 'round' as 'round',
@@ -61,7 +62,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     return (
         <>
             {
-                location && <Map
+                location && state && <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[14.37]}
@@ -75,9 +76,11 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                         <Feature coordinates={route} />
                     </Layer>
                     <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
-                        {stops.length > 0 && stops.map((stop: any, index: any) =>
-                            <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                                onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />
+                        {/* Check for no stops and filter out old soundwalks with no location property */}
+                        {stops.length > 0 && stops[0].message.hasOwnProperty('location') && stops.map((stop: any, index: any) =>
+                            (
+                                <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                                    onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />)
                         )}
                     </Layer>
 

@@ -81,6 +81,8 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
     });
 }
 
+// FIXME: remove soundwalk by ID also 
+// copy the same login thats in the select function 
 export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
     const {
         soundwalks,
@@ -102,6 +104,9 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
     const { space, soundwalks } = state;
     let picked;
 
+    console.log("selectSoundwalk -> postId", postId)
+
+
     // handles selecting by name when adding 
     if (typeof postId === 'object') {
         picked = soundwalks.filter((item: any) => item.message.name === postId.selected)
@@ -111,6 +116,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
     }
     // convert back from ID to name
 
+    console.log("selectSoundwalk -> picked", picked)
 
     if (picked.length > 0) {
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
@@ -137,6 +143,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
         })
     }
 }
+
 
 export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     const {

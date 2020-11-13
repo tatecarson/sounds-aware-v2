@@ -75,7 +75,6 @@ const appReducer = (state: AppState, action: AppAction) => {
             // remove that index from the original state array 
             soundwalks.splice(indexOfName, 1)
 
-
             return { ...state, soundwalks } as AppState;
         }
         //   case ADD_POST: {
