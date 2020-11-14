@@ -1,26 +1,10 @@
 export const json = {
-  // title: "Product Feedback Survey Example",
-  // showProgressBar: "top",
-  showCompletedPage: false,
   pages: [
     {
       elements: [
         {
           type: "microphone",
-          name: "cq1",
-          // text: "Some Text",
-        },
-        {
-          type: "tagbox",
-          name: "position-tags",
-          title: "Choose job positions (Select2 Tagbox)...",
-          choices: [
-            "1|Designer",
-            "2|Front-end Developer",
-            "3|Back-end Developer",
-            "4|Database Administrator",
-            "5|System Engineer",
-          ],
+          name: "Record",
         },
         {
           type: "dropdown",
