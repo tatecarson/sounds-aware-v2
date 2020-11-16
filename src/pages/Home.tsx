@@ -9,7 +9,6 @@ import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk } from "../services/walkActions";
 
-
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;

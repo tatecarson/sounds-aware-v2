@@ -46,7 +46,8 @@
     "surveyjs-widgets": "^1.8.6",
     "swiper": "^6.2.0",
     "typescript": "3.8.3",
-    "use-async-effect": "^2.2.2"
+    "use-async-effect": "^2.2.2",
+    "vconsole": "^3.3.4"
   },
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
