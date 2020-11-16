@@ -4,13 +4,18 @@ import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/rea
 import appContext from "../services/appContext";
 import * as Survey from "survey-react";
 import "survey-react/survey.css";
+import "nouislider/distribute/nouislider.min.css";
+import { init as customWidget } from '../utils/microphone';
+import * as widgets from 'surveyjs-widgets';
 import { json } from "../data/survey_json";
 import useGeolocation from '@rooks/use-geolocation';
 // import "./NewStoppingPlace.css"
 import { addSurvey } from '../services/walkActions';
-import { init as customWidget } from '../utils/microphone';
 
 Survey.StylesManager.applyTheme("stone");
+
+widgets.nouislider(Survey);
+customWidget(Survey)
 
 const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
@@ -18,7 +23,6 @@ const NewStoppingPlace: React.FC = () => {
     const location = useGeolocation()
 
     const survey = new Survey.Model(json)
-    customWidget(Survey)
 
     const handleAddStop = async (result: any) => {
         try {

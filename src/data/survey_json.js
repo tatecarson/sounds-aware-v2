@@ -1,120 +1,134 @@
 export const json = {
   pages: [
     {
+      name: "page1",
       elements: [
+        { type: "microphone", name: "Record" },
         {
-          type: "microphone",
-          name: "Record",
-        },
-        {
-          type: "dropdown",
-          name: "position-s2",
-          title: "Choose job position (Select2)...",
-          renderAs: "select2",
-          choices: [
-            "1|Designer",
-            "2|Front-end Developer",
-            "3|Back-end Developer",
-            "4|Database Administrator",
-            "5|System Engineer",
-          ],
-        },
-        {
-          type: "radiogroup",
-          name: "position",
-          title: "Choose job position (iCheck)...",
-          isRequired: true,
-          colCount: 0,
-          choices: [
-            "1|Designer",
-            "2|Front-end Developer",
-            "3|Back-end Developer",
-            "4|Database Administrator",
-            "5|System Engineer",
-          ],
-        },
-        {
-          type: "radiogroup",
-          name: "position-pc",
-          title: "Choose job position (Pretty checkbox)...",
-          isRequired: true,
-          renderAs: "prettycheckbox",
-          colCount: 0,
-          choices: [
-            "1|Designer",
-            "2|Front-end Developer",
-            "3|Back-end Developer",
-            "4|Database Administrator",
-            "5|System Engineer",
-          ],
-        },
-        {
-          type: "barrating",
-          name: "barrating1",
-          ratingTheme: "css-stars",
-          title: "Please rate the movie you've just watched",
-          choices: ["1", "2", "3", "4", "5"],
-        },
-        {
-          type: "imagepicker",
-          name: "choosepicture",
-          title: "What animal would you like to see first ?",
-          choices: [
+          type: "panel",
+          name: "panel2",
+          elements: [
             {
-              value: "lion",
-              imageLink:
-                "https://surveyjs.io/Content/Images/examples/image-picker/lion.jpg",
+              type: "rating",
+              name: "question_quiet",
+              title: "Quiet",
+              rateMax: 7,
             },
             {
-              value: "giraffe",
-              imageLink:
-                "https://surveyjs.io/Content/Images/examples/image-picker/giraffe.jpg",
+              type: "rating",
+              name: "question_tranquil",
+              title: "Tranquil",
+              rateMax: 7,
             },
             {
-              value: "panda",
-              imageLink:
-                "https://surveyjs.io/Content/Images/examples/image-picker/panda.jpg",
+              type: "rating",
+              name: "question_calm",
+              title: "Calm",
+              rateMax: 7,
             },
             {
-              value: "camel",
-              imageLink:
-                "https://surveyjs.io/Content/Images/examples/image-picker/camel.jpg",
+              type: "rating",
+              name: "question_builtup",
+              title: "Built up",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_natural",
+              title: "Natural",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_biodiverse",
+              title: "Biodiverse",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_crowded",
+              title: "Crowded",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_Alone",
+              title: "Alone",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_accessible",
+              title: "Accessible",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_safe",
+              title: "Safe",
+              rateMax: 7,
             },
           ],
+          title:
+            "Thinking about describing this place, to what extent would you agree with these descriptors?",
+          description: "Rate using a scale from 1 (Disagree) - 7 (Agree).",
         },
         {
-          type: "bootstrapslider",
-          name: "bootstrapslider",
-        },
-        {
-          type: "dropdown",
-          renderAs: "select2",
-          choicesByUrl: {
-            url: "https://restcountries.eu/rest/v1/all",
-          },
-          name: "countries",
-          title: "Please select the country you have arrived from:",
-        },
-        {
-          type: "signaturepad",
-          name: "sign",
-          title: "Please enter your signature",
-        },
-        {
-          type: "sortablelist",
-          name: "lifepriopity",
-          title: "Life Priorities ",
-          isRequired: true,
-          colCount: 0,
-          choices: ["family", "work", "pets", "travels", "games"],
-        },
-        {
-          name: "date",
-          type: "datepicker",
-          inputType: "date",
-          title: "Your favorite date:",
-          dateFormat: "mm/dd/yy",
-          isRequired: true,
+          type: "panel",
+          name: "panel2",
+          elements: [
+            {
+              type: "rating",
+              name: "question_improve",
+              title: "improve your energy",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_incrase",
+              title: "increase the ability to concentrate",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_reduce",
+              title: "reduce any tension",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_become",
+              title: "become yourself again",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_ponder",
+              title: "ponder over your daily experiences",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_thinkaboutyourrelatinships",
+              title: "think about your relationships with others",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_thinkaboutimportantissues",
+              title: "think about important issues",
+              rateMax: 7,
+            },
+            {
+              type: "rating",
+              name: "question_seethings",
+              title: "see things in a new perspective",
+              rateMax: 7,
+            },
+          ],
+          title:
+            "To what extent do you agree that after having spent some time in this place today, you have now been able to",
+          description: "Rate using a scale from 1 (Disagree) - 7 (Agree).",
         },
       ],
     },

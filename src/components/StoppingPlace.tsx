@@ -27,6 +27,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
       console.error(error)
     }
   }
+  console.log("selected stop ", stop)
 
   return (
     <>
@@ -48,17 +49,16 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
         </IonToolbar>
       </IonHeader>
 
-      {/* Can't figure out the alert coming from the drawer, it cancels the alert */}
       <IonContent>
         <div className="location-background">
           <h2>{selectedSoundwalk}</h2>
         </div>
-        <div className="ion-padding location-detail">
+        {stop && <div className="ion-padding location-detail">
           <p>original recording</p>
-          <audio src="" controls></audio>
+          <audio src={stop.message.Record} controls></audio>
           <p>Restoration score: 0.8</p>
-          <p>By: {stop && stop.author}</p>
-        </div>
+          <p>By: {stop.author}</p>
+        </div>}
       </IonContent>
     </>
   );

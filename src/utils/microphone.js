@@ -1,4 +1,7 @@
 import RecordRTC from "recordrtc";
+
+// NOTE: 11/15/2020
+// Recording does not work on iOS outside of safari. I may make a native version of the app where people can record but leave it disabled if on the web version.
 export function init(Survey) {
   var widget = {
     name: "tates-microphone",

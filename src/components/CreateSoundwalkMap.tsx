@@ -27,11 +27,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
     const location: any = useGeolocation()
-    console.log("location", location)
-
     const { user: { selectedSoundwalkThread: { stops } } } = state
-
-    console.log("stops", stops, stops.length > 0)
 
     const lineLayout = {
         'line-cap': 'round' as 'round',
