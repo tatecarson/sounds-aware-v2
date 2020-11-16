@@ -97,7 +97,7 @@ const Create: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader collapse="condense">
+      <IonHeader>
         <IonToolbar>
           <IonTitle>{selectedSoundwalk ?? "Choose a Soundwalk"}</IonTitle>
           <IonButton onClick={handleSurvey}>Hello</IonButton>

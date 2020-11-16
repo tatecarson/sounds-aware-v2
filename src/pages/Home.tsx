@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, } from '@ionic/react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
 import Map from '../components/Map'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
 import './Home.css';
-import ProfileHover from 'profile-hover';
+// import ProfileHover from 'profile-hover';
 import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk } from "../services/walkActions";
@@ -42,11 +42,12 @@ const Home: React.FC = () => {
 
   return (
     <IonPage>
-      <IonContent >
-        <IonHeader collapse="condense">
+      <IonContent>
+        <IonHeader>
           <IonToolbar>
+            <IonTitle>{state.user.walletAddress}</IonTitle>
+            {/* <ProfileHover address={state.user.walletAddress}></ProfileHover> */}
 
-            <ProfileHover address={state.user.walletAddress}></ProfileHover>
           </IonToolbar>
         </IonHeader>
         <Map height="100%"></Map>

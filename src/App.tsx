@@ -15,7 +15,6 @@ import {
 import { IonReactRouter } from '@ionic/react-router';
 import { searchOutline, walkOutline, home } from 'ionicons/icons';
 
-
 import { initialState } from "./types/app";
 import appReducer from "./services/appReducer";
 import useAsyncEffect from "use-async-effect";

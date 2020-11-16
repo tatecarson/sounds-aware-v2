@@ -4,17 +4,13 @@ import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/rea
 import appContext from "../services/appContext";
 import * as Survey from "survey-react";
 import "survey-react/survey.css";
-import "nouislider/distribute/nouislider.min.css";
 import { init as customWidget } from '../utils/microphone';
-import * as widgets from 'surveyjs-widgets';
 import { json } from "../data/survey_json";
 import useGeolocation from '@rooks/use-geolocation';
-// import "./NewStoppingPlace.css"
 import { addSurvey } from '../services/walkActions';
 
 Survey.StylesManager.applyTheme("stone");
 
-widgets.nouislider(Survey);
 customWidget(Survey)
 
 const NewStoppingPlace: React.FC = () => {
@@ -29,7 +25,6 @@ const NewStoppingPlace: React.FC = () => {
             const addLocation = Object.assign({ location }, result.data)
             await addSurvey({ state, dispatch })(addLocation)
 
-            // survey.showCompletedPage = false; //not working
             // allows retaking of survey
             survey.clear();
             survey.render()
