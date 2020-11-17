@@ -94,12 +94,12 @@ const Create: React.FC = () => {
 
   }, [deletedSoundwalk])
 
-
+  const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>{selectedSoundwalk ?? "Choose a Soundwalk"}</IonTitle>
+          <IonTitle>{title ?? "Choose a Soundwalk"}</IonTitle>
           <IonButton onClick={handleSurvey}>Hello</IonButton>
         </IonToolbar>
       </IonHeader>

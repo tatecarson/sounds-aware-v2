@@ -10,9 +10,7 @@ import useAsyncEffect from 'use-async-effect';
 const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState<string>();
-    // const [loading, setLoading] = React.useState<boolean>(true);
     const [addedSoundwalk, setAddedSoundwalk] = useState<boolean>(false)
-    // const { soundwalks } = state;
 
     const handleAddSoundwalk = async (name: any) => {
         // setLoading(true);
@@ -29,7 +27,7 @@ const NewSoundwalk: React.FC = () => {
     // do this to wait for state to update
     useAsyncEffect(async () => {
         if (addedSoundwalk) {
-            await selectSoundwalk({ state, dispatch })({ selected: name })
+            await selectSoundwalk({ state, dispatch })(name)
             setName('')
             setAddedSoundwalk(false)
         }

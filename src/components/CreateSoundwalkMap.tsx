@@ -58,7 +58,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     return (
         <>
             {
-                location && state && <Map
+                location && <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[14.37]}
@@ -71,15 +71,16 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                     <Layer type="line" layout={lineLayout} paint={linePaint}>
                         <Feature coordinates={route} />
                     </Layer>
-                    <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
-                        {/* Check for no stops and filter out old soundwalks with no location property */}
-                        {stops.length > 0 && stops[0].message.hasOwnProperty('location') && stops.map((stop: any, index: any) =>
-                            (
-                                <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                                    onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />)
-                        )}
-                    </Layer>
-
+                    {
+                        stops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
+                            {/* Check for no stops and filter out old soundwalks with no location property */}
+                            {stops.length > 0 && stops[0].message.hasOwnProperty('location') && stops.map((stop: any, index: any) =>
+                                (
+                                    <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                                        onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />)
+                            )}
+                        </Layer>
+                    }
                 </Map>
             }
             <Drawer

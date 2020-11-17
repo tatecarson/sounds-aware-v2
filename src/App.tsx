@@ -9,7 +9,7 @@ import {
   IonTabBar,
   IonTabButton,
   IonTabs,
-  IonLoading
+  IonLoading,
 } from '@ionic/react';
 
 import { IonReactRouter } from '@ionic/react-router';
@@ -40,6 +40,9 @@ import '@ionic/react/css/display.css';
 import './theme/variables.css';
 import VConsole from 'vconsole';
 
+
+import ErrorBoundary from "./components/ErrorBoundary";
+
 // code-splitting 
 const Home = lazy(() => import('./pages/Home'));
 const Discover = lazy(() => import('./pages/Create'))
@@ -47,6 +50,9 @@ const Create = lazy(() => import('./pages/Create'))
 const Play = lazy(() => import('./pages/Play'))
 const NewSoundwalk = lazy(() => import('./pages/NewSoundwalk'))
 const NewStoppingPlace = lazy(() => import('./pages/NewStoppingPlace'))
+
+// Turn on for mobile testing
+const mobileTest = false;
 
 const App: React.FC = () => {
   const [state, dispatch] = React.useReducer(appReducer, initialState);
@@ -58,7 +64,9 @@ const App: React.FC = () => {
     console.timeLog("finish initApp()");
     setLoading(false);
 
-    new VConsole();
+    if (mobileTest) {
+      new VConsole();
+    }
   }, []);
 
   return (
@@ -75,34 +83,37 @@ const App: React.FC = () => {
         ) : (
             <IonApp>
               <IonReactRouter>
-                <Suspense fallback={<div>Loading...</div>}>
-                  <IonTabs>
-                    <IonRouterOutlet>
-                      <Route path="/home" component={Home} exact={true} />
-                      <Route path="/discover" component={Discover} exact={true} />
-                      <Route path="/create" component={Create} />
-                      <Route path="/play" component={Play} />
-                      <Route path="/new-soundwalk" component={NewSoundwalk} />
-                      <Route path="/new-stopping-place" component={NewStoppingPlace} />
-                      <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
-                    </IonRouterOutlet>
+                {/* Not entirely sure if this is working */}
+                <ErrorBoundary>
+                  <Suspense fallback={<div>Loading...</div>}>
+                    <IonTabs>
+                      <IonRouterOutlet>
+                        <Route path="/home" component={Home} exact={true} />
+                        <Route path="/discover" component={Discover} exact={true} />
+                        <Route path="/create" component={Create} />
+                        <Route path="/play" component={Play} />
+                        <Route path="/new-soundwalk" component={NewSoundwalk} />
+                        <Route path="/new-stopping-place" component={NewStoppingPlace} />
+                        <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
+                      </IonRouterOutlet>
 
-                    <IonTabBar slot="bottom">
-                      <IonTabButton tab="home" href="/home" >
-                        <IonIcon icon={home} />
-                        <IonLabel>Home</IonLabel>
-                      </IonTabButton>
-                      <IonTabButton tab="discover" href="/discover">
-                        <IonIcon icon={searchOutline} />
-                        <IonLabel>Discover</IonLabel>
-                      </IonTabButton>
-                      <IonTabButton tab="create" href="/create">
-                        <IonIcon icon={walkOutline} />
-                        <IonLabel>Create</IonLabel>
-                      </IonTabButton>
-                    </IonTabBar>
-                  </IonTabs>
-                </Suspense>
+                      <IonTabBar slot="bottom">
+                        <IonTabButton tab="home" href="/home" >
+                          <IonIcon icon={home} />
+                          <IonLabel>Home</IonLabel>
+                        </IonTabButton>
+                        <IonTabButton tab="discover" href="/discover">
+                          <IonIcon icon={searchOutline} />
+                          <IonLabel>Discover</IonLabel>
+                        </IonTabButton>
+                        <IonTabButton tab="create" href="/create">
+                          <IonIcon icon={walkOutline} />
+                          <IonLabel>Create</IonLabel>
+                        </IonTabButton>
+                      </IonTabBar>
+                    </IonTabs>
+                  </Suspense>
+                </ErrorBoundary>
               </IonReactRouter>
             </IonApp>
           )

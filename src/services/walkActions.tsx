@@ -66,7 +66,6 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 
     // Join new soundwalk when first created
     const soundwalk = await space.joinThread(soundwalkName, { firstModerator: walletAddress, members: false });
-    // await soundwalk.post('first');
 
     // post to the soundwalk list!
     // center - draw the map from this coordinate 
@@ -90,6 +89,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
     } = state;
 
     const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
+    console.log("removeSoundwalk -> getWalkbyName ", getWalkbyName)
     await thread.deletePost(getWalkbyName[0].postId)
 
     dispatch({
