@@ -52,7 +52,7 @@ const NewSoundwalk = lazy(() => import('./pages/NewSoundwalk'))
 const NewStoppingPlace = lazy(() => import('./pages/NewStoppingPlace'))
 
 // Turn on for mobile testing
-const mobileTest = false;
+const mobileTest = true;
 
 const App: React.FC = () => {
   const [state, dispatch] = React.useReducer(appReducer, initialState);
