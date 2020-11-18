@@ -44,7 +44,15 @@ const NewSoundwalk: React.FC = () => {
                 </IonHeader>
                 <div className="ion-padding">
                     <IonItem>
-                        <IonInput value={name} placeholder="Enter soundwalk name" onIonChange={e => setName(e.detail.value!)}></IonInput>
+                        <IonInput
+                            value={name}
+                            placeholder="Enter soundwalk name"
+                            onIonChange={e => setName(e.detail.value!)}
+                            // inputmode="text"
+                            type="text"
+                            minlength={2}
+                            maxlength={48}
+                        ></IonInput>
                     </IonItem>
 
                     {/* goes back to create but filled in with a new blank soundwalk */}

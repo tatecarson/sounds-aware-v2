@@ -51,7 +51,7 @@ export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: 
     })
 }
 
-
+// TODO: add name max so it doesn't conflict with ID
 export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
 
     const {
@@ -82,6 +82,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 
 // FIXME: remove soundwalk by ID also 
 // copy the same login thats in the select function 
+// FIXME: not automatically selecting after adding new soundwalk 
 export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
     const {
         soundwalks,
@@ -108,15 +109,15 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
 
 
     // handles selecting by name when adding 
-    if (typeof postId === 'object') {
-        picked = soundwalks.filter((item: any) => item.message.name === postId.selected)
+    // FIXME: fix this with jesse, trying to select by ID 
+    // hack to tell if its an ID or name, hopefuly no one adds a name thats this long, 
+    if (postId.length < 49) {
+        picked = soundwalks.filter((item: any) => item.message.name === postId)
     } else {
-        // if an id is padded in instead of a name
+        // if an id is added in instead of a name
         picked = soundwalks.filter((item: any) => item.postId === postId)
+        console.log("selectSoundwalk -> picked", picked)
     }
-    // convert back from ID to name
-
-    console.log("selectSoundwalk -> picked", picked)
 
     if (picked.length > 0) {
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)

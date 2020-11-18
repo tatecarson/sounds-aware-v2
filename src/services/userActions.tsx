@@ -63,7 +63,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
         console.log("soundwalks", soundwalks)
 
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
-        console.log("selectedSoundwalk", selectedSoundwalk)
+        console.log("selectedSoundwalk at login", selectedSoundwalk)
 
         const moderators: string[] = (
             await thread.listModerators()
