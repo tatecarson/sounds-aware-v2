@@ -33,6 +33,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     //     return Promise.all(ids.map((item: any) => anAsyncFunction(item)))
     // }
 
+    // FIXME: is this working? 
     const handleSelectSoundwalk = async (soundwalkName: any) => {
         try {
             const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName.selected)
@@ -52,6 +53,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     }
 
     // filter out the walks that I added before, might be able to remove this later
+    // FIXME: is this showing only my walks or other people's? 
     const mySoundwalks = soundwalks.filter((item: any) => item.author === did3)
         .map((item: any) => item.message)
         .filter((item: any) => typeof item == 'object')

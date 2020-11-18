@@ -45,7 +45,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 
 // code-splitting 
 const Home = lazy(() => import('./pages/Home'));
-const Discover = lazy(() => import('./pages/Create'))
+const Discover = lazy(() => import('./pages/Discover'))
 const Create = lazy(() => import('./pages/Create'))
 const Play = lazy(() => import('./pages/Play'))
 const NewSoundwalk = lazy(() => import('./pages/NewSoundwalk'))

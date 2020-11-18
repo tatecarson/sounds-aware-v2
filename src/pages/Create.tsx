@@ -74,8 +74,8 @@ const Create: React.FC = () => {
 
   const handleDeleteSoundwalk = async () => {
     try {
+      console.log("selectedSoundwalk", selectedSoundwalk)
       if (selectedSoundwalk) {
-        console.log("selectedSoundwalk", selectedSoundwalk)
         await removeSoundwalk({ state, dispatch })(selectedSoundwalk)
         setDeletedSoundwalk(true)
       } else {
@@ -130,8 +130,6 @@ const Create: React.FC = () => {
           ]}
         />
 
-        {/* DO THIS NEXXTTTTT */}
-        {/* TODO: when clicked it adds a stopping wherever user is with the survey */}
         <IonFab horizontal="start" vertical="bottom" slot="fixed">
           <IonFabButton color="dark"><IonIcon icon={chevronUpCircleOutline} /></IonFabButton>
           <IonFabList side="top">

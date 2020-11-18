@@ -1,5 +1,5 @@
 import React from 'react';
-import SwiperCore, { Scrollbar, A11y } from 'swiper';
+import SwiperCore, { Scrollbar } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import appContext from "../services/appContext";
 import MapDetails from './MapDetails';
@@ -9,10 +9,8 @@ import './NearbySoundwalks.css'
 import 'swiper/swiper.scss';
 import 'swiper/components/scrollbar/scrollbar.scss';
 
-
-
 // install Swiper components
-SwiperCore.use([Scrollbar, A11y]);
+SwiperCore.use([Scrollbar]);
 
 interface ContainerProps {
     name: string;
@@ -20,15 +18,15 @@ interface ContainerProps {
 
 const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
     const { state } = React.useContext(appContext);
-    const { soundwalks } = state;
+    const { soundwalks, user: { did3 } } = state;
 
     const slides: JSX.Element[] = [];
 
-    // TODO: only show soundwalks that the current user didn't make 
     // TODO: add name to the soundwalk playing screen when clicked on 
+    const otherUsersWalks = soundwalks.filter((soundwalk: any) => soundwalk.author !== did3)
+    console.log("otherUsersWalks", otherUsersWalks)
 
-    // FIXME: broke this somehow OOPS
-    soundwalks.map((soundwalks: any) => soundwalks.message.mapCenter)
+    otherUsersWalks.map((soundwalks: any) => soundwalks.message.mapCenter)
         .forEach((mapCenter: [number, number], index: any) => {
             const randZoom = Math.random() * 15
 
