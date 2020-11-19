@@ -4,7 +4,6 @@ import Map from '../components/Map'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
 import './Home.css';
-// import ProfileHover from 'profile-hover';
 import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk } from "../services/walkActions";
@@ -19,6 +18,7 @@ const Home: React.FC = () => {
     await handleLogin('web3');
     console.timeLog("finish login")
   }, []);
+
 
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {

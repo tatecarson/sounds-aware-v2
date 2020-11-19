@@ -36,9 +36,6 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, soundwalks } as AppState;
         }
 
-
-
-
         case PICK_SOUNDWALK: {
             const soundwalk = action.value.soundwalkName;
             return { ...state, user: { ...state.user, selectedSoundwalk: soundwalk } } as AppState;
@@ -77,34 +74,6 @@ const appReducer = (state: AppState, action: AppAction) => {
 
             return { ...state, soundwalks } as AppState;
         }
-        //   case ADD_POST: {
-        //     const posts = state.posts || [];
-        //     posts.unshift(action.value.post);
-        //     return { ...state, posts } as AppState;
-        //   }
-        //   case SET_POSTS: {
-        //     return { ...state, posts: action.value.posts } as AppState;
-        //   }
-        //   case DELETE_POST: {
-        //     const { postId } = action.value;
-        //     const index = state.posts?.findIndex(
-        //       (post) => post.threadData?.postId === postId
-        //     );
-        //     let posts = state.posts ? [...state.posts] : [];
-        //     if (typeof index !== "undefined" && index > -1) {
-        //       posts.splice(index, 1);
-        //     }
-
-        //     return { ...state, posts } as AppState;
-        //   }
-        //   case SET_MODERATORS: {
-        //     const { moderators } = action.value;
-        //     return { ...state, moderators } as AppState;
-        //   }
-        //   case SET_MODERATOR_NAMES: {
-        //     const { moderatorNames } = action.value;
-        //     return { ...state, moderatorNames } as AppState;
-        //   }
         default:
             throw new Error();
     }

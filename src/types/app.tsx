@@ -95,7 +95,7 @@ export const initialState: AppState = {
         selectedSoundwalkThread: { stops: [""], thread: null }
     },
     posts: undefined,
-    soundwalks: undefined,
+    soundwalks: [""],
     domain: "",
     title: "",
     threadAddress: "",

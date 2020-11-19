@@ -1,40 +1,43 @@
 import { LOG_IN, LOG_OUT, UPDATE_AUTH } from "../types/actions";
 import { WALLET_TYPE } from "../types/app"
 import { AppContext, User } from "../types/app";
-import localStorageTest from "../utils/localStorageTest";
 import Box from "3box";
+import Fortmatic from 'fortmatic';
+import Web3 from 'web3';
 
-const web3Alert = `This website utilizes Web3 technology to manage authentication and decentralized storage. To enable these features please enable cookies for this website in your browser settings.
-You will still be able to read articles, however other features will not be available.`;
 
 export const login = ({ state, dispatch }: AppContext) => async (
     walletType: WALLET_TYPE
 ) => {
     dispatch({ type: UPDATE_AUTH });
     const windowObj = window as any;
-    // const walletConnect = walletType === "walletConnect";
     console.log("start auth");
     console.time("finish login");
     try {
-        if (!localStorageTest()) {
-            window.alert(web3Alert);
-            throw new Error("Local storage is not enabled to use 3Box profiles");
+
+        const fm: any = new Fortmatic('pk_test_2A5919C1DF26C972');
+
+        if (window.ethereum) {
+            // Use MetaMask provider
+            window.web3 = new Web3(window.ethereum);
+        } else {
+            // Use Fortmatic provider
+            window.web3 = new Web3(fm.getProvider());
         }
-        else if (
-            typeof window.ethereum === "undefined" &&
-            (typeof window.web3 === "undefined" ||
-                typeof window.web3.currentProvider === "undefined")
-        ) {
-            throw new Error("No web3 provider");
-        }
+
         const provider =
-            // (walletConnect && windowObj.walletConnect) ||
-            windowObj.ethereum ||
-            windowObj.web3.currentProvider;
+            // windowObj.ethereum ||
+            windowObj.web3.currentProvider ||
+            windowObj.ethereum
+
+        console.log("provider", provider)
         const walletAddress = (await provider.enable())[0];
+        console.log(" walletAddress", walletAddress)
+
         if (!walletAddress) {
             throw new Error("No wallet address found");
         }
+
         const { spaceName, threadAddress } = state;
         const box = state.box || (await Box.create());
         await box.syncDone;
@@ -50,7 +53,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
         await space.syncDone;
         console.timeLog("finish space sync");
 
-        // TODO: eventually get rid of this thread but not yet because it has a lot attached to it
         console.log("join thread", threadAddress);
         console.time("finish open thread");
         const thread = await space.joinThreadByAddress(threadAddress, {
@@ -59,6 +61,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
         console.timeLog("finish open thread");
         const userDid3 = thread._user.DID;
 
+        console.log("thread", thread)
         const soundwalks = await thread.getPosts()
         console.log("soundwalks", soundwalks)
 
