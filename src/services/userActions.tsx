@@ -5,7 +5,6 @@ import Box from "3box";
 import Fortmatic from 'fortmatic';
 import Web3 from 'web3';
 
-
 export const login = ({ state, dispatch }: AppContext) => async (
     walletType: WALLET_TYPE
 ) => {
@@ -61,9 +60,18 @@ export const login = ({ state, dispatch }: AppContext) => async (
         console.timeLog("finish open thread");
         const userDid3 = thread._user.DID;
 
-        console.log("thread", thread)
-        const soundwalks = await thread.getPosts()
-        console.log("soundwalks", soundwalks)
+        // Subscribe if not already
+        await space.subscribeThread(threadAddress)
+
+        const subThread = await space.subscribedThreads()
+
+        console.log(`Opened ${thread} of ${userDid3}`)
+
+        console.log(`Subscribed to: ${subThread}`)
+        // FIXME: this is not loading on mobile 
+        // but strangely i can get them afterwards with getSurvey()
+        let soundwalks = await thread.getPosts()
+        console.log(`Got ${soundwalks} from ${thread}`)
 
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
         console.log("selectedSoundwalk at login", selectedSoundwalk)

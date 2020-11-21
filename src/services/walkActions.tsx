@@ -153,6 +153,11 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
 
     console.log("state", state)
 
-    const soundwalksList = await thread.getPosts()
-    return soundwalksList;
+    const soundwalks = await thread.getPosts()
+
+    dispatch({
+        type: "ADD_SOUNDWALK",
+        value: { soundwalks }
+    })
+    return soundwalks;
 }

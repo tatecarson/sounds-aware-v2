@@ -42,14 +42,15 @@ import VConsole from 'vconsole';
 
 
 import ErrorBoundary from "./components/ErrorBoundary";
+import retry from './utils/retry'
 
 // code-splitting 
-const Home = lazy(() => import('./pages/Home'));
-const Discover = lazy(() => import('./pages/Discover'))
-const Create = lazy(() => import('./pages/Create'))
-const Play = lazy(() => import('./pages/Play'))
-const NewSoundwalk = lazy(() => import('./pages/NewSoundwalk'))
-const NewStoppingPlace = lazy(() => import('./pages/NewStoppingPlace'))
+const Home = lazy(() => retry(() => import('./pages/Home')));
+const Discover = lazy(() => retry(() => import('./pages/Discover')))
+const Create = lazy(() => retry(() => import('./pages/Create')))
+const Play = lazy(() => retry(() => import('./pages/Play')))
+const NewSoundwalk = lazy(() => retry(() => import('./pages/NewSoundwalk')))
+const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace')))
 
 // Turn on for mobile testing
 const mobileTest = true;

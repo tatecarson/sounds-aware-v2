@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle, IonLoading } from '@ionic/react';
 import Map from '../components/Map'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
@@ -12,19 +12,16 @@ const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
   const [loggedIn, setLoggedIn] = useState(false);
-
-  useAsyncEffect(async () => {
-    console.time('start login')
-    await handleLogin('web3');
-    console.timeLog("finish login")
-  }, []);
-
+  const [loading, setLoading] = useState<boolean>(true);
 
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
       // toggleModalOpen();
       if (!state.user.loggedIn) {
         await login({ state, dispatch })(wallet);
+
+        // try to add soundwalks again? 
+
         setLoggedIn(true)
       }
     } catch (error) {
@@ -32,11 +29,21 @@ const Home: React.FC = () => {
     }
   };
 
-  // wait for state to update 
+  useAsyncEffect(async () => {
+    if (!state.user.loggedIn) {
+      console.time('start login')
+      await handleLogin('web3');
+      console.timeLog("finish login")
+    } else {
+      setLoading(false)
+    }
+  }, []);
+
+
   useAsyncEffect(async () => {
     if (loggedIn) {
       await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
-      // setLoggedIn(false)
+      setLoading(false)
     }
   }, [loggedIn])
 
@@ -50,7 +57,16 @@ const Home: React.FC = () => {
 
           </IonToolbar>
         </IonHeader>
-        <Map height="100%"></Map>
+        {loading ? (
+          <IonLoading
+            cssClass='my-custom-class'
+            isOpen={loading}
+            // onDidDismiss={() => setLoading(false)}
+            message={'Please wait...'}
+          // duration={10000}
+          />
+        ) : (<Map height="100%"></Map>)
+        }
       </IonContent>
     </IonPage>
   );
