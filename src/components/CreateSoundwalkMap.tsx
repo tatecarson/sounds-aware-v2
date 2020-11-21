@@ -55,6 +55,8 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         }
     }
 
+    // do me next
+    // FIXME: filter out null geolocations 
     return (
         <>
             {
@@ -74,10 +76,12 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
                     {
                         stops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {/* Check for no stops and filter out old soundwalks with no location property */}
+                            {/* Also check for  null geolocations */}
                             {stops.length > 0 && stops[0].message.hasOwnProperty('location') && stops.map((stop: any, index: any) =>
                                 (
-                                    <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                                        onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />)
+                                    stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                                        onClick={() => { onClickMarker(); setPressStop(stop) }} key={index} />
+                                )
                             )}
                         </Layer>
                     }

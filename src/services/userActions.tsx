@@ -71,6 +71,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
         // FIXME: this is not loading on mobile 
         // but strangely i can get them afterwards with getSurvey()
         let soundwalks = await thread.getPosts()
+        console.log("soundwalks", soundwalks)
         console.log(`Got ${soundwalks} from ${thread}`)
 
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"

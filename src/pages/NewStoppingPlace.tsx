@@ -16,12 +16,18 @@ customWidget(Survey)
 const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
-    const location = useGeolocation()
+    const location: any = useGeolocation()
+
+    console.log("location", location)
 
     const survey = new Survey.Model(json)
 
     const handleAddStop = async (result: any) => {
+
         try {
+            // FIXME: need to remove the soundwalk I added that has a null geolocation 
+
+            // NOTE: maybe there's a better way to handle the error if user denies location services
             const addLocation = Object.assign({ location }, result.data)
             await addSurvey({ state, dispatch })(addLocation)
 
@@ -44,7 +50,7 @@ const NewStoppingPlace: React.FC = () => {
                         <IonTitle size="large">Survey</IonTitle>
                     </IonToolbar>
                 </IonHeader>
-                <Survey.Survey model={survey} onComplete={handleAddStop} />
+                {location !== null ? <Survey.Survey model={survey} onComplete={handleAddStop} /> : <h1>Please enable location on your mobile device</h1>}
             </IonContent>
         </IonPage>
     );
