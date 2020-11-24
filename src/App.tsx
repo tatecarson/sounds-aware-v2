@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import Context from "./services/appContext";
-import { Redirect, Route } from 'react-router-dom';
+import { HashRouter, Redirect, Route } from 'react-router-dom';
 import {
   IonApp,
   IonIcon,
@@ -12,7 +12,8 @@ import {
   IonLoading,
 } from '@ionic/react';
 
-import { IonReactRouter } from '@ionic/react-router';
+import { IonReactRouter, IonReactHashRouter } from '@ionic/react-router';
+import IpfsRouter from 'ipfs-react-router'
 import { searchOutline, walkOutline, home } from 'ionicons/icons';
 
 import { initialState } from "./types/app";
@@ -83,8 +84,9 @@ const App: React.FC = () => {
           />
         ) : (
             <IonApp>
-              <IonReactRouter>
-                {/* Not entirely sure if this is working */}
+              {/* <IonReactRouter> */}
+              {/* TODO: trying to get some sort of hash routing going to work with ipfs */}
+              <IonReactHashRouter>
                 <ErrorBoundary>
                   <Suspense fallback={<div>Loading...</div>}>
                     <IonTabs>
@@ -96,6 +98,7 @@ const App: React.FC = () => {
                         <Route path="/new-soundwalk" component={NewSoundwalk} />
                         <Route path="/new-stopping-place" component={NewStoppingPlace} />
                         <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
+                        {/* <Route path="*" render={() => <Redirect to="/home" />} exact={true} /> */}
                       </IonRouterOutlet>
 
                       <IonTabBar slot="bottom">
@@ -115,7 +118,10 @@ const App: React.FC = () => {
                     </IonTabs>
                   </Suspense>
                 </ErrorBoundary>
-              </IonReactRouter>
+              </IonReactHashRouter>
+
+
+              {/* </IonReactRouter> */}
             </IonApp>
           )
       }

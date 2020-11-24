@@ -14,7 +14,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
     console.time("finish login");
     try {
 
-        const fm: any = new Fortmatic('pk_test_2A5919C1DF26C972');
+        const fm: any = new Fortmatic('pk_live_A4C49B8CEE20C24B');
 
         if (window.ethereum) {
             // Use MetaMask provider
