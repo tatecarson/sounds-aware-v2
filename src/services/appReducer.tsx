@@ -14,8 +14,8 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, user: { ...state.user, loading: true } } as AppState;
         }
         case LOG_IN: {
-            const { user, thread, space, box, moderators, soundwalks } = action.value;
-            return { ...state, user, thread, space, box, moderators, soundwalks } as AppState;
+            const { user, thread, space, box, moderators, soundwalks, allStops } = action.value;
+            return { ...state, user, thread, space, box, moderators, soundwalks, allStops } as AppState;
         }
         case LOG_OUT: {
             return {

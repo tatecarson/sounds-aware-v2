@@ -52,13 +52,14 @@ export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: 
 }
 
 // TODO: add name max so it doesn't conflict with ID
-export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
+export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any, location: any) => {
 
     const {
         thread,
         space,
         user: { walletAddress },
     } = state;
+
 
     if (!space) {
         throw new Error("No space found. Must authenticate");
@@ -69,7 +70,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 
     // post to the soundwalk list!
     // center - draw the map from this coordinate 
-    await thread.post({ address: soundwalk.address, name: soundwalkName, mapCenter: [-91.163, 30.414] })
+    await thread.post({ address: soundwalk.address, name: soundwalkName, mapCenter: [location.lat, location.lng] })
 
     // get what you just posted to add formatted bit to state
     const soundwalks = await thread.getPosts()

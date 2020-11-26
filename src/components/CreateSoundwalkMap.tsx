@@ -55,8 +55,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
         }
     }
 
-    // do me next
-    // FIXME: filter out null geolocations 
+
     return (
         <>
             {

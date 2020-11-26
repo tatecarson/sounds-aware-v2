@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import Context from "./services/appContext";
-import { HashRouter, Redirect, Route } from 'react-router-dom';
+import { Redirect, Route } from 'react-router-dom';
 import {
   IonApp,
   IonIcon,
@@ -12,8 +12,7 @@ import {
   IonLoading,
 } from '@ionic/react';
 
-import { IonReactRouter, IonReactHashRouter } from '@ionic/react-router';
-import IpfsRouter from 'ipfs-react-router'
+import { IonReactHashRouter } from '@ionic/react-router';
 import { searchOutline, walkOutline, home } from 'ionicons/icons';
 
 import { initialState } from "./types/app";
@@ -84,8 +83,6 @@ const App: React.FC = () => {
           />
         ) : (
             <IonApp>
-              {/* <IonReactRouter> */}
-              {/* TODO: trying to get some sort of hash routing going to work with ipfs */}
               <IonReactHashRouter>
                 <ErrorBoundary>
                   <Suspense fallback={<div>Loading...</div>}>
@@ -119,13 +116,9 @@ const App: React.FC = () => {
                   </Suspense>
                 </ErrorBoundary>
               </IonReactHashRouter>
-
-
-              {/* </IonReactRouter> */}
             </IonApp>
           )
       }
-
     </Context.Provider>
 
   )

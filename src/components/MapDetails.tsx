@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
-import ReactMapboxGl from 'react-mapbox-gl';
 import Username from './Username'
+import clamp from '../utils/math';
 
 interface ContainerProps {
     zoom: number;
@@ -12,27 +12,17 @@ interface ContainerProps {
     name: string;
 }
 
-const Map = ReactMapboxGl({
-    accessToken: "pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg",
-    interactive: false
-});
 
-// TODO: actually use each center point and name from the soundwalks array here!
 const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name }) => {
+    const lng = clamp(mapCenter[0], -90, 90)
+    const lat = clamp(mapCenter[1], -90, 90)
+    const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${lng},${lat},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
+
+    // console.log("🚀 ~ file: MapDetails.tsx ~ line 28 ~ mapURL", mapURL)
     return (
         <>
             <IonCard button={true} routerLink="/play">
-                <Map
-                    // eslint-disable-next-line
-                    style="mapbox://styles/mapbox/streets-v8"
-                    zoom={[zoom]}
-                    center={mapCenter}
-                    containerStyle={{
-                        height: "40vh",
-                        width: "92.5vw" // had to do this to get it to line up with maps above 
-                    }}
-                >
-                </Map>
+                <img src={mapURL} alt="this is a map" />
                 <IonCardHeader>
                     <IonCardTitle>{name}</IonCardTitle>
                     <IonCardSubtitle>Card Subtitle</IonCardSubtitle>

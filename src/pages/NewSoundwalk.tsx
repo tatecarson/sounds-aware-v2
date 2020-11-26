@@ -4,16 +4,19 @@ import './NewSoundwalks.css'
 import { addSoundwalk, selectSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
 import useAsyncEffect from 'use-async-effect';
+import useGeolocation from '@rooks/use-geolocation';
 
 const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState<string>();
     const [addedSoundwalk, setAddedSoundwalk] = useState<boolean>(false)
 
+    const location: any = useGeolocation()
+
     const handleAddSoundwalk = async (name: any) => {
         // setLoading(true);
         try {
-            await addSoundwalk({ state, dispatch })(name)
+            await addSoundwalk({ state, dispatch })(name, location)
 
             // make selected 
             setAddedSoundwalk(true)

@@ -43,6 +43,7 @@ export interface AppState {
     user: User;
     posts?: BlogPost[];
     soundwalks?: any;
+    allStops?: any;
     // theme: Theme;
     domain: string;
     title: string;

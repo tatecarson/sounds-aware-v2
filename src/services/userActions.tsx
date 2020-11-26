@@ -64,18 +64,31 @@ export const login = ({ state, dispatch }: AppContext) => async (
         await space.subscribeThread(threadAddress)
 
         const subThread = await space.subscribedThreads()
-
-        console.log(`Opened ${thread} of ${userDid3}`)
-
-        console.log(`Subscribed to: ${subThread}`)
-        // FIXME: this is not loading on mobile 
-        // but strangely i can get them afterwards with getSurvey()
+        console.log("🚀 ~ file: userActions.tsx ~ line 67 ~ subThread", subThread)
         let soundwalks = await thread.getPosts()
-        console.log("soundwalks", soundwalks)
-        console.log(`Got ${soundwalks} from ${thread}`)
-
+        console.log("🚀 ~ file: userActions.tsx ~ line 69 ~ soundwalks", soundwalks)
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
-        console.log("selectedSoundwalk at login", selectedSoundwalk)
+        console.log("🚀 ~ file: userActions.tsx ~ line 71 ~ selectedSoundwalk", selectedSoundwalk)
+
+        // get all addresses of soundwalks from state 
+        const soundwalkAddresses = soundwalks.map((soundwalk: any) => soundwalk.message.address)
+        // console.log("🚀 ~ file: Map.tsx ~ line 27 ~ soundwalkAddresses", soundwalkAddresses)
+
+        // get all threads in static way - can't post but I think its faster 
+        const allWalks = await Promise.all(
+            soundwalkAddresses.map(async (a: any) => await Box.getThreadByAddress(a))
+        )
+
+        // 1 - filter walks with no stops 
+        // 2 - go into each walk and filter out the "first" posts
+        // 3 - filter out walks that no have no stops because they only had "first" posts
+        const allStops = allWalks.filter((stops: any) => stops.length)
+            .map((stop: any) => stop.filter((first: any) => first.message !== "first"))
+            .filter(x => x.length)
+
+        console.log("🚀 ~ file: userActions.tsx ~ line 87 ~ allStops", allStops)
+        // TODO: add this to state 
+
 
         const moderators: string[] = (
             await thread.listModerators()
@@ -110,6 +123,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
                 space,
                 thread,
                 soundwalks,
+                allStops,
                 user,
                 moderators,
             },
