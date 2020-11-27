@@ -56,6 +56,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModa
     }
 
 
+    // TODO: add zoom fixing code from Map.tsx
     return (
         <>
             {

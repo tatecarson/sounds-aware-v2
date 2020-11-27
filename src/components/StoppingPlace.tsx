@@ -34,6 +34,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
       <IonHeader translucent={true}>
         <IonToolbar>
           <IonButtons slot="start">
+            {/* FIXME: no delete if its not your soundwalk */}
             <IonButton onClick={() => { onDismissModal(); handleRemoveSurvey(stop) }}>
               <IonIcon icon={trashOutline}></IonIcon>
             </IonButton>
@@ -51,6 +52,8 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
 
       <IonContent>
         <div className="location-background">
+          {/* TODO: if selecting from the home screen you don't have the soundwalk name */}
+          {/* TODO: lookup the name with the post ID so it works for create and homescreen */}
           <h2>{selectedSoundwalk}</h2>
         </div>
         {stop && <div className="ion-padding location-detail">

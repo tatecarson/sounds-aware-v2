@@ -7,12 +7,16 @@ import './Home.css';
 import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk } from "../services/walkActions";
+import useGeolocation from '@rooks/use-geolocation';
+
 
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
+
+  const location: any = useGeolocation()
 
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
@@ -65,7 +69,7 @@ const Home: React.FC = () => {
             message={'Please wait...'}
           // duration={10000}
           />
-        ) : (<Map height="100%"></Map>)
+        ) : (<Map height="100%" location={location}></Map>)
         }
       </IonContent>
     </IonPage>

@@ -18,7 +18,7 @@ const Home: React.FC = () => {
       </IonHeader>
       <IonContent>
 
-        <Map height="90%"></Map>
+        <Map height="90%" location={'add geo here eventually '}></Map>
         <PlayBar></PlayBar>
       </IonContent>
     </IonPage>

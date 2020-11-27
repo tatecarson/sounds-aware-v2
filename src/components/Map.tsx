@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 import appContext from "../services/appContext";
-import useGeolocation from '@rooks/use-geolocation';
-
 import './Map.css';
 import StoppingPlace from '../components/StoppingPlace'
 
 interface MapProps {
     height: string;
+    location: any;
 }
 
 const MapDisplay = ReactMapboxGl({
@@ -16,12 +15,13 @@ const MapDisplay = ReactMapboxGl({
     interactive: true
 });
 
-const Map: React.FC<MapProps> = ({ height }) => {
+const Map: React.FC<MapProps> = ({ height, location }) => {
     const { state } = React.useContext(appContext);
     const { allStops } = state;
     const [showModal, setShowModal] = useState(false);
-    const location: any = useGeolocation()
-
+    const [pressStop, setPressStop] = useState()
+    const [locationState, setLocationState] = useState(location);
+    const [zoom, setZoom] = useState(11)
     const lineLayout = {
         'line-cap': 'round' as 'round',
         'line-join': 'round' as 'round'
@@ -36,12 +36,12 @@ const Map: React.FC<MapProps> = ({ height }) => {
 
     return (
         <>
-            { location &&
+            { locationState &&
                 <MapDisplay
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
-                    zoom={[11.41]}
-                    center={[location.lng, location.lat]}
+                    zoom={[zoom]}
+                    center={[locationState.lng, locationState.lat]}
                     containerStyle={{
                         height: height
                     }}
@@ -53,16 +53,14 @@ const Map: React.FC<MapProps> = ({ height }) => {
                     {
                         allStops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {
-                                allStops.map((walks: any) => walks.map((stop: any, index: any) =>
-                                    (
-                                        <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                                            onClick={() => { }} key={index} />
-                                    )
-                                ))
+                                // The [] is to avoid having to nest maps, its descructuring
+                                allStops.length && allStops.map(([walks]: any, index: any) =>
+                                    <Feature coordinates={[walks.message.location.lng, walks.message.location.lat]}
+                                        onClick={() => { setShowModal(true); setPressStop(walks); setZoom(14); setLocationState(walks.message.location); console.log(walks) }} key={index} />
+                                )
                             }
                         </Layer>
                     }
-
                 </MapDisplay>}
             <Drawer
                 isOpen={showModal}
@@ -70,13 +68,14 @@ const Map: React.FC<MapProps> = ({ height }) => {
                 onClose={() => setShowModal(false)}
                 anchor={ANCHOR.bottom}
             >
-                <StoppingPlace stop={'test'}
+                <StoppingPlace stop={pressStop}
                     onDismissModal={() => setShowModal(false)}
 
                 />
             </Drawer>
         </>
     );
+
 };
 
 export default Map;
