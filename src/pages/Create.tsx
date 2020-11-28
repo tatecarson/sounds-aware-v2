@@ -5,12 +5,15 @@ import {
   IonTitle, IonFabList, IonAlert, IonLoading
 } from '@ionic/react';
 import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
+import useGeolocation from '@rooks/use-geolocation';
+
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import { getSurvey } from '../services/walkActions'
 import { login } from "../services/userActions";
 import appContext from "../services/appContext";
 import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 import { WALLET_TYPE } from "../types/app";
+
 
 const Create: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
@@ -22,6 +25,9 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
+
+  const location: any = useGeolocation()
+
   const { user: { selectedSoundwalk } } = state;
 
   // Login 
@@ -161,6 +167,7 @@ const Create: React.FC = () => {
                 setShowMySoundwalks={setShowMySoundwalks}
                 showStoppingPlace={showStoppingPlace}
                 setShowStoppingPlace={setShowStoppingPlace}
+                location={location}
               ></CreateSoundwalkMap>
             )
         }
