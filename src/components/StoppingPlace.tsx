@@ -1,4 +1,5 @@
 import React from 'react';
+import { useParams, useLocation } from 'react-router-dom'
 import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent } from '@ionic/react';
 import { IonIcon } from '@ionic/react'
 import { trashOutline } from 'ionicons/icons'
@@ -15,11 +16,13 @@ interface OwnProps {
 type SessionListFilterProps = OwnProps
 
 
-// TODO: check if your on the create route then show trashcan 
-
 const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop }) => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
+  const location = useLocation();
+
+  const showTrash = location.pathname === "/create"
+  console.log("🚀 ~ file: StoppingPlace.tsx ~ line 27 ~ showTrash", showTrash)
 
   const handleRemoveSurvey = async (stop: any) => {
     try {
@@ -36,10 +39,9 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
       <IonHeader translucent={true}>
         <IonToolbar>
           <IonButtons slot="start">
-            {/* FIXME: no delete if its not your soundwalk */}
-            <IonButton onClick={() => { onDismissModal(); handleRemoveSurvey(stop) }}>
+            {showTrash && <IonButton onClick={() => { onDismissModal(); handleRemoveSurvey(stop) }}>
               <IonIcon icon={trashOutline}></IonIcon>
-            </IonButton>
+            </IonButton>}
           </IonButtons>
 
           <IonTitle>
@@ -54,7 +56,6 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
 
       <IonContent>
         <div className="location-background">
-          {/* TODO: if selecting from the home screen you don't have the soundwalk name */}
           {/* TODO: lookup the name with the post ID so it works for create and homescreen */}
           <h2>{selectedSoundwalk}</h2>
         </div>

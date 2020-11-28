@@ -15,8 +15,6 @@ const MapDisplay = ReactMapboxGl({
     interactive: true
 });
 
-// FIXME: map location only showing up on the first route that loads 
-
 const Map: React.FC<MapProps> = ({ height, location }) => {
     console.log("🚀 ~ file: Map.tsx ~ line 19 ~ location", location)
     const { state } = React.useContext(appContext);
@@ -39,7 +37,7 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
 
     return (
         <>
-            { locationState &&
+            { locationState && location &&
                 <MapDisplay
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
