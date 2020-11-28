@@ -15,7 +15,10 @@ const MapDisplay = ReactMapboxGl({
     interactive: true
 });
 
+// FIXME: map location only showing up on the first route that loads 
+
 const Map: React.FC<MapProps> = ({ height, location }) => {
+    console.log("🚀 ~ file: Map.tsx ~ line 19 ~ location", location)
     const { state } = React.useContext(appContext);
     const { allStops } = state;
     const [showModal, setShowModal] = useState(false);
@@ -53,7 +56,7 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
                     {
                         allStops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {
-                                // The [] is to avoid having to nest maps, its descructuring
+                                // NOTE: The [] is to avoid having to nest maps, its descructuring
                                 allStops.length && allStops.map(([walks]: any, index: any) =>
                                     <Feature coordinates={[walks.message.location.lng, walks.message.location.lat]}
                                         onClick={() => { setShowModal(true); setPressStop(walks); setZoom(14); setLocationState(walks.message.location); console.log(walks) }} key={index} />

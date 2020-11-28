@@ -14,10 +14,12 @@ interface OwnProps {
 
 type SessionListFilterProps = OwnProps
 
+
+// TODO: check if your on the create route then show trashcan 
+
 const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop }) => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
-
 
   const handleRemoveSurvey = async (stop: any) => {
     try {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
+
 import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
@@ -15,7 +16,6 @@ interface MapProps {
     setShowMySoundwalks: any;
     showStoppingPlace: boolean;
     setShowStoppingPlace: any;
-    location?: any
 }
 
 const Map = ReactMapboxGl({
@@ -23,13 +23,14 @@ const Map = ReactMapboxGl({
     interactive: true
 });
 
-const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
+const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
-    const [locationState, setLocationState] = useState(location);
-    const [zoom, setZoom] = useState(11)
-
+    const [zoom, setZoom] = useState(12)
     const { user: { selectedSoundwalkThread: { stops } } } = state
+
+    // set center of map to the first stop in the soundwalk 
+    const [locationState, setLocationState] = useState({ lng: stops[0]?.message.location.lng, lat: stops[0]?.message.location.lat });
 
     const lineLayout = {
         'line-cap': 'round' as 'round',
@@ -58,12 +59,10 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         }
     }
 
-
-    // TODO: add zoom fixing code from Map.tsx
     return (
         <>
             {
-                location && <Map
+                locationState && <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[zoom]}
