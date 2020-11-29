@@ -63,8 +63,8 @@ export const login = ({ state, dispatch }: AppContext) => async (
         // Subscribe if not already
         await space.subscribeThread(threadAddress)
 
-        const subThread = await space.subscribedThreads()
-        console.log("🚀 ~ file: userActions.tsx ~ line 67 ~ subThread", subThread)
+        // const subThread = await space.subscribedThreads()
+        // console.log("🚀 ~ file: userActions.tsx ~ line 67 ~ subThread", subThread)
         let soundwalks = await thread.getPosts()
         console.log("🚀 ~ file: userActions.tsx ~ line 69 ~ soundwalks", soundwalks)
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
@@ -72,12 +72,13 @@ export const login = ({ state, dispatch }: AppContext) => async (
 
         // get all addresses of soundwalks from state 
         const soundwalkAddresses = soundwalks.map((soundwalk: any) => soundwalk.message.address)
-        // console.log("🚀 ~ file: Map.tsx ~ line 27 ~ soundwalkAddresses", soundwalkAddresses)
+        console.log("🚀 ~ file: Map.tsx ~ line 27 ~ soundwalkAddresses", soundwalkAddresses)
 
         // get all threads in static way - can't post but I think its faster 
         const allWalks = await Promise.all(
             soundwalkAddresses.map(async (a: any) => await Box.getThreadByAddress(a))
         )
+        console.log("🚀 ~ file: userActions.tsx ~ line 81 ~ allWalks", allWalks)
 
         // 1 - filter walks with no stops 
         // 2 - go into each walk and filter out the "first" posts

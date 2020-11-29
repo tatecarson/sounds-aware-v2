@@ -16,27 +16,14 @@ const MapDisplay = ReactMapboxGl({
 });
 
 const Map: React.FC<MapProps> = ({ height, location }) => {
-    console.log("🚀 ~ file: Map.tsx ~ line 19 ~ location", location)
     const { state } = React.useContext(appContext);
     const { allStops } = state;
     const [showModal, setShowModal] = useState(false);
     const [pressStop, setPressStop] = useState()
     const [locationState, setLocationState] = useState(location);
     const [zoom, setZoom] = useState(11)
-    const lineLayout = {
-        'line-cap': 'round' as 'round',
-        'line-join': 'round' as 'round'
-    };
 
-    const linePaint = {
-        'line-color': '#4790E5',
-        'line-width': 12
-    }
-
-    const route = [[-91.163, 30.414], [-91.161, 30.414]]
-
-    const filterStops = allStops.map((x: any) => x.filter((y: any) => y.message.hasOwnProperty('name'))).filter((x: any) => x.length)[0]
-    console.log("🚀 ~ file: Map.tsx ~ line 39 ~ filterStops", filterStops)
+    const filterStops = allStops.flat().filter((stop: any) => stop.message.hasOwnProperty('name'))
 
     return (
         <>
@@ -51,9 +38,6 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
                     }}
                     onStyleLoad={(map) => map.resize()}
                 >
-                    <Layer type="line" layout={lineLayout} paint={linePaint}>
-                        <Feature coordinates={route} />
-                    </Layer>
                     {
                         allStops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {

@@ -22,7 +22,6 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
 
 };
 
-
 export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
     const {
         user: { selectedSoundwalk, selectedSoundwalkThread: { thread } }

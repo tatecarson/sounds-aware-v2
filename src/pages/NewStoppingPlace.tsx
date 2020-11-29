@@ -23,10 +23,7 @@ const NewStoppingPlace: React.FC = () => {
     const survey = new Survey.Model(json)
 
     const handleAddStop = async (result: any) => {
-
         try {
-            // FIXME: need to remove the soundwalk I added that has a null geolocation 
-
             // NOTE: maybe there's a better way to handle the error if user denies location services
             const addLocation = Object.assign({ location }, result.data)
             await addSurvey({ state, dispatch })(addLocation)

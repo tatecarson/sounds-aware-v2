@@ -58,6 +58,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         'line-width': 12
     }
 
+    // TODO: create route between stops 
     const route = [[-91.163, 30.414], [-91.161, 30.414]]
 
     const onClickMarker = () => {
