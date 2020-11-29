@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
 
@@ -16,6 +16,7 @@ interface MapProps {
     setShowMySoundwalks: any;
     showStoppingPlace: boolean;
     setShowStoppingPlace: any;
+    location: any;
 }
 
 const Map = ReactMapboxGl({
@@ -23,14 +24,29 @@ const Map = ReactMapboxGl({
     interactive: true
 });
 
-const CreateSoundwalkMap: React.FC<MapProps> = ({ height, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
+const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
     const [zoom, setZoom] = useState(12)
     const { user: { selectedSoundwalkThread: { stops } } } = state
+    console.log("🚀 ~ file: CreateSoundwalkMap.tsx ~ line 31 ~ stops", stops)
 
-    // set center of map to the first stop in the soundwalk 
-    const [locationState, setLocationState] = useState({ lng: stops[0]?.message.location.lng, lat: stops[0]?.message.location.lat });
+    const [locationState, setLocationState] = useState(location);
+
+    // NOTE: the way this is setup it won't display if a stop has a "first" post but its ok
+    // because those are all old and no one will create those 
+    useEffect(() => {
+        if (stops.length && stops[0].message.location) {
+            // for the stops with no "first"
+            setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
+        } else if (stops.length && stops[0].message === "first") {
+            // to filter out the "first" posts
+            setLocationState({ lng: stops[1].message.location.lng, lat: stops[1].message.location.lat })
+        } else {
+            // if no stops at all start at current location 
+            setLocationState(location)
+        }
+    }, [stops, location])
 
     const lineLayout = {
         'line-cap': 'round' as 'round',

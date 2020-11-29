@@ -35,6 +35,9 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
 
     const route = [[-91.163, 30.414], [-91.161, 30.414]]
 
+    const filterStops = allStops.map((x: any) => x.filter((y: any) => y.message.hasOwnProperty('name'))).filter((x: any) => x.length)[0]
+    console.log("🚀 ~ file: Map.tsx ~ line 39 ~ filterStops", filterStops)
+
     return (
         <>
             { locationState && location &&
@@ -54,8 +57,7 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
                     {
                         allStops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {
-                                // NOTE: The [] is to avoid having to nest maps, its descructuring
-                                allStops.length && allStops.map(([walks]: any, index: any) =>
+                                filterStops.length && filterStops.map((walks: any, index: any) =>
                                     <Feature coordinates={[walks.message.location.lng, walks.message.location.lat]}
                                         onClick={() => { setShowModal(true); setPressStop(walks); setZoom(14); setLocationState(walks.message.location); console.log(walks) }} key={index} />
                                 )

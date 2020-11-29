@@ -25,10 +25,10 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
 
 export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
     const {
-        user: { selectedSoundwalkThread: { thread } }
+        user: { selectedSoundwalk, selectedSoundwalkThread: { thread } }
     } = state;
 
-    await thread.post(result)
+    await thread.post(Object.assign(result, { name: selectedSoundwalk }))
     const stops = await thread.getPosts()
 
     dispatch({

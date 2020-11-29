@@ -5,6 +5,7 @@ import {
   IonTitle, IonFabList, IonAlert, IonLoading
 } from '@ionic/react';
 import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
+import useGeolocation from '@rooks/use-geolocation';
 
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import { getSurvey } from '../services/walkActions'
@@ -24,6 +25,7 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const location: any = useGeolocation()
 
   const { user: { selectedSoundwalk } } = state;
 
@@ -164,6 +166,7 @@ const Create: React.FC = () => {
                 setShowMySoundwalks={setShowMySoundwalks}
                 showStoppingPlace={showStoppingPlace}
                 setShowStoppingPlace={setShowStoppingPlace}
+                location={location}
               ></CreateSoundwalkMap>
             )
         }

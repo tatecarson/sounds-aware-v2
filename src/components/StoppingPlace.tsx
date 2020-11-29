@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent } from '@ionic/react';
 import { IonIcon } from '@ionic/react'
 import { trashOutline } from 'ionicons/icons'
@@ -21,8 +21,11 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
   const { user: { selectedSoundwalk } } = state;
   const location = useLocation();
 
-  const showTrash = location.pathname === "/create"
-  console.log("🚀 ~ file: StoppingPlace.tsx ~ line 27 ~ showTrash", showTrash)
+  // only show trash if on create page
+  // if user is on create they can only see soundwalks that are theirs 
+  const onCreate = location.pathname === "/create"
+  const onHome = location.pathname === "/home"
+  console.log("🚀 ~ file: StoppingPlace.tsx ~ line 28 ~ onHome", onHome)
 
   const handleRemoveSurvey = async (stop: any) => {
     try {
@@ -33,13 +36,13 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
     }
   }
   console.log("selected stop ", stop)
-
+  const stopName = stop?.message?.name
   return (
     <>
       <IonHeader translucent={true}>
         <IonToolbar>
           <IonButtons slot="start">
-            {showTrash && <IonButton onClick={() => { onDismissModal(); handleRemoveSurvey(stop) }}>
+            {onCreate && <IonButton onClick={() => { onDismissModal(); handleRemoveSurvey(stop) }}>
               <IonIcon icon={trashOutline}></IonIcon>
             </IonButton>}
           </IonButtons>
@@ -56,8 +59,8 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
 
       <IonContent>
         <div className="location-background">
-          {/* TODO: lookup the name with the post ID so it works for create and homescreen */}
-          <h2>{selectedSoundwalk}</h2>
+          {onCreate && <h2>{selectedSoundwalk}</h2>}
+          {onHome && <h2>{stopName}</h2>}
         </div>
         {stop && <div className="ion-padding location-detail">
           <p>original recording</p>

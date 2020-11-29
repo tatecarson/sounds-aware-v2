@@ -87,8 +87,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
             .filter(x => x.length)
 
         console.log("🚀 ~ file: userActions.tsx ~ line 87 ~ allStops", allStops)
-        // TODO: add this to state 
-
 
         const moderators: string[] = (
             await thread.listModerators()
