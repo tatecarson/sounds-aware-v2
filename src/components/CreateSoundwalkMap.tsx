@@ -58,8 +58,8 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         'line-width': 12
     }
 
-    // TODO: create route between stops 
-    const route = [[-91.163, 30.414], [-91.161, 30.414]]
+    const route = stops.map((point: any) => [point.message.location.lng, point.message.location.lat])
+    console.log("🚀 ~ file: CreateSoundwalkMap.tsx ~ line 63 ~ route", route)
 
     const onClickMarker = () => {
         setShowModal(true);
