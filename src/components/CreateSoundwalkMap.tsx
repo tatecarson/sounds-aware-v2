@@ -33,16 +33,21 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
 
     const [locationState, setLocationState] = useState(location);
 
+    const filteredStops = stops.filter((stop: any) => stop.message !== "first")
+
     // NOTE: the way this is setup it won't display if a stop has a "first" post but its ok
     // because those are all old and no one will create those 
+    // TODO: update this with the filtered stops 
     useEffect(() => {
         if (stops.length && stops[0].message.location) {
             // for the stops with no "first"
             setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
-        } else if (stops.length && stops[0].message === "first") {
-            // to filter out the "first" posts
-            setLocationState({ lng: stops[1].message.location.lng, lat: stops[1].message.location.lat })
-        } else {
+        }
+        // else if (stops.length && stops[0].message === "first") {
+        // to filter out the "first" posts
+        // setLocationState({ lng: stops[1].message.location.lng, lat: stops[1].message.location.lat })
+        // } 
+        else {
             // if no stops at all start at current location 
             setLocationState(location)
         }
@@ -58,7 +63,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         'line-width': 12
     }
 
-    const route = stops.map((point: any) => [point.message.location.lng, point.message.location.lat])
+    const route = filteredStops.map((point: any) => [point.message.location.lng, point.message.location.lat])
     console.log("🚀 ~ file: CreateSoundwalkMap.tsx ~ line 63 ~ route", route)
 
     const onClickMarker = () => {
@@ -96,7 +101,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                         stops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {/* Check for no stops and filter out old soundwalks with no location property */}
                             {/* Also check for  null geolocations */}
-                            {stops.length > 0 && stops[0].message.hasOwnProperty('location') && stops.map((stop: any, index: any) =>
+                            {stops.length > 0 && stops[0].message.hasOwnProperty('location') && filteredStops.map((stop: any, index: any) =>
                                 (
                                     stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
                                         onClick={() => {

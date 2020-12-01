@@ -32,7 +32,7 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
             slides.push(
                 <SwiperSlide key={`slide-${index}`}>
-                    {/* TODO: get the username from the did3 somehow */}
+                    {/* TODO: get this to display the correct soundwalk when picked from discover page */}
                     <MapDetails zoom={randZoom} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
                 </SwiperSlide>
             )

@@ -2,7 +2,7 @@ import { AppState } from "../types/app";
 
 import {
     AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
-    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP
+    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP, GET_SOUNDWALKS, GET_ALL_STOPS
 } from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
@@ -14,8 +14,8 @@ const appReducer = (state: AppState, action: AppAction) => {
             return { ...state, user: { ...state.user, loading: true } } as AppState;
         }
         case LOG_IN: {
-            const { user, thread, space, box, moderators, soundwalks, allStops } = action.value;
-            return { ...state, user, thread, space, box, moderators, soundwalks, allStops } as AppState;
+            const { user, thread, space, box, moderators } = action.value;
+            return { ...state, user, thread, space, box, moderators } as AppState;
         }
         case LOG_OUT: {
             return {
@@ -30,6 +30,17 @@ const appReducer = (state: AppState, action: AppAction) => {
             } as AppState;
         }
 
+        case GET_SOUNDWALKS: {
+            const { soundwalks } = action.value
+
+            return { ...state, soundwalks } as AppState;
+        }
+
+        case GET_ALL_STOPS: {
+            const { allStops } = action.value;
+
+            return { ...state, allStops } as AppState;
+        }
         case ADD_SOUNDWALK: {
             const { soundwalks } = action.value
 

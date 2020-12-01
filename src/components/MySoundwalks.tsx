@@ -76,8 +76,6 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                     </IonRadioGroup>
                 </IonList>
 
-
-                {/* TODO: add some top margin here */}
                 <div className="location-background">
                     <IonButton expand="block" onClick={() => { onDismissModal(); handleSelectSoundwalk({ selected }) }}>Select Soundwalk</IonButton>
                     <IonButton fill="clear" size="large" onClick={onDismissModal} routerLink="/new-soundwalk" >

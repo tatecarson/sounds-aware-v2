@@ -46,6 +46,7 @@ const Discover: React.FC = () => {
           </IonToolbar>
         </IonHeader>
 
+        {/* FIXME: some of these aren't showing up */}
         {/* Nearby */}
         <NearbySoundwalks name={'hi'} />
         {/* BrowseAll */}

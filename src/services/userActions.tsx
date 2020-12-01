@@ -2,7 +2,8 @@ import { LOG_IN, LOG_OUT, UPDATE_AUTH } from "../types/actions";
 import { WALLET_TYPE } from "../types/app"
 import { AppContext, User } from "../types/app";
 import Box from "3box";
-import Fortmatic from 'fortmatic';
+// import Fortmatic from 'fortmatic';
+import Portis from '@portis/web3';
 import Web3 from 'web3';
 
 export const login = ({ state, dispatch }: AppContext) => async (
@@ -14,14 +15,16 @@ export const login = ({ state, dispatch }: AppContext) => async (
     console.time("finish login");
     try {
 
-        const fm: any = new Fortmatic('pk_live_A4C49B8CEE20C24B');
+        // const fm: any = new Fortmatic('pk_live_A4C49B8CEE20C24B');
+        const portis = new Portis('64aa1dcd-6bad-4089-897d-3267633c771a', 'rinkeby');
 
         if (window.ethereum) {
             // Use MetaMask provider
             window.web3 = new Web3(window.ethereum);
         } else {
             // Use Fortmatic provider
-            window.web3 = new Web3(fm.getProvider());
+            // window.web3 = new Web3(fm.getProvider());
+            window.web3 = new Web3(portis.provider)
         }
 
         const provider =
@@ -57,37 +60,11 @@ export const login = ({ state, dispatch }: AppContext) => async (
         const thread = await space.joinThreadByAddress(threadAddress, {
             firstModerator: walletAddress
         })
+        console.log("🚀 ~ file: userActions.tsx ~ line 60 ~ thread", thread)
         console.timeLog("finish open thread");
         const userDid3 = thread._user.DID;
 
-        // Subscribe if not already
-        await space.subscribeThread(threadAddress)
-
-        // const subThread = await space.subscribedThreads()
-        // console.log("🚀 ~ file: userActions.tsx ~ line 67 ~ subThread", subThread)
-        let soundwalks = await thread.getPosts()
-        console.log("🚀 ~ file: userActions.tsx ~ line 69 ~ soundwalks", soundwalks)
         const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
-        console.log("🚀 ~ file: userActions.tsx ~ line 71 ~ selectedSoundwalk", selectedSoundwalk)
-
-        // get all addresses of soundwalks from state 
-        const soundwalkAddresses = soundwalks.map((soundwalk: any) => soundwalk.message.address)
-        console.log("🚀 ~ file: Map.tsx ~ line 27 ~ soundwalkAddresses", soundwalkAddresses)
-
-        // get all threads in static way - can't post but I think its faster 
-        const allWalks = await Promise.all(
-            soundwalkAddresses.map(async (a: any) => await Box.getThreadByAddress(a))
-        )
-        console.log("🚀 ~ file: userActions.tsx ~ line 81 ~ allWalks", allWalks)
-
-        // 1 - filter walks with no stops 
-        // 2 - go into each walk and filter out the "first" posts
-        // 3 - filter out walks that no have no stops because they only had "first" posts
-        const allStops = allWalks.filter((stops: any) => stops.length)
-            .map((stop: any) => stop.filter((first: any) => first.message !== "first"))
-            .filter(x => x.length)
-
-        console.log("🚀 ~ file: userActions.tsx ~ line 87 ~ allStops", allStops)
 
         const moderators: string[] = (
             await thread.listModerators()
@@ -121,8 +98,6 @@ export const login = ({ state, dispatch }: AppContext) => async (
                 box,
                 space,
                 thread,
-                soundwalks,
-                allStops,
                 user,
                 moderators,
             },

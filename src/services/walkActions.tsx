@@ -1,6 +1,9 @@
 import Box from "3box";
 import { AppContext, ConfigFile, AppState } from '../types/app'
-import { SET_CONFIG, ADD_SOUNDWALK, PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP } from '../types/actions'
+import {
+    SET_CONFIG, ADD_SOUNDWALK, GET_SOUNDWALKS, GET_ALL_STOPS, PICK_SOUNDWALK,
+    DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP
+} from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -21,6 +24,47 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
     });
 
 };
+
+export const getSoundwalks = async ({ state, dispatch }: AppContext) => {
+    const { thread, space } = state;
+    console.log("🚀 ~ file: walkActions.tsx ~ line 27 ~ getSoundwalks ~ space", space)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 27 ~ getSoundwalks ~ thread", thread)
+
+    let soundwalks = await thread.getPosts()
+    console.log("🚀 ~ file: .tsx ~ line 31 ~ getSoundwalks ~ soundwalks", soundwalks)
+
+    dispatch({
+        type: GET_SOUNDWALKS,
+        value: { soundwalks }
+    })
+}
+
+export const getAllStops = async ({ state, dispatch }: AppContext) => {
+    // get all addresses of soundwalks from state 
+    const { soundwalks } = state;
+    const soundwalkAddresses = soundwalks.map((soundwalk: any) => soundwalk.message.address)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 44 ~ getAllStops ~ soundwalkAddresses", soundwalkAddresses)
+
+    // get all threads in static way - can't post but I think its faster 
+    const allWalks = await Promise.all(
+        soundwalkAddresses.map(async (a: any) => await Box.getThreadByAddress(a))
+    )
+    console.log("🚀 ~ file: walkActions.tsx ~ line 49 ~ getAllStops ~ allWalks", allWalks)
+
+    // 1 - filter walks with no stops 
+    // 2 - go into each walk and filter out the "first" posts
+    // 3 - filter out walks that no have no stops because they only had "first" posts
+    const allStops = allWalks.filter((stops: any) => stops.length)
+        .map((stop: any) => stop.filter((first: any) => first.message !== "first"))
+        .filter(x => x.length)
+
+    console.log("🚀 ~ file: walkActions.tsx ~ line 55 ~ getAllStops ~ allStops", allStops)
+
+    dispatch({
+        type: GET_ALL_STOPS,
+        value: { allStops }
+    })
+}
 
 export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
     const {
@@ -103,10 +147,8 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 // Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const { space, soundwalks } = state;
+    console.log("🚀 ~ file: walkActions.tsx ~ line 121 ~ selectSoundwalk ~ soundwalks", soundwalks)
     let picked;
-
-    console.log("selectSoundwalk -> postId", postId)
-
 
     // handles selecting by name when adding 
     // FIXME: fix this with jesse, trying to select by ID 
@@ -119,10 +161,14 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
         console.log("selectSoundwalk -> picked", picked)
     }
 
+    console.log("🚀 ~ file: walkActions.tsx ~ line 144 ~ selectSoundwalk ~ picked.length > 0", picked.length > 0)
     if (picked.length > 0) {
+        console.log("sync space")
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
+        console.log("🚀 ~ file: walkActions.tsx ~ line 122 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
         const soundwalkName = picked[0].message.name
         const stops = await selectedSoundwalkThread.getPosts();
+        console.log("🚀 ~ file: walkActions.tsx ~ line 125 ~ selectSoundwalk ~ stops", stops)
 
         // add to the users state to get back later
         await space.public.set("selectedSoundwalk", postId)

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput, IonAlert } from '@ionic/react';
 
-// FIXME: need some padding after the input
 import './NewSoundwalks.css'
 // import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 import appContext from "../services/appContext";
@@ -19,7 +18,6 @@ const NewSoundwalk: React.FC = () => {
     const handleEditSoundwalkName = async (name: any) => {
         // setLoading(true);
         try {
-            // TODO:  Acutally you can't edit posts, maybe come back to this
             // if there's a better way 
         } catch (error) {
             console.error(error)
