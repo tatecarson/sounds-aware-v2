@@ -44,6 +44,7 @@ export interface AppState {
     posts?: BlogPost[];
     soundwalks?: any;
     allStops?: any;
+    geolocation?: number;
     // theme: Theme;
     domain: string;
     title: string;

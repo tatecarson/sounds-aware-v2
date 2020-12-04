@@ -25,7 +25,10 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
+
   const location: any = useGeolocation()
+  console.log("🚀 ~ file: Create.tsx ~ line 32 ~ location", location)
+
 
   const { user: { selectedSoundwalk } } = state;
 
@@ -98,6 +101,10 @@ const Create: React.FC = () => {
     }
 
   }, [deletedSoundwalk])
+
+  // const handleSetLocation = async (location: any) => {
+  //   await setGeolocation({ state, dispatch })(location)
+  // }
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (

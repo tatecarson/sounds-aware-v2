@@ -13,8 +13,8 @@ export const ADD_SOUNDWALK_THREAD = "ADD_SOUNDWALK_THREAD";
 export const REMOVE_SOUNDWALK_STOP = "REMOVE_SOUNDWALK_STOP"
 export const DELETE_SOUNDWALK = "DELETE_SOUNDWALK";
 export const SET_POSTS = "SET_POSTS";
-export const SET_MODERATORS = "SET_MODERATORS";
-export const SET_MODERATOR_NAMES = "SET_MODERATOR_NAMES";
+export const SET_GEOLOCATION = "SET_GEOLOCATION"
+
 
 export type ActionTypes =
     | typeof SET_CONFIG
@@ -30,8 +30,8 @@ export type ActionTypes =
     | typeof DELETE_SOUNDWALK
     | typeof ADD_SOUNDWALK_THREAD
     | typeof REMOVE_SOUNDWALK_STOP
-    | typeof SET_MODERATORS
-    | typeof SET_MODERATOR_NAMES;
+    | typeof SET_GEOLOCATION
+
 
 export interface AppAction {
     type: ActionTypes;

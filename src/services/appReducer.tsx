@@ -2,7 +2,8 @@ import { AppState } from "../types/app";
 
 import {
     AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
-    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP, GET_SOUNDWALKS, GET_ALL_STOPS
+    PICK_SOUNDWALK, DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP,
+    GET_SOUNDWALKS, GET_ALL_STOPS, SET_GEOLOCATION
 } from "../types/actions"
 
 const appReducer = (state: AppState, action: AppAction) => {
@@ -84,6 +85,10 @@ const appReducer = (state: AppState, action: AppAction) => {
             soundwalks.splice(indexOfName, 1)
 
             return { ...state, soundwalks } as AppState;
+        }
+        case SET_GEOLOCATION: {
+            const { geolocation } = action.value
+            return { ...state, geolocation } as AppState
         }
         default:
             throw new Error();

@@ -94,8 +94,11 @@ const App: React.FC = () => {
                         <Route path="/play" component={Play} />
                         <Route path="/new-soundwalk" component={NewSoundwalk} />
                         <Route path="/new-stopping-place" component={NewStoppingPlace} />
+
+                        {/* TODO: redirect to home when any page is refreshed */}
+                        {/* https://reactrouter.com/web/example/auth-workflow */}
                         <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
-                        {/* <Route path="*" render={() => <Redirect to="/home" />} exact={true} /> */}
+
                       </IonRouterOutlet>
 
                       <IonTabBar slot="bottom">

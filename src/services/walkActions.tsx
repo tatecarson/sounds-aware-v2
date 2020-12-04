@@ -2,7 +2,7 @@ import Box from "3box";
 import { AppContext, ConfigFile, AppState } from '../types/app'
 import {
     SET_CONFIG, ADD_SOUNDWALK, GET_SOUNDWALKS, GET_ALL_STOPS, PICK_SOUNDWALK,
-    DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP
+    DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP, SET_GEOLOCATION
 } from '../types/actions'
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
@@ -202,8 +202,16 @@ export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
     const soundwalks = await thread.getPosts()
 
     dispatch({
-        type: "ADD_SOUNDWALK",
+        type: ADD_SOUNDWALK,
         value: { soundwalks }
     })
     return soundwalks;
+}
+
+export const setGeolocation = ({ dispatch }: AppContext) => async (geolocation: any) => {
+
+    dispatch({
+        type: SET_GEOLOCATION,
+        value: { geolocation }
+    })
 }

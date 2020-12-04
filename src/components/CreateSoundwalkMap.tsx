@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Drawer, ANCHOR } from "baseui/drawer";
+import { GeolocateControl } from "mapbox-gl";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
-
 import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
-
 import './Map.css';
 
 interface MapProps {
@@ -19,52 +18,54 @@ interface MapProps {
     location: any;
 }
 
+const geolocation = new GeolocateControl({
+    positionOptions: {
+        enableHighAccuracy: true
+    },
+    trackUserLocation: true
+})
+
 const Map = ReactMapboxGl({
     accessToken: "pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg",
     interactive: true
 });
 
+const lineLayout = {
+    'line-cap': 'round' as 'round',
+    'line-join': 'round' as 'round'
+};
+
+const linePaint = {
+    'line-color': '#4790E5',
+    'line-width': 12
+}
+
+const POSITION_CIRCLE_PAINT = {
+    'circle-stroke-width': 4,
+    'circle-radius': 10,
+    'circle-blur': 0.15,
+    'circle-color': '#3770C6',
+    'circle-stroke-color': 'white'
+};
+
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
     const [zoom, setZoom] = useState(12)
-    const { user: { selectedSoundwalkThread: { stops } } } = state
-    console.log("🚀 ~ file: CreateSoundwalkMap.tsx ~ line 31 ~ stops", stops)
-
     const [locationState, setLocationState] = useState(location);
+
+    const { user: { selectedSoundwalkThread: { stops } } } = state
 
     const filteredStops = stops.filter((stop: any) => stop.message !== "first")
 
-    // NOTE: the way this is setup it won't display if a stop has a "first" post but its ok
-    // because those are all old and no one will create those 
-    // TODO: update this with the filtered stops 
     useEffect(() => {
         if (stops.length && stops[0].message.location) {
             // for the stops with no "first"
             setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
         }
-        // else if (stops.length && stops[0].message === "first") {
-        // to filter out the "first" posts
-        // setLocationState({ lng: stops[1].message.location.lng, lat: stops[1].message.location.lat })
-        // } 
-        else {
-            // if no stops at all start at current location 
-            setLocationState(location)
-        }
     }, [stops, location])
 
-    const lineLayout = {
-        'line-cap': 'round' as 'round',
-        'line-join': 'round' as 'round'
-    };
-
-    const linePaint = {
-        'line-color': '#4790E5',
-        'line-width': 12
-    }
-
     const route = filteredStops.map((point: any) => [point.message.location.lng, point.message.location.lat])
-    console.log("🚀 ~ file: CreateSoundwalkMap.tsx ~ line 63 ~ route", route)
 
     const onClickMarker = () => {
         setShowModal(true);
@@ -92,15 +93,31 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                     containerStyle={{
                         height: height
                     }}
-                    onStyleLoad={(map) => map.resize()}
+                    onStyleLoad={(map) => {
+                        map.resize()
+                        map.addControl(geolocation, 'top-left')
+
+                    }}
                 >
                     <Layer type="line" layout={lineLayout} paint={linePaint}>
                         <Feature coordinates={route} />
+                    </Layer>
+                    <Layer
+                        type="circle"
+                        id="position-marker"
+                        paint={POSITION_CIRCLE_PAINT}
+                    >
+                        {location &&
+                            <Feature
+                                coordinates={[location.lng, location.lat]}
+                            />}
+
                     </Layer>
                     {
                         stops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {/* Check for no stops and filter out old soundwalks with no location property */}
                             {/* Also check for  null geolocations */}
+
                             {stops.length > 0 && stops[0].message.hasOwnProperty('location') && filteredStops.map((stop: any, index: any) =>
                                 (
                                     stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}

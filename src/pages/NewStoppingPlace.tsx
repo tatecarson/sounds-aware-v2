@@ -1,12 +1,12 @@
 import React from 'react';
 import { useHistory } from "react-router-dom";
 import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
+import useGeolocation from '@rooks/use-geolocation'
 import appContext from "../services/appContext";
 import * as Survey from "survey-react";
 import "survey-react/survey.css";
 import { init as customWidget } from '../utils/microphone';
 import { json } from "../data/survey_json";
-import useGeolocation from '@rooks/use-geolocation';
 import { addSurvey } from '../services/walkActions';
 
 Survey.StylesManager.applyTheme("stone");
@@ -17,8 +17,7 @@ const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
     const location: any = useGeolocation()
-
-    console.log("location", location)
+    console.log("🚀 ~ file: NewStoppingPlace.tsx ~ line 21 ~ location", location)
 
     const survey = new Survey.Model(json)
 
@@ -41,14 +40,14 @@ const NewStoppingPlace: React.FC = () => {
 
     return (
         <IonPage>
-            <IonContent>
+            {location !== null ? <IonContent>
                 <IonHeader collapse="condense">
                     <IonToolbar>
                         <IonTitle size="large">Survey</IonTitle>
                     </IonToolbar>
                 </IonHeader>
-                {location !== null ? <Survey.Survey model={survey} onComplete={handleAddStop} /> : <h1>Please enable location on your mobile device</h1>}
-            </IonContent>
+                <Survey.Survey model={survey} onComplete={handleAddStop} />
+            </IonContent> : <h1>Please enable location on your mobile device</h1>}
         </IonPage>
     );
 };

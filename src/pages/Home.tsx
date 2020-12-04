@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle, IonLoading, IonButton } from '@ionic/react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle, IonLoading } from '@ionic/react';
 import Map from '../components/Map'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
@@ -12,7 +12,7 @@ import useGeolocation from '@rooks/use-geolocation';
 
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
-  const { soundwalks, user: { selectedSoundwalk } } = state;
+  const { user: { selectedSoundwalk } } = state;
   const [loggedIn, setLoggedIn] = useState(false);
   const [gotSoundwalk, setGotSoundwalk] = useState(false);
   const [loading, setLoading] = useState<boolean>(true);
@@ -57,7 +57,6 @@ const Home: React.FC = () => {
         <IonHeader>
           <IonToolbar>
             <IonTitle>{state.user.walletAddress}</IonTitle>
-            {/* <IonButton onClick={async () => await getSoundwalks()}>Get walks</IonButton> */}
           </IonToolbar>
         </IonHeader>
         {loading ? (
