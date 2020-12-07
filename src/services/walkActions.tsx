@@ -158,10 +158,12 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
     } else {
         // if an id is added in instead of a name
         picked = soundwalks.filter((item: any) => item.postId === postId)
-        console.log("selectSoundwalk -> picked", picked)
+
     }
 
-    console.log("🚀 ~ file: walkActions.tsx ~ line 144 ~ selectSoundwalk ~ picked.length > 0", picked.length > 0)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 152 ~ selectSoundwalk ~ picked", picked[0].message.name)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 166 ~ selectSoundwalk ~ picked.length > 0", picked.length > 0)
+
     if (picked.length > 0) {
         console.log("sync space")
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
@@ -173,6 +175,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
         // add to the users state to get back later
         await space.public.set("selectedSoundwalk", postId)
 
+        console.log("🚀 ~ file: walkActions.tsx ~ line 180 ~ selectSoundwalk ~ soundwalkName", soundwalkName)
         dispatch({
             type: PICK_SOUNDWALK,
             value: { soundwalkName }

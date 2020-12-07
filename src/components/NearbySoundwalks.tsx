@@ -22,9 +22,7 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
     const slides: JSX.Element[] = [];
 
-    // TODO: add name to the soundwalk playing screen when clicked on 
     const otherUsersWalks = soundwalks.filter((soundwalk: any) => soundwalk.author !== did3)
-    console.log("otherUsersWalks", otherUsersWalks)
 
     otherUsersWalks.map((soundwalks: any) => soundwalks.message.mapCenter)
         .forEach((mapCenter: [number, number], index: any) => {
@@ -32,7 +30,6 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
             slides.push(
                 <SwiperSlide key={`slide-${index}`}>
-                    {/* TODO: get this to display the correct soundwalk when picked from discover page */}
                     <MapDetails zoom={randZoom} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
                 </SwiperSlide>
             )

@@ -1,6 +1,8 @@
 // map thumbnail plus username of soundwalk creator 
 
 import React from 'react';
+import appContext from "../services/appContext";
+import { selectSoundwalk } from '../services/walkActions'
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
 import Username from './Username'
 import clamp from '../utils/math';
@@ -14,23 +16,44 @@ interface ContainerProps {
 
 
 const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name }) => {
-    const lng = clamp(mapCenter[0], -90, 90)
-    const lat = clamp(mapCenter[1], -90, 90)
+    const { state, dispatch } = React.useContext(appContext);
+    const { soundwalks } = state;
+
+    const lng = mapCenter[0] < -85 ? clamp(mapCenter[0], -90, 90) : -90
+    const lat = mapCenter[1] < -85 ? clamp(mapCenter[1], -90, 90) : 30
+
+
     const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${lng},${lat},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
 
+    // FIXME: not actually selecting soundwalk, not sure why
+    const handleSelectSoundwalk = async (soundwalkName: any) => {
+        try {
+            console.log("🚀 ~ file: MapDetails.tsx ~ line 38 ~ handleSelectSoundwalk ~ soundwalkName", soundwalkName)
+            const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName)
+            console.log("picked", picked)
+
+            // add the ID of the selected walk instead of the name 
+            await selectSoundwalk({ state, dispatch })(picked[0].postId)
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    const addDefaultSrc = (e: any) => {
+        e.target.src = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${-90},${30},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
+    }
     return (
         <>
-            <IonCard button={true} routerLink="/play">
+            <IonCard button={true} routerLink="/play" onClick={() => { handleSelectSoundwalk(name) }}>
                 {/* TODO: lazy load these images.. this is too slow */}
                 {/* https://www.npmjs.com/package/react-lazyload */}
-                <img src={mapURL} alt="this is a map" />
+                <img src={mapURL} alt="this is a map" onError={addDefaultSrc} />
                 <IonCardHeader>
                     <IonCardTitle>{name}</IonCardTitle>
                     <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
                 </IonCardHeader>
                 <IonCardContent>
-                    {/* <ProfileHover address={username}></ProfileHover> */}
-
                     <Username name={username} details="@Brie"></Username>
                 </IonCardContent>
             </IonCard>

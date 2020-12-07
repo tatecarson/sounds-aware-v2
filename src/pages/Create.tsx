@@ -9,10 +9,9 @@ import useGeolocation from '@rooks/use-geolocation';
 
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
 import { getSurvey } from '../services/walkActions'
-import { login } from "../services/userActions";
+
 import appContext from "../services/appContext";
 import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
-import { WALLET_TYPE } from "../types/app";
 
 
 const Create: React.FC = () => {
@@ -23,45 +22,11 @@ const Create: React.FC = () => {
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [loading, setLoading] = useState<boolean>(true);
 
   const location: any = useGeolocation()
   console.log("🚀 ~ file: Create.tsx ~ line 32 ~ location", location)
 
-
   const { user: { selectedSoundwalk } } = state;
-
-  // Login 
-  const handleLogin = async (wallet: WALLET_TYPE) => {
-    try {
-      // toggleModalOpen();
-      await login({ state, dispatch })(wallet);
-      setLoggedIn(true)
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useAsyncEffect(async () => {
-    if (!state.user.loggedIn) {
-      console.time('start login')
-      await handleLogin('web3');
-      console.timeLog("finish login")
-    } else {
-      setLoading(false)
-    }
-  }, []);
-
-
-  useAsyncEffect(async () => {
-    if (loggedIn) {
-      await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
-      console.log("loading -> async ", loading)
-      setLoading(false)
-    }
-  }, [loggedIn])
-
 
   const onClickEdit = () => {
     setShowModal(true);
@@ -78,7 +43,6 @@ const Create: React.FC = () => {
       console.error(error);
     }
   }
-
 
   const handleDeleteSoundwalk = async () => {
     try {
@@ -101,10 +65,6 @@ const Create: React.FC = () => {
     }
 
   }, [deletedSoundwalk])
-
-  // const handleSetLocation = async (location: any) => {
-  //   await setGeolocation({ state, dispatch })(location)
-  // }
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (
@@ -155,28 +115,20 @@ const Create: React.FC = () => {
           <IonFabButton routerLink="/new-stopping-place" ><IonIcon icon={addCircle} /></IonFabButton>
         </IonFab>
 
-        {
-          loading ? (
-            <IonLoading
-              cssClass='my-custom-class'
-              isOpen={loading}
-              // onDidDismiss={() => setLoading(false)}
-              message={'Please wait...'}
-            // duration={10000}
-            />
-          ) : (
-              <CreateSoundwalkMap
-                height="100vh"
-                showModal={showModal}
-                setShowModal={setShowModal}
-                showMySoundwalks={showMySoundwalks}
-                setShowMySoundwalks={setShowMySoundwalks}
-                showStoppingPlace={showStoppingPlace}
-                setShowStoppingPlace={setShowStoppingPlace}
-                location={location}
-              ></CreateSoundwalkMap>
-            )
-        }
+
+
+        <CreateSoundwalkMap
+          height="100vh"
+          showModal={showModal}
+          setShowModal={setShowModal}
+          showMySoundwalks={showMySoundwalks}
+          setShowMySoundwalks={setShowMySoundwalks}
+          showStoppingPlace={showStoppingPlace}
+          setShowStoppingPlace={setShowStoppingPlace}
+          location={location}
+        ></CreateSoundwalkMap>
+
+
 
       </IonContent>
     </IonPage>

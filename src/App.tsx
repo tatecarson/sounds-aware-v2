@@ -40,7 +40,6 @@ import '@ionic/react/css/display.css';
 import './theme/variables.css';
 import VConsole from 'vconsole';
 
-
 import ErrorBoundary from "./components/ErrorBoundary";
 import retry from './utils/retry'
 
@@ -55,9 +54,23 @@ const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace
 // Turn on for mobile testing
 const mobileTest = true;
 
+interface IProps {
+  children: React.ReactNode;
+  path: any;
+}
+
 const App: React.FC = () => {
   const [state, dispatch] = React.useReducer(appReducer, initialState);
   const [loading, setLoading] = React.useState<boolean>(true);
+
+  const { user: { loggedIn } } = state;
+
+  function PrivateRoute({ children, ...rest }: IProps) {
+    return <Route {...rest} render={() => {
+      return loggedIn ? children : <Redirect to='/home' />
+    }} />
+  }
+
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");
@@ -89,16 +102,21 @@ const App: React.FC = () => {
                     <IonTabs>
                       <IonRouterOutlet>
                         <Route path="/home" component={Home} exact={true} />
-                        <Route path="/discover" component={Discover} exact={true} />
-                        <Route path="/create" component={Create} />
-                        <Route path="/play" component={Play} />
-                        <Route path="/new-soundwalk" component={NewSoundwalk} />
-                        <Route path="/new-stopping-place" component={NewStoppingPlace} />
-
-                        {/* TODO: redirect to home when any page is refreshed */}
-                        {/* https://reactrouter.com/web/example/auth-workflow */}
-                        <Route path="/" render={() => <Redirect to="/home" />} exact={true} />
-
+                        <PrivateRoute path="/discover">
+                          <Discover />
+                        </PrivateRoute>
+                        <PrivateRoute path="/create">
+                          <Create />
+                        </PrivateRoute>
+                        <PrivateRoute path="/play">
+                          <Play />
+                        </PrivateRoute>
+                        <PrivateRoute path="/new-soundwalk">
+                          <NewSoundwalk />
+                        </PrivateRoute>
+                        <PrivateRoute path="/new-stopping-place">
+                          <NewStoppingPlace />
+                        </PrivateRoute>
                       </IonRouterOutlet>
 
                       <IonTabBar slot="bottom">

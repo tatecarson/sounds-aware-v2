@@ -9,7 +9,6 @@ import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk, getSoundwalks, getAllStops } from "../services/walkActions";
 import useGeolocation from '@rooks/use-geolocation';
 
-
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const { user: { selectedSoundwalk } } = state;
@@ -20,7 +19,6 @@ const Home: React.FC = () => {
 
   const handleLogin = async (wallet: WALLET_TYPE) => {
     try {
-      // toggleModalOpen();
       if (!state.user.loggedIn) {
         await login({ state, dispatch })(wallet);
         setLoggedIn(true)
