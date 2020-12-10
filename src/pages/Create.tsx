@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import useAsyncEffect from "use-async-effect";
+import { useHistory } from "react-router-dom";
 import {
   IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
-  IonTitle, IonFabList, IonAlert, IonLoading
+  IonTitle, IonFabList, IonAlert, IonToast
 } from '@ionic/react';
 import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
 import useGeolocation from '@rooks/use-geolocation';
@@ -13,20 +14,25 @@ import { getSurvey } from '../services/walkActions'
 import appContext from "../services/appContext";
 import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 
+// TODO: if soundwalks is empty give modal to create new soundwalk
 
 const Create: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
+  const history = useHistory();
 
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
   const [showAlert, setShowAlert] = useState(false);
+  const [showNoSoundwalksAlert, setShowNoSoundwalksAlert] = useState(false);
+  const [showNoStopsToast, setShowNoStopsToast] = useState(false);
+
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
 
   const location: any = useGeolocation()
   console.log("🚀 ~ file: Create.tsx ~ line 32 ~ location", location)
 
-  const { user: { selectedSoundwalk } } = state;
+  const { soundwalks, user: { selectedSoundwalk, selectedSoundwalkThread: { stops } } } = state;
 
   const onClickEdit = () => {
     setShowModal(true);
@@ -59,12 +65,26 @@ const Create: React.FC = () => {
   }
 
   useAsyncEffect(async () => {
+    let isMounted = true; // note this flag denote mount status
     if (deletedSoundwalk) {
       await selectSoundwalk({ state, dispatch })('Choose a soundwalk')
-      setDeletedSoundwalk(false)
+      if (isMounted) {
+        setDeletedSoundwalk(false)
+      }
     }
+    return () => { isMounted = false }; // use effect cleanup to set flag false, if unmounted
 
   }, [deletedSoundwalk])
+
+  // alert the user about no soundwalks or stops
+  useEffect(() => {
+    if (!soundwalks.length) {
+      setShowNoSoundwalksAlert(true)
+    } else if (stops.length === 0) {
+      console.error('Add a soundwalk!')
+      setShowNoStopsToast(true);
+    }
+  }, [soundwalks, stops])
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (
@@ -76,6 +96,13 @@ const Create: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent>
+        <IonToast
+          isOpen={showNoStopsToast}
+          position='middle'
+          onDidDismiss={() => setShowNoStopsToast(false)}
+          message="Click the plus button to add stops to your soundwalk. ⬈ "
+          duration={3000}
+        />
         <IonAlert
           isOpen={showAlert}
           onDidDismiss={() => setShowAlert(false)}
@@ -86,17 +113,32 @@ const Create: React.FC = () => {
             {
               text: 'Cancel',
               role: 'cancel',
-              cssClass: 'secondary',
-              handler: blah => {
-                console.log('Confirm Cancel: blah');
-
-              }
             },
             {
               text: 'Okay',
               handler: () => {
                 console.log('Confirm Okay');
                 handleDeleteSoundwalk()
+              }
+            }
+          ]}
+        />
+
+        <IonAlert
+          isOpen={showNoSoundwalksAlert}
+          onDidDismiss={() => setShowNoSoundwalksAlert(false)}
+          cssClass='my-custom-class'
+          header={"You haven't created any soundwalks yet"}
+          message={"Would you like to make one now?"}
+          buttons={[
+            {
+              text: 'Cancel',
+              role: 'cancel',
+            },
+            {
+              text: 'Okay',
+              handler: () => {
+                history.push("/new-soundwalk")
               }
             }
           ]}

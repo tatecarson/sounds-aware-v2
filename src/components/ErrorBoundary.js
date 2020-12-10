@@ -22,7 +22,7 @@ export default class ErrorBoundary extends React.Component {
       // You can render any custom fallback UI
       return (
         <h1>
-          Something went wrong. Click <a href="/">here</a> to reload.
+          Something went wrong. Click <a href="/home">here</a> to reload.
         </h1>
       );
     }

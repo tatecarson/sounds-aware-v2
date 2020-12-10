@@ -6,7 +6,6 @@ import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 import './Map.css';
-
 interface MapProps {
     height: string;
     showModal?: boolean;
@@ -48,24 +47,34 @@ const POSITION_CIRCLE_PAINT = {
     'circle-stroke-color': 'white'
 };
 
+const useIsMounted = () => {
+    const isMounted = React.useRef(false);
+    React.useEffect(() => {
+        isMounted.current = true;
+        return () => {
+            isMounted.current = false;
+        };
+    }, []);
+    return isMounted;
+};
+
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState()
     const [zoom, setZoom] = useState(12)
     const [locationState, setLocationState] = useState(location);
-
+    const isMountedRef = useIsMounted();
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
-    const filteredStops = stops.filter((stop: any) => stop.message !== "first")
-
     useEffect(() => {
-        if (stops.length && stops[0].message.location) {
-            // for the stops with no "first"
+        if (stops.length > 0 && isMountedRef.current) {
             setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
+        } else if (location) {
+            setLocationState({ lat: location.lat, lng: location.lng })
         }
-    }, [stops, location])
+    }, [stops, location, isMountedRef])
 
-    const route = filteredStops.map((point: any) => [point.message.location.lng, point.message.location.lat])
+    const route = stops && stops.map((point: any) => [point.message.location.lng, point.message.location.lat])
 
     const onClickMarker = () => {
         setShowModal(true);
@@ -96,7 +105,6 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                     onStyleLoad={(map) => {
                         map.resize()
                         map.addControl(geolocation, 'top-left')
-
                     }}
                 >
                     <Layer type="line" layout={lineLayout} paint={linePaint}>
@@ -107,10 +115,10 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                         id="position-marker"
                         paint={POSITION_CIRCLE_PAINT}
                     >
-                        {location &&
-                            <Feature
-                                coordinates={[location.lng, location.lat]}
-                            />}
+
+                        <Feature
+                            coordinates={[location.lng, location.lat]}
+                        />
 
                     </Layer>
                     {
@@ -118,7 +126,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                             {/* Check for no stops and filter out old soundwalks with no location property */}
                             {/* Also check for  null geolocations */}
 
-                            {stops.length > 0 && stops[0].message.hasOwnProperty('location') && filteredStops.map((stop: any, index: any) =>
+                            {stops.map((stop: any, index: any) =>
                                 (
                                     stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
                                         onClick={() => {

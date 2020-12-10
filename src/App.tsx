@@ -52,7 +52,7 @@ const NewSoundwalk = lazy(() => retry(() => import('./pages/NewSoundwalk')))
 const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace')))
 
 // Turn on for mobile testing
-const mobileTest = true;
+const mobileTest = false;
 
 interface IProps {
   children: React.ReactNode;
@@ -70,7 +70,6 @@ const App: React.FC = () => {
       return loggedIn ? children : <Redirect to='/home' />
     }} />
   }
-
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");
@@ -101,6 +100,8 @@ const App: React.FC = () => {
                   <Suspense fallback={<div>Loading...</div>}>
                     <IonTabs>
                       <IonRouterOutlet>
+                        {/* NOTE: the privateroute reroutes to home if user is not logged in */}
+                        <Redirect exact from='/' to="/home" />
                         <Route path="/home" component={Home} exact={true} />
                         <PrivateRoute path="/discover">
                           <Discover />

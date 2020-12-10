@@ -2,7 +2,7 @@
   "domain": "reseller-test-don0.crypto",
   "title": "Don's Blog",
   "logo": "logo.png",
-  "threadAddress": "/orbitdb/zdpuAr6AcxcJd5QLcZTKZpiqoNZSqxxR6U6xyBZt7jsjXua3d/3box.thread.soundwalk.soundwalks_list",
+  "threadAddress":"/orbitdb/zdpuAnr4NQRjtaHdVmnAfvGhf9vsje1zn4i9A2S9W4qusv4hL/3box.thread.soundwalk.soundwalks",
   "adminWallet": "0xAF71fEDFbECC0cf6967F68f64e5A57fa9c14E2a0",
   "spaceName": "soundwalk",
   "theme": {

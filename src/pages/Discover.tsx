@@ -4,8 +4,6 @@ import NearbySoundwalks from '../components/NearbySoundwalks';
 import AllSoundwalks from '../components/AllSoundwalks';
 
 const Discover: React.FC = () => {
-
-
   return (
     <IonPage>
       <IonHeader>

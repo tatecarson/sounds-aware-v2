@@ -147,7 +147,6 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 // Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
     const { space, soundwalks } = state;
-    console.log("🚀 ~ file: walkActions.tsx ~ line 121 ~ selectSoundwalk ~ soundwalks", soundwalks)
     let picked;
 
     // handles selecting by name when adding 
@@ -158,15 +157,17 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
     } else {
         // if an id is added in instead of a name
         picked = soundwalks.filter((item: any) => item.postId === postId)
-
     }
 
-    console.log("🚀 ~ file: walkActions.tsx ~ line 152 ~ selectSoundwalk ~ picked", picked[0].message.name)
-    console.log("🚀 ~ file: walkActions.tsx ~ line 166 ~ selectSoundwalk ~ picked.length > 0", picked.length > 0)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 160 ~ selectSoundwalk ~ picked", picked)
+    // TODO: is this not working because its another users soundwalk?
 
     if (picked.length > 0) {
         console.log("sync space")
         const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
+        // const publicSoundwalkThread = await Box.getThreadByAddress(picked[0].message.address)
+        // console.log("🚀 ~ file: walkActions.tsx ~ line 170 ~ selectSoundwalk ~ publicSoundwalkThread", publicSoundwalkThread)
+
         console.log("🚀 ~ file: walkActions.tsx ~ line 122 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
         const soundwalkName = picked[0].message.name
         const stops = await selectedSoundwalkThread.getPosts();

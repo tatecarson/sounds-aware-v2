@@ -57,9 +57,15 @@ export const login = ({ state, dispatch }: AppContext) => async (
 
         console.log("join thread", threadAddress);
         console.time("finish open thread");
+
         const thread = await space.joinThreadByAddress(threadAddress, {
             firstModerator: walletAddress
         })
+
+        // NOTE: uncomment to make a new starting thread
+        // const thread = await space.joinThread('soundwalks', {
+        //     firstModerator: walletAddress
+        // })
         console.log("🚀 ~ file: userActions.tsx ~ line 60 ~ thread", thread)
         console.timeLog("finish open thread");
         const userDid3 = thread._user.DID;
