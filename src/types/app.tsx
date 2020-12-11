@@ -137,5 +137,5 @@ export interface MapProps {
     setShowMySoundwalks: (showMySoundwalks: boolean) => void;
     showStoppingPlace: boolean;
     setShowStoppingPlace: (showStoppingPlace: boolean) => void;
-    location: ILocation;
+    location: ILocation | void;
 }
