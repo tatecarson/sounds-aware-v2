@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { initialStopsState, MapProps, Stop } from '../types/app'
 import { Drawer, ANCHOR } from "baseui/drawer";
 import { GeolocateControl } from "mapbox-gl";
 import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
@@ -6,16 +7,6 @@ import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
 import './Map.css';
-interface MapProps {
-    height: string;
-    showModal?: boolean;
-    setShowModal?: any;
-    showMySoundwalks: boolean;
-    setShowMySoundwalks: any;
-    showStoppingPlace: boolean;
-    setShowStoppingPlace: any;
-    location: any;
-}
 
 const geolocation = new GeolocateControl({
     positionOptions: {
@@ -60,7 +51,7 @@ const useIsMounted = () => {
 
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
-    const [pressStop, setPressStop] = useState()
+    const [pressStop, setPressStop] = useState<Stop>(initialStopsState)
     const [zoom, setZoom] = useState(12)
     const [locationState, setLocationState] = useState(location);
     const isMountedRef = useIsMounted();
@@ -74,7 +65,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         }
     }, [stops, location, isMountedRef])
 
-    const route = stops && stops.map((point: any) => [point.message.location.lng, point.message.location.lat])
+    const route = stops && stops.map((stop: Stop) => [stop.message.location.lng, stop.message.location.lat])
 
     const onClickMarker = () => {
         setShowModal(true);
@@ -83,7 +74,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         setZoom(14);
     }
 
-    const renderDrawerContent = (stop: any) => {
+    const renderDrawerContent = (stop: Stop) => {
         if (showStoppingPlace) {
             return <StoppingPlace stop={stop} onDismissModal={() => setShowModal(false)} />
         } else if (showMySoundwalks) {
@@ -117,7 +108,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                     >
 
                         <Feature
-                            coordinates={[location.lng, location.lat]}
+                            coordinates={[locationState.lng, locationState.lat]}
                         />
 
                     </Layer>
@@ -126,7 +117,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                             {/* Check for no stops and filter out old soundwalks with no location property */}
                             {/* Also check for  null geolocations */}
 
-                            {stops.map((stop: any, index: any) =>
+                            {stops.map((stop: Stop, index: number) =>
                                 (
                                     stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
                                         onClick={() => {

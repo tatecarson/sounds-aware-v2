@@ -29,7 +29,7 @@ const Create: React.FC = () => {
 
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
 
-  const location: any = useGeolocation()
+  const location = useGeolocation()
   console.log("🚀 ~ file: Create.tsx ~ line 32 ~ location", location)
 
   const { soundwalks, user: { selectedSoundwalk, selectedSoundwalkThread: { stops } } } = state;

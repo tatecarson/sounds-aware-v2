@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle, IonLoading } from '@ionic/react';
+import React, { useState } from 'react';
+import { IonContent, IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle } from '@ionic/react';
 import useGeolocation from '@rooks/use-geolocation';
 import CreateSoundwalkMap from "../components/CreateSoundwalkMap"
 import appContext from "../services/appContext";
@@ -12,7 +12,6 @@ const Play: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);;
-  const [loading, setLoading] = useState<boolean>(true);
 
   const { user: { selectedSoundwalk } } = state
   const location: any = useGeolocation()

@@ -1,5 +1,3 @@
-import { BlogPost } from "./app";
-
 export const SET_CONFIG = "SET_CONFIG";
 export const UPDATE_AUTH = "UPDATE_AUTH";
 export const LOG_IN = "LOG_IN";
@@ -35,5 +33,5 @@ export type ActionTypes =
 
 export interface AppAction {
     type: ActionTypes;
-    value?: BlogPost | any; // todo: improve
+    value?: any; // todo: improve
 }
