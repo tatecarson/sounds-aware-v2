@@ -42,7 +42,7 @@ export const getSoundwalks = async ({ state, dispatch }: AppContext) => {
 export const getAllStops = async ({ state, dispatch }: AppContext) => {
     // get all addresses of soundwalks from state 
     const { soundwalks } = state;
-    const soundwalkAddresses = soundwalks.map((soundwalk: any) => soundwalk.message.address)
+    const soundwalkAddresses = soundwalks.map(soundwalk => soundwalk.message.address)
     console.log("🚀 ~ file: walkActions.tsx ~ line 44 ~ getAllStops ~ soundwalkAddresses", soundwalkAddresses)
 
     // get all threads in static way - can't post but I think its faster 
@@ -133,7 +133,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
     } = state;
 
     console.log("removeSoundwalk -> soundwalkName", soundwalkName)
-    const getWalkbyName = soundwalks.filter((soundwalk: any) => soundwalk.message.name === soundwalkName)
+    const getWalkbyName = soundwalks.filter(soundwalk => soundwalk.message.name === soundwalkName)
     console.log("removeSoundwalk -> getWalkbyName ", getWalkbyName)
     await thread.deletePost(getWalkbyName[0].postId)
 
