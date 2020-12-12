@@ -22,10 +22,10 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
 
     const slides: JSX.Element[] = [];
 
-    const otherUsersWalks = soundwalks.filter((soundwalk: any) => soundwalk.author !== did3)
+    const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
 
-    otherUsersWalks.map((soundwalks: any) => soundwalks.message.mapCenter)
-        .forEach((mapCenter: [number, number], index: any) => {
+    otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
+        .forEach((mapCenter, index: number) => {
             const randZoom = Math.random() * 15
 
             slides.push(

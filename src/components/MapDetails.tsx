@@ -1,20 +1,21 @@
 // map thumbnail plus username of soundwalk creator 
 
-import React from 'react';
+import React, { SyntheticEvent } from 'react';
 import { useHistory } from "react-router-dom";
 import appContext from "../services/appContext";
 import { selectSoundwalk } from '../services/walkActions'
+
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
 import Username from './Username'
 import clamp from '../utils/math';
+import { MapCenter, SelectedSoundwalk, ThreadObject } from '../types/app';
 
 interface ContainerProps {
     zoom: number;
-    mapCenter: [number, number];
+    mapCenter: MapCenter | any;
     username: string;
     name: string;
 }
-
 
 const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name }) => {
     const { state, dispatch } = React.useContext(appContext);
@@ -31,21 +32,19 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
     // FIXME: this is causing weird stuff to happen in the create page even with everything in discover 
     // commented out 
     // How do I wait for this async to finish before going to the route?
-    const handleSelectSoundwalk = async (soundwalkName: any) => {
+    const handleSelectSoundwalk = async (soundwalkName: SelectedSoundwalk) => {
         try {
             console.log("🚀 ~ file: MapDetails.tsx ~ line 38 ~ handleSelectSoundwalk ~ soundwalkName", soundwalkName)
-            const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName)
-            console.log("picked", picked)
 
             // add the ID of the selected walk instead of the name y
-            await selectSoundwalk({ state, dispatch })(picked[0].postId)
+            await selectSoundwalk({ state, dispatch })(soundwalkName)
         } catch (error) {
             console.error(error)
         }
     }
 
-    const addDefaultSrc = (e: any) => {
-        e.target.src = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${-90},${30},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
+    const addDefaultSrc = (e: SyntheticEvent<HTMLImageElement, Event>) => {
+        e.currentTarget.src = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${-90},${30},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
     }
     return (
         <>

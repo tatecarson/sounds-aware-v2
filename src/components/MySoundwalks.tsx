@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
 import appContext from "../services/appContext";
-
 import {
     IonButton, IonContent, IonList, IonItem, IonLabel, IonIcon, IonRadio,
     IonRadioGroup
 } from '@ionic/react';
-
-
 import { addCircleOutline } from 'ionicons/icons';
 import { selectSoundwalk } from '../services/walkActions'
-
+import { ISelected } from '../types/app';
 interface OwnProps {
     onDismissModal: () => void;
 }
@@ -33,13 +30,9 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
     //     return Promise.all(ids.map((item: any) => anAsyncFunction(item)))
     // }
 
-    const handleSelectSoundwalk = async (soundwalkName: any) => {
+    const handleSelectSoundwalk = async (soundwalkName: string) => {
         try {
-            const picked = soundwalks.filter((item: any) => item.message.name === soundwalkName.selected)
-            console.log("picked", picked)
-
-            // add the ID of the selected walk instead of the name 
-            await selectSoundwalk({ state, dispatch })(picked[0].postId)
+            await selectSoundwalk({ state, dispatch })(soundwalkName)
 
             // run this to get rid of sample sounwalks
             // getData().then((data: any) => {
@@ -51,12 +44,9 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
         }
     }
 
-    // filter out the walks that I added before, might be able to remove this later
-    const mySoundwalks = soundwalks.filter((item: any) => item.author === did3)
-        .map((item: any) => item.message)
-        .filter((item: any) => typeof item == 'object')
-        .map((item: any) => item.name)
-        .filter((item: any) => typeof item !== "object")
+    const mySoundwalks = soundwalks.filter(item => item.author === did3)
+        .map(item => item.message)
+        .map(item => item.name)
 
     return (
         <>
@@ -67,7 +57,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
 
                 <IonList>
                     <IonRadioGroup value={selected} onIonChange={e => setSelected(e.detail.value)}>
-                        {mySoundwalks.map((item: any, index: number) =>
+                        {mySoundwalks.map((item, index: number) =>
                             <IonItem key={index}>
                                 <IonLabel>{item}</IonLabel>
                                 <IonRadio value={item} />
@@ -77,7 +67,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
                 </IonList>
 
                 <div className="location-background">
-                    <IonButton expand="block" onClick={() => { onDismissModal(); handleSelectSoundwalk({ selected }) }}>Select Soundwalk</IonButton>
+                    <IonButton expand="block" onClick={() => { onDismissModal(); handleSelectSoundwalk(selected) }}>Select Soundwalk</IonButton>
                     <IonButton fill="clear" size="large" onClick={onDismissModal} routerLink="/new-soundwalk" >
                         <IonIcon icon={addCircleOutline} slot="icon-only"></IonIcon>
                     </IonButton>

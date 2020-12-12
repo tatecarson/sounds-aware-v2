@@ -1,5 +1,5 @@
 import Box from "3box";
-import { AppContext, ConfigFile, AppState } from '../types/app'
+import { AppContext, ConfigFile, AppState, SoundwalkName, Stop } from '../types/app'
 import {
     SET_CONFIG, ADD_SOUNDWALK, GET_SOUNDWALKS, GET_ALL_STOPS, PICK_SOUNDWALK,
     DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP, SET_GEOLOCATION
@@ -66,7 +66,7 @@ export const getAllStops = async ({ state, dispatch }: AppContext) => {
     })
 }
 
-export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any) => {
+export const addSurvey = ({ state, dispatch }: AppContext) => async (result: Stop) => {
     const {
         user: { selectedSoundwalk, selectedSoundwalkThread: { thread } }
     } = state;
@@ -81,7 +81,7 @@ export const addSurvey = ({ state, dispatch }: AppContext) => async (result: any
 }
 
 // postId - id of the previously clicked on post
-export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: any) => {
+export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: string) => {
     const {
         user: { selectedSoundwalkThread: { thread } }
     } = state;
@@ -95,7 +95,7 @@ export const removeSurvey = ({ state, dispatch }: AppContext) => async (postId: 
 }
 
 // TODO: add name max so it doesn't conflict with ID
-export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any, location: any) => {
+export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: SoundwalkName, location: any) => {
 
     const {
         thread,
@@ -126,7 +126,7 @@ export const addSoundwalk = ({ state, dispatch }: AppContext) => async (soundwal
 
 // FIXME: remove soundwalk by ID also 
 // copy the same login thats in the select function 
-export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: any) => {
+export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: SoundwalkName) => {
     const {
         soundwalks,
         thread
@@ -145,38 +145,18 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 }
 
 // Selects soundwalk from create and discover page 
-export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postId: any) => {
+export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
     const { space, soundwalks } = state;
-    let picked;
 
-    // handles selecting by name when adding 
-    // FIXME: fix this with jesse, trying to select by ID 
-    // hack to tell if its an ID or name
-    if (postId.length < 49) {
-        picked = soundwalks.filter((item: any) => item.message.name === postId)
-    } else {
-        // if an id is added in instead of a name
-        picked = soundwalks.filter((item: any) => item.postId === postId)
-    }
+    const pickedAddress = soundwalks.filter(item => item.message.name === soundwalkName).map(sw => sw.message.address)[0]
 
-    console.log("🚀 ~ file: walkActions.tsx ~ line 160 ~ selectSoundwalk ~ picked", picked)
-    // TODO: is this not working because its another users soundwalk?
-
-    if (picked.length > 0) {
-        console.log("sync space")
-        const selectedSoundwalkThread = await space.joinThreadByAddress(picked[0].message.address)
-        // const publicSoundwalkThread = await Box.getThreadByAddress(picked[0].message.address)
-        // console.log("🚀 ~ file: walkActions.tsx ~ line 170 ~ selectSoundwalk ~ publicSoundwalkThread", publicSoundwalkThread)
-
-        console.log("🚀 ~ file: walkActions.tsx ~ line 122 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
-        const soundwalkName = picked[0].message.name
+    if (pickedAddress) {
+        const selectedSoundwalkThread = await space.joinThreadByAddress(pickedAddress)
         const stops = await selectedSoundwalkThread.getPosts();
-        console.log("🚀 ~ file: walkActions.tsx ~ line 125 ~ selectSoundwalk ~ stops", stops)
 
         // add to the users state to get back later
-        await space.public.set("selectedSoundwalk", postId)
+        await space.public.set("selectedSoundwalk", soundwalkName)
 
-        console.log("🚀 ~ file: walkActions.tsx ~ line 180 ~ selectSoundwalk ~ soundwalkName", soundwalkName)
         dispatch({
             type: PICK_SOUNDWALK,
             value: { soundwalkName }
@@ -190,7 +170,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (postI
         // if no match is found still update the state to change the title 
         dispatch({
             type: PICK_SOUNDWALK,
-            value: { postId }
+            value: { pickedAddress }
         })
     }
 }

@@ -51,10 +51,18 @@ export interface User {
     profileImg?: string;
     isAdmin?: boolean;
     did3?: string;
-    selectedSoundwalk: string;
-    selectedSoundwalkThread: any
+    selectedSoundwalk: SelectedSoundwalk;
+    // TODO: make into an interface
+    selectedSoundwalkThread: ISelectedSoundwalkThread
 }
 
+export interface ISelected {
+    selected: string
+}
+
+export type SelectedSoundwalk = string;
+
+export type SoundwalkName = string | any;
 
 export interface Stop {
     author: string,
@@ -87,10 +95,18 @@ export interface ThreadObject {
     message: {
         name: string,
         address: string,
-        mapCenter?: [number, number]
+        mapCenter?: MapCenter
     };
     postId: string;
     timestamp: number;
+}
+
+export type MapCenter = [number, number]
+
+// This thread is the actual thread from 3box 
+export interface ISelectedSoundwalkThread {
+    thread: any
+    stops: Stop[]
 }
 
 // default values
@@ -103,7 +119,7 @@ export const initialState: AppState = {
         loggedIn: false,
         loading: false,
         selectedSoundwalk: "Home",
-        selectedSoundwalkThread: { stops: [""], thread: null }
+        selectedSoundwalkThread: { stops: [], thread: {} as any }
     },
     soundwalks: [{
         author: '',

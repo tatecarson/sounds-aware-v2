@@ -93,7 +93,7 @@ export const login = ({ state, dispatch }: AppContext) => async (
             loading: false,
             profileImg,
             selectedSoundwalk,
-            selectedSoundwalkThread: "",
+            selectedSoundwalkThread: { stops: [], thread: {} as any },
             isAdmin: moderators.includes(userDid3),
             did3: userDid3,
         };

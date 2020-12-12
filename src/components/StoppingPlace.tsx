@@ -7,14 +7,14 @@ import appContext from "../services/appContext";
 
 import './StoppingPlace.css'
 import { removeSurvey } from '../services/walkActions';
+import { Stop } from '../types/app';
 
 interface OwnProps {
   onDismissModal: () => void;
-  stop: any;
+  stop: Stop;
 }
 
 type SessionListFilterProps = OwnProps
-
 
 const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop }) => {
   const { state, dispatch } = React.useContext(appContext);
@@ -27,7 +27,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
   const onHome = location.pathname === "/home"
   console.log("🚀 ~ file: StoppingPlace.tsx ~ line 28 ~ onHome", onHome)
 
-  const handleRemoveSurvey = async (stop: any) => {
+  const handleRemoveSurvey = async (stop: Stop) => {
     try {
       console.log('clicked to remove-> ', stop)
       await removeSurvey({ state, dispatch })(stop.postId)

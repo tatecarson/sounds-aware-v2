@@ -43,7 +43,6 @@ const Create: React.FC = () => {
   const handleSurvey = async () => {
     try {
       const survey = await getSurvey({ state, dispatch })()
-      console.log("survey", survey)
       console.log(selectedSoundwalk)
     } catch (error) {
       console.error(error);

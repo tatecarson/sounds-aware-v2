@@ -1,4 +1,4 @@
-import { AppState } from "../types/app";
+import { AppState, Stop } from "../types/app";
 
 import {
     AppAction, LOG_IN, SET_CONFIG, UPDATE_AUTH, LOG_OUT, ADD_SOUNDWALK,
@@ -63,7 +63,7 @@ const appReducer = (state: AppState, action: AppAction) => {
             const postId = action.value;
             console.log("appReducer -> stops", stops)
 
-            const getStopIndexById = stops.map((stop: any) => stop.postId === postId)
+            const getStopIndexById = stops.map((stop: Stop) => stop.postId === postId)
 
             const indexOfId = getStopIndexById.indexOf(true)
 
@@ -76,7 +76,7 @@ const appReducer = (state: AppState, action: AppAction) => {
             const { soundwalkName } = action.value
 
             // return an array of true false values where the walk is true
-            const getWalkbyName = soundwalks.map((soundwalk: any) => soundwalk.message.name === soundwalkName)
+            const getWalkbyName = soundwalks.map(soundwalk => soundwalk.message.name === soundwalkName)
 
             // get the index of that true walk 
             const indexOfName = getWalkbyName.indexOf(true)
