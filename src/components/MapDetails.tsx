@@ -8,7 +8,7 @@ import { selectSoundwalk } from '../services/walkActions'
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
 import Username from './Username'
 import clamp from '../utils/math';
-import { MapCenter, SelectedSoundwalk, ThreadObject } from '../types/app';
+import { MapCenter, SelectedSoundwalk } from '../types/app';
 
 interface ContainerProps {
     zoom: number;
@@ -21,7 +21,6 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
 
-    const { soundwalks } = state;
 
     const lng = mapCenter[0] < -85 ? clamp(mapCenter[0], -90, 90) : -90
     const lat = mapCenter[1] < -85 ? clamp(mapCenter[1], -90, 90) : 30

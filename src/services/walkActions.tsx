@@ -26,12 +26,10 @@ export const initApp = ({ state, dispatch }: AppContext) => async () => {
 };
 
 export const getSoundwalks = async ({ state, dispatch }: AppContext) => {
-    const { thread, space } = state;
-    console.log("🚀 ~ file: walkActions.tsx ~ line 27 ~ getSoundwalks ~ space", space)
-    console.log("🚀 ~ file: walkActions.tsx ~ line 27 ~ getSoundwalks ~ thread", thread)
+    const { thread } = state;
 
     let soundwalks = await thread.getPosts()
-    console.log("🚀 ~ file: .tsx ~ line 31 ~ getSoundwalks ~ soundwalks", soundwalks)
+    console.log("🚀 ~ file: walkActions.tsx ~ line 32 ~ getSoundwalks ~ soundwalks", soundwalks)
 
     dispatch({
         type: GET_SOUNDWALKS,
@@ -166,6 +164,7 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (sound
             type: ADD_SOUNDWALK_THREAD,
             value: { thread: selectedSoundwalkThread, stops }
         })
+        console.log("🚀 ~ file: walkActions.tsx ~ line 167 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
     } else {
         // if no match is found still update the state to change the title 
         dispatch({

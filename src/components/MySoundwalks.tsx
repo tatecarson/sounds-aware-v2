@@ -6,7 +6,7 @@ import {
 } from '@ionic/react';
 import { addCircleOutline } from 'ionicons/icons';
 import { selectSoundwalk } from '../services/walkActions'
-import { ISelected } from '../types/app';
+
 interface OwnProps {
     onDismissModal: () => void;
 }
@@ -48,6 +48,7 @@ const MySoundwalks: React.FC<SessionListFilterProps> = ({ onDismissModal }) => {
         .map(item => item.message)
         .map(item => item.name)
 
+    console.log("🚀 ~ file: MySoundwalks.tsx ~ line 48 ~ mySoundwalks", mySoundwalks)
     return (
         <>
             <IonContent>

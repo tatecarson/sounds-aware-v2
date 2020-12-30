@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useHistory } from 'react-router-dom';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButton, IonTitle, IonItem, IonInput } from '@ionic/react';
 import './NewSoundwalks.css'
 import { addSoundwalk, selectSoundwalk } from '../services/walkActions';
@@ -11,8 +12,8 @@ const NewSoundwalk: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const [name, setName] = useState("hello");
     const [addedSoundwalk, setAddedSoundwalk] = useState<boolean>(false)
-    const { soundwalks } = state;
     const location = useGeolocation()
+    const history = useHistory();
     const handleAddSoundwalk = async (name: SoundwalkName) => {
         // setLoading(true);
         try {
@@ -29,7 +30,6 @@ const NewSoundwalk: React.FC = () => {
     useAsyncEffect(async () => {
         if (addedSoundwalk) {
 
-            // const Id = soundwalks.filter(sw => sw.message.name === name).map(sw => sw.postId)[0]
             await selectSoundwalk({ state, dispatch })(name)
             setName('')
             setAddedSoundwalk(false)
@@ -59,7 +59,7 @@ const NewSoundwalk: React.FC = () => {
                     </IonItem>
 
                     {/* goes back to create but filled in with a new blank soundwalk */}
-                    <IonButton expand="block" fill="outline" onClick={() => handleAddSoundwalk(name)} routerLink="create">Next</IonButton>
+                    <IonButton expand="block" fill="outline" onClick={() => handleAddSoundwalk(name).then(() => history.push("/create"))}>Next</IonButton>
                     {/* goes back to whaterver was there before */}
                     <IonButton expand="block" fill="outline" routerLink="create">Cancel</IonButton>
 

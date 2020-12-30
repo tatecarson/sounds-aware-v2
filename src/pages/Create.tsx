@@ -3,7 +3,7 @@ import useAsyncEffect from "use-async-effect";
 import { useHistory } from "react-router-dom";
 import {
   IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
-  IonTitle, IonFabList, IonAlert, IonToast
+  IonTitle, IonFabList, IonAlert, IonToast, IonLoading
 } from '@ionic/react';
 import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
 import useGeolocation from '@rooks/use-geolocation';
@@ -14,12 +14,11 @@ import { getSurvey } from '../services/walkActions'
 import appContext from "../services/appContext";
 import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 
-// TODO: if soundwalks is empty give modal to create new soundwalk
-
 const Create: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const history = useHistory();
 
+  const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
@@ -30,9 +29,9 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
 
   const location = useGeolocation()
-  console.log("🚀 ~ file: Create.tsx ~ line 32 ~ location", location)
 
   const { soundwalks, user: { selectedSoundwalk, selectedSoundwalkThread: { stops } } } = state;
+
 
   const onClickEdit = () => {
     setShowModal(true);
@@ -42,8 +41,8 @@ const Create: React.FC = () => {
 
   const handleSurvey = async () => {
     try {
-      const survey = await getSurvey({ state, dispatch })()
-      console.log(selectedSoundwalk)
+      await getSurvey({ state, dispatch })()
+
     } catch (error) {
       console.error(error);
     }
@@ -62,6 +61,7 @@ const Create: React.FC = () => {
       console.error(error)
     }
   }
+
 
   useAsyncEffect(async () => {
     let isMounted = true; // note this flag denote mount status
@@ -95,7 +95,7 @@ const Create: React.FC = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        <IonToast
+        {/* <IonToast
           isOpen={showNoStopsToast}
           position='middle'
           onDidDismiss={() => setShowNoStopsToast(false)}
@@ -141,7 +141,7 @@ const Create: React.FC = () => {
               }
             }
           ]}
-        />
+        /> */}
 
         <IonFab horizontal="start" vertical="bottom" slot="fixed">
           <IonFabButton color="dark"><IonIcon icon={chevronUpCircleOutline} /></IonFabButton>
@@ -168,8 +168,6 @@ const Create: React.FC = () => {
           setShowStoppingPlace={setShowStoppingPlace}
           location={location}
         ></CreateSoundwalkMap>
-
-
 
       </IonContent>
     </IonPage>

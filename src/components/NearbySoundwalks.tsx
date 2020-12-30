@@ -23,7 +23,9 @@ const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
     const slides: JSX.Element[] = [];
 
     const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
+    console.log("🚀 ~ file: NearbySoundwalks.tsx ~ line 26 ~ otherUsersWalks", otherUsersWalks)
 
+    // FIXME: showing walks that were created by current user
     otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
         .forEach((mapCenter, index: number) => {
             const randZoom = Math.random() * 15

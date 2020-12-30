@@ -52,7 +52,7 @@ const NewSoundwalk = lazy(() => retry(() => import('./pages/NewSoundwalk')))
 const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace')))
 
 // Turn on for mobile testing
-const mobileTest = false;
+const mobileTest = true;
 
 interface IProps {
   children: React.ReactNode;
