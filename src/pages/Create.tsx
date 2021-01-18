@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import useAsyncEffect from "use-async-effect";
 import { useHistory } from "react-router-dom";
 import {
-  IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonButton, IonToolbar, IonHeader,
-  IonTitle, IonFabList, IonAlert, IonToast, IonLoading
+  IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonToolbar, IonHeader,
+  IonTitle, IonFabList, IonAlert, IonToast
 } from '@ionic/react';
 import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
 import useGeolocation from '@rooks/use-geolocation';
 
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
-import { getSurvey } from '../services/walkActions'
 
 import appContext from "../services/appContext";
 import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
@@ -18,7 +17,7 @@ const Create: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
   const history = useHistory();
 
-  const [loading, setLoading] = useState<boolean>(true);
+  // const [loading, setLoading] = useState<boolean>(true);
   const [showModal, setShowModal] = useState(false);
   const [showMySoundwalks, setShowMySoundwalks] = useState(false);
   const [showStoppingPlace, setShowStoppingPlace] = useState(false);
@@ -37,15 +36,6 @@ const Create: React.FC = () => {
     setShowModal(true);
     setShowMySoundwalks(true);
     setShowStoppingPlace(false);
-  }
-
-  const handleSurvey = async () => {
-    try {
-      await getSurvey({ state, dispatch })()
-
-    } catch (error) {
-      console.error(error);
-    }
   }
 
   const handleDeleteSoundwalk = async () => {
@@ -76,14 +66,14 @@ const Create: React.FC = () => {
   }, [deletedSoundwalk])
 
   // alert the user about no soundwalks or stops
-  useEffect(() => {
-    if (!soundwalks.length) {
-      setShowNoSoundwalksAlert(true)
-    } else if (stops.length === 0) {
-      console.error('Add a soundwalk!')
-      setShowNoStopsToast(true);
-    }
-  }, [soundwalks, stops])
+  // useEffect(() => {
+  //   if (!soundwalks.length) {
+  //     setShowNoSoundwalksAlert(true)
+  //   } else if (stops.length === 0) {
+  //     console.error('Add a stop to the soundwalk!')
+  //     setShowNoStopsToast(true);
+  //   }
+  // }, [soundwalks, stops])
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (
@@ -91,11 +81,10 @@ const Create: React.FC = () => {
       <IonHeader>
         <IonToolbar>
           <IonTitle>{title ?? "Choose a Soundwalk"}</IonTitle>
-          <IonButton onClick={handleSurvey}>Hello</IonButton>
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        {/* <IonToast
+        <IonToast
           isOpen={showNoStopsToast}
           position='middle'
           onDidDismiss={() => setShowNoStopsToast(false)}
@@ -141,7 +130,7 @@ const Create: React.FC = () => {
               }
             }
           ]}
-        /> */}
+        />
 
         <IonFab horizontal="start" vertical="bottom" slot="fixed">
           <IonFabButton color="dark"><IonIcon icon={chevronUpCircleOutline} /></IonFabButton>

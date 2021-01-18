@@ -31,57 +31,53 @@ export const login = ({ state, dispatch }: AppContext) => async (
         if (!walletAddress) {
             throw new Error("No wallet address found");
         }
-        // TODO: keep benchmarking her to see why its so slow! 
+
         const { spaceName, threadAddress } = state;
 
         console.time("create box")
-        const box = state.box || (await Box.create());
+        // const box = state.box || (await Box.create());
+        const box = await Box.openBox(walletAddress, provider)
         await box.syncDone;
         console.timeEnd("create box")
 
-        console.time("open space");
-        await box.auth([spaceName], {
-            address: walletAddress,
-            provider,
-        });
-        const space = await box.openSpace(spaceName);
-        console.timeEnd("open space");
+        console.time('open space')
+        // NOTE: opening the real space takes forever, but this one is quick
 
-        console.time("space sync");
-        await space.syncDone;
-        console.timeEnd("space sync");
+        const space = await box.openSpace(spaceName);
+        await space.syncDone
+        console.timeEnd('open space')
 
         console.time("create thread")
-        const thread = await space.joinThreadByAddress(threadAddress, {
-            firstModerator: walletAddress
-        })
+        const thread = await space.joinThreadByAddress(threadAddress)
         console.timeEnd("create thread")
 
         // NOTE: uncomment to make a new starting thread
-        // const thread = await space.joinThread('soundwalks', {
-        //     firstModerator: walletAddress
+        // const thread = await space.joinThread('soundwalks-new', {
+        //     firstModerator: walletAddress,
+        //     members: false
         // })
-        // console.log("🚀 ~ file: userActions.tsx ~ line 60 ~ thread", thread)
-        // const userDid3 = thread._user.DID;
+        const userDid3 = thread._user.DID;
 
-        // const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
+        console.time("join soundwalk space")
+        const selectedSoundwalk = await space.public.get('selectedSoundwalk') || "Home"
+        console.timeEnd("join soundwalk space")
 
         const user: User = {
             walletAddress,
             loggedIn: true,
             loading: false,
-            selectedSoundwalk: "Home",
+            selectedSoundwalk,
             selectedSoundwalkThread: { stops: [], thread: {} as any },
-            did3: "userDid3",
+            did3: userDid3
         };
 
 
         dispatch({
             type: LOG_IN,
             value: {
-                // box,
-                // space,
-                // thread,
+                box,
+                space,
+                thread,
                 user,
             },
         });

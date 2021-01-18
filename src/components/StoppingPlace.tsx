@@ -25,7 +25,6 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
   // if user is on create they can only see soundwalks that are theirs 
   const onCreate = location.pathname === "/create"
   const onHome = location.pathname === "/home"
-  console.log("🚀 ~ file: StoppingPlace.tsx ~ line 28 ~ onHome", onHome)
 
   const handleRemoveSurvey = async (stop: Stop) => {
     try {
@@ -35,7 +34,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
       console.error(error)
     }
   }
-  console.log("selected stop ", stop)
+
   const stopName = stop?.message?.name
   return (
     <>

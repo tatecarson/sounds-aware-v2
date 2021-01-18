@@ -29,7 +29,6 @@ export const getSoundwalks = async ({ state, dispatch }: AppContext) => {
     const { thread } = state;
 
     let soundwalks = await thread.getPosts()
-    console.log("🚀 ~ file: walkActions.tsx ~ line 32 ~ getSoundwalks ~ soundwalks", soundwalks)
 
     dispatch({
         type: GET_SOUNDWALKS,
@@ -41,13 +40,11 @@ export const getAllStops = async ({ state, dispatch }: AppContext) => {
     // get all addresses of soundwalks from state 
     const { soundwalks } = state;
     const soundwalkAddresses = soundwalks.map(soundwalk => soundwalk.message.address)
-    console.log("🚀 ~ file: walkActions.tsx ~ line 44 ~ getAllStops ~ soundwalkAddresses", soundwalkAddresses)
 
     // get all threads in static way - can't post but I think its faster 
     const allWalks = await Promise.all(
         soundwalkAddresses.map(async (a: any) => await Box.getThreadByAddress(a))
     )
-    console.log("🚀 ~ file: walkActions.tsx ~ line 49 ~ getAllStops ~ allWalks", allWalks)
 
     // 1 - filter walks with no stops 
     // 2 - go into each walk and filter out the "first" posts
@@ -55,8 +52,6 @@ export const getAllStops = async ({ state, dispatch }: AppContext) => {
     const allStops = allWalks.filter((stops: any) => stops.length)
         .map((stop: any) => stop.filter((first: any) => first.message !== "first"))
         .filter(x => x.length)
-
-    console.log("🚀 ~ file: walkActions.tsx ~ line 55 ~ getAllStops ~ allStops", allStops)
 
     dispatch({
         type: GET_ALL_STOPS,
@@ -130,9 +125,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
         thread
     } = state;
 
-    console.log("removeSoundwalk -> soundwalkName", soundwalkName)
     const getWalkbyName = soundwalks.filter(soundwalk => soundwalk.message.name === soundwalkName)
-    console.log("removeSoundwalk -> getWalkbyName ", getWalkbyName)
     await thread.deletePost(getWalkbyName[0].postId)
 
     dispatch({
@@ -164,7 +157,6 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (sound
             type: ADD_SOUNDWALK_THREAD,
             value: { thread: selectedSoundwalkThread, stops }
         })
-        console.log("🚀 ~ file: walkActions.tsx ~ line 167 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
     } else {
         // if no match is found still update the state to change the title 
         dispatch({
@@ -172,23 +164,6 @@ export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (sound
             value: { pickedAddress }
         })
     }
-}
-
-
-export const getSurvey = ({ state, dispatch }: AppContext) => async () => {
-    const {
-        thread,
-    } = state;
-
-    console.log("state", state)
-
-    const soundwalks = await thread.getPosts()
-
-    dispatch({
-        type: ADD_SOUNDWALK,
-        value: { soundwalks }
-    })
-    return soundwalks;
 }
 
 export const setGeolocation = ({ dispatch }: AppContext) => async (geolocation: any) => {

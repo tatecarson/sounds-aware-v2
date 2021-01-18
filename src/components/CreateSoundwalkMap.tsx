@@ -118,12 +118,12 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                             {/* Also check for  null geolocations */}
 
                             {stops.map((stop: Stop, index: number) =>
-                                (
-                                    stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
-                                        onClick={() => {
-                                            onClickMarker(); setPressStop(stop); setLocationState(stop.message.location);
-                                        }} key={index} />
-                                )
+                            (
+                                stop.message.location.lng && <Feature coordinates={[stop.message.location.lng, stop.message.location.lat]}
+                                    onClick={() => {
+                                        onClickMarker(); setPressStop(stop); setLocationState(stop.message.location);
+                                    }} key={index} />
+                            )
                             )}
                         </Layer>
                     }
@@ -141,4 +141,4 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
     );
 };
 
-export default CreateSoundwalkMap;
+export default React.memo(CreateSoundwalkMap);

@@ -57,6 +57,13 @@ const mobileTest = true;
 interface IProps {
   children: React.ReactNode;
   path: any;
+
+}
+
+interface Aprops {
+  component: any;
+  authenticated: any;
+  path: any
 }
 
 const App: React.FC = () => {
@@ -64,12 +71,6 @@ const App: React.FC = () => {
   const [loading, setLoading] = React.useState<boolean>(true);
 
   const { user: { loggedIn } } = state;
-
-  function PrivateRoute({ children, ...rest }: IProps) {
-    return <Route {...rest} render={() => {
-      return loggedIn ? children : <Redirect to='/home' />
-    }} />
-  }
 
   useAsyncEffect(async () => {
     console.time("finish initApp()");
@@ -103,21 +104,20 @@ const App: React.FC = () => {
                         {/* NOTE: the privateroute reroutes to home if user is not logged in */}
                         <Redirect exact from='/' to="/home" />
                         <Route path="/home" component={Home} exact={true} />
-                        <PrivateRoute path="/discover">
-                          <Discover />
-                        </PrivateRoute>
-                        <PrivateRoute path="/create">
-                          <Create />
-                        </PrivateRoute>
-                        <PrivateRoute path="/play">
-                          <Play />
-                        </PrivateRoute>
-                        <PrivateRoute path="/new-soundwalk">
-                          <NewSoundwalk />
-                        </PrivateRoute>
-                        <PrivateRoute path="/new-stopping-place">
-                          <NewStoppingPlace />
-                        </PrivateRoute>
+
+                        {
+                          loggedIn ? (
+                            <>
+                              <Route path="/discover" component={Discover} exact={true} />
+                              <Route path="/create" component={Create} exact={true} />
+                              <Route path="/play" component={Play} exact={true} />
+                              <Route path="/new-stopping-place" component={NewStoppingPlace} exact={true} />
+                              <Route path="/new-soundwalk" component={NewSoundwalk} exact={true} />
+                            </>
+                          ) : <Redirect exact to="/home" />
+                        }
+
+
                       </IonRouterOutlet>
 
                       <IonTabBar slot="bottom">

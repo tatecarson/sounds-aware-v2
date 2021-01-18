@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useHistory } from "react-router-dom";
 import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
 import useGeolocation from '@rooks/use-geolocation'
@@ -17,25 +17,28 @@ const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
     const location: any = useGeolocation()
-    console.log("🚀 ~ file: NewStoppingPlace.tsx ~ line 21 ~ location", location)
 
     const survey = new Survey.Model(json)
 
+    const handleOnComplete = async (result: any) => {
+        handleAddStop(result)
+            .then(() => {
+                history.push('/create')
+            })
+    }
     const handleAddStop = async (result: any) => {
-        try {
-            // NOTE: maybe there's a better way to handle the error if user denies location services
-            const addLocation = Object.assign({ location }, result.data)
-            await addSurvey({ state, dispatch })(addLocation)
 
-            // allows retaking of survey
-            survey.clear();
-            survey.render()
+        // NOTE: maybe there's a better way to handle the error if user denies location services
+        const addLocation = Object.assign({ location }, result.data)
+        await addSurvey({ state, dispatch })(addLocation)
 
-            // go back to create without an onClick event
-            history.push('/create')
-        } catch (error) {
-            console.error(error)
-        }
+        // allows retaking of survey
+        survey.clear();
+        survey.render()
+
+        // go back to create without an onClick event
+        // history.push('/create')
+
     }
 
     return (
@@ -46,7 +49,7 @@ const NewStoppingPlace: React.FC = () => {
                         <IonTitle size="large">Survey</IonTitle>
                     </IonToolbar>
                 </IonHeader>
-                <Survey.Survey model={survey} onComplete={handleAddStop} />
+                <Survey.Survey model={survey} onComplete={handleOnComplete} />
             </IonContent> : <h1>Please enable location on your mobile device</h1>}
         </IonPage>
     );

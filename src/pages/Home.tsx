@@ -35,20 +35,20 @@ const Home: React.FC = () => {
     }
   }, []);
 
-  // useAsyncEffect(async () => {
-  //   if (loggedIn) {
-  //     // await getSoundwalks({ state, dispatch });
-  //     setGotSoundwalk(true);
-  //   }
-  // }, [loggedIn])
+  useAsyncEffect(async () => {
+    if (loggedIn) {
+      await getSoundwalks({ state, dispatch });
+      setGotSoundwalk(true);
+    }
+  }, [loggedIn])
 
-  // useAsyncEffect(async () => {
-  //   if (gotSoundwalk) {
-  //     // await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
-  //     // await getAllStops({ state, dispatch });
-  //     setLoading(false)
-  //   }
-  // }, [gotSoundwalk])
+  useAsyncEffect(async () => {
+    if (gotSoundwalk) {
+      await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
+      await getAllStops({ state, dispatch });
+      setLoading(false)
+    }
+  }, [gotSoundwalk])
 
   return (
     <IonPage>
