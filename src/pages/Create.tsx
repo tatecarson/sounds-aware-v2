@@ -66,14 +66,14 @@ const Create: React.FC = () => {
   }, [deletedSoundwalk])
 
   // alert the user about no soundwalks or stops
-  // useEffect(() => {
-  //   if (!soundwalks.length) {
-  //     setShowNoSoundwalksAlert(true)
-  //   } else if (stops.length === 0) {
-  //     console.error('Add a stop to the soundwalk!')
-  //     setShowNoStopsToast(true);
-  //   }
-  // }, [soundwalks, stops])
+  useEffect(() => {
+    if (!soundwalks.length) {
+      setShowNoSoundwalksAlert(true)
+    } else if (stops.length === 0) {
+      console.error('Add a stop to the soundwalk!')
+      setShowNoStopsToast(true);
+    }
+  }, [soundwalks, stops])
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
   return (

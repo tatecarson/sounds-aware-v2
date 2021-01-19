@@ -101,10 +101,9 @@ const App: React.FC = () => {
                   <Suspense fallback={<div>Loading...</div>}>
                     <IonTabs>
                       <IonRouterOutlet>
-                        {/* NOTE: the privateroute reroutes to home if user is not logged in */}
                         <Redirect exact from='/' to="/home" />
                         <Route path="/home" component={Home} exact={true} />
-
+                        {/* redirect to home route if not logged in */}
                         {
                           loggedIn ? (
                             <>

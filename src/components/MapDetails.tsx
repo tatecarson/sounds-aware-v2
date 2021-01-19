@@ -28,9 +28,7 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
 
     const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${lng},${lat},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
 
-    // FIXME: this is causing weird stuff to happen in the create page even with everything in discover 
-    // commented out 
-    // How do I wait for this async to finish before going to the route?
+
     const handleSelectSoundwalk = async (soundwalkName: SelectedSoundwalk) => {
         try {
             console.log("🚀 ~ file: MapDetails.tsx ~ line 38 ~ handleSelectSoundwalk ~ soundwalkName", soundwalkName)
