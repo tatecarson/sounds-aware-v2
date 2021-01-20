@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { IonContent, IonPage, IonHeader, IonToolbar, IonButtons, IonBackButton, IonTitle } from '@ionic/react';
 import useGeolocation from '@rooks/use-geolocation';
 import CreateSoundwalkMap from "../components/CreateSoundwalkMap"
@@ -17,6 +17,13 @@ const Play: React.FC = () => {
   const location: any = useGeolocation()
 
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
+
+  useEffect(() => {
+    const tabsEl = document.querySelector('ion-tab-bar');
+    if (tabsEl) {
+      tabsEl.hidden = true;
+    }
+  })
 
   return (
     <IonPage>
@@ -40,9 +47,9 @@ const Play: React.FC = () => {
           setShowStoppingPlace={setShowStoppingPlace}
           location={location}
         ></CreateSoundwalkMap>
-
-        <PlayBar></PlayBar>
+        {/* FIXME: playbar not showing up... */}
       </IonContent>
+      <PlayBar></PlayBar>
     </IonPage>
   );
 };

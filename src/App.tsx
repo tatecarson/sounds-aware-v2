@@ -57,13 +57,6 @@ const mobileTest = true;
 interface IProps {
   children: React.ReactNode;
   path: any;
-
-}
-
-interface Aprops {
-  component: any;
-  authenticated: any;
-  path: any
 }
 
 const App: React.FC = () => {
