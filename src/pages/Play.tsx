@@ -4,7 +4,7 @@ import useGeolocation from '@rooks/use-geolocation';
 import CreateSoundwalkMap from "../components/CreateSoundwalkMap"
 import appContext from "../services/appContext";
 import PlayBar from '../components/PlayBar'
-
+import { hideTabs } from '../utils/tabs'
 import './Play.css';
 
 const Play: React.FC = () => {
@@ -19,10 +19,7 @@ const Play: React.FC = () => {
   const title = typeof selectedSoundwalk == "string" ? selectedSoundwalk : 'Choose a soundwalk'
 
   useEffect(() => {
-    const tabsEl = document.querySelector('ion-tab-bar');
-    if (tabsEl) {
-      tabsEl.hidden = true;
-    }
+    hideTabs()
   })
 
   return (
@@ -47,7 +44,6 @@ const Play: React.FC = () => {
           setShowStoppingPlace={setShowStoppingPlace}
           location={location}
         ></CreateSoundwalkMap>
-        {/* FIXME: playbar not showing up... */}
       </IonContent>
       <PlayBar></PlayBar>
     </IonPage>

@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import NearbySoundwalks from '../components/NearbySoundwalks';
 import AllSoundwalks from '../components/AllSoundwalks';
+import { showTabs } from '../utils/tabs';
 
 const Discover: React.FC = () => {
+  useEffect(() => showTabs())
+
   return (
     <IonPage>
       <IonHeader>
