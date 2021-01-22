@@ -18,7 +18,6 @@ const NewSoundwalk: React.FC = () => {
     const handleAddSoundwalk = async (name: SoundwalkName) => {
         // setLoading(true);
         try {
-            // FIXME: what is making this component unmount? 
             await addSoundwalk({ state, dispatch })(name, location)
 
             // make selected 

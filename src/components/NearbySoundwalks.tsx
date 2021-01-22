@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import SwiperCore, { Scrollbar } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
+
+import { getDistance } from 'geolib';
+
 import appContext from "../services/appContext";
 import MapDetails from './MapDetails';
 import './NearbySoundwalks.css'
@@ -8,33 +11,48 @@ import './NearbySoundwalks.css'
 // Import Swiper styles
 import 'swiper/swiper.scss';
 import 'swiper/components/scrollbar/scrollbar.scss';
+import { ILocation } from '../types/app';
 
 // install Swiper components
 SwiperCore.use([Scrollbar]);
 
-interface ContainerProps {
+interface NearbySoundwalksProps {
     name: string;
+    location: ILocation | void;
 }
 
-const NearbySoundwalks: React.FC<ContainerProps> = ({ name }) => {
+const NearbySoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
     const { state } = React.useContext(appContext);
     const { soundwalks, user: { did3 } } = state;
+    const [locationState, setLocationState] = useState(location);
 
     const slides: JSX.Element[] = [];
 
+    useEffect(() => {
+        if (location) {
+            setLocationState({ lat: location.lat, lng: location.lng })
+        }
+    }, [location])
+
     const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
 
-    // FIXME: showing walks that were created by current user
-    otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
-        .forEach((mapCenter, index: number) => {
-            const randZoom = Math.random() * 15
+    if (locationState) {
+        otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
+            .forEach((mapCenter, index: number) => {
+                const distance = getDistance({ latitude: locationState.lat, longitude: locationState.lng }, { latitude: mapCenter![0], longitude: mapCenter![1] })
 
-            slides.push(
-                <SwiperSlide key={`slide-${index}`}>
-                    <MapDetails zoom={randZoom} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
-                </SwiperSlide>
-            )
-        })
+                console.log(`distance: ${distance} between [ ${locationState.lat}, ${locationState.lng} ] and [${mapCenter![0]}, ${mapCenter![1]}]`)
+
+                // Filter distances under 100 meters 
+                if (distance <= 100) {
+                    slides.push(
+                        <SwiperSlide key={`slide-${index}`}>
+                            <MapDetails zoom={12} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
+                        </SwiperSlide>
+                    )
+                }
+            })
+    }
 
     return (
         <>

@@ -8,7 +8,6 @@ import appContext from "../services/appContext";
 import { WALLET_TYPE } from "../types/app";
 import { selectSoundwalk, getSoundwalks, getAllStops } from "../services/walkActions";
 import useGeolocation from '@rooks/use-geolocation';
-import { showTabs } from '../utils/tabs';
 
 const Home: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
@@ -47,7 +46,6 @@ const Home: React.FC = () => {
     if (gotSoundwalk) {
       await selectSoundwalk({ state, dispatch })(selectedSoundwalk)
       await getAllStops({ state, dispatch });
-      showTabs()
       setLoading(false)
     }
   }, [gotSoundwalk])
