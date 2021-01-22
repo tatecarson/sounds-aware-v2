@@ -1,8 +1,8 @@
 // All Soundwalks 
 
 import React, { useEffect, useState } from 'react';
-import { IonButton } from '@ionic/react';
 import { getDistance } from 'geolib';
+import LazyLoad from 'react-lazyload';
 
 import appContext from "../services/appContext";
 import MapDetails from './MapDetails'
@@ -13,7 +13,6 @@ interface NearbySoundwalksProps {
     name: string;
     location: ILocation | void;
 }
-
 
 const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
     const { state } = React.useContext(appContext);
@@ -41,7 +40,10 @@ const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
                 // Filter distances under 100 meters 
                 if (distance > 100) {
                     maps.push(
-                        <MapDetails key={`map-${index}`} zoom={12} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
+                        // TODO: not sure if this is working yet, need to add more elements
+                        <LazyLoad key={`map-${index}`}>
+                            <MapDetails zoom={12} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
+                        </LazyLoad>
                     )
                 }
             })
@@ -51,7 +53,8 @@ const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
             <div className="ion-padding">
                 <h2>Browse All</h2>
                 {maps}
-                <IonButton expand="block" fill="outline">See More</IonButton>
+            // TODO: show more when scrolling bellow viewport
+
             </div>
         </>
     );

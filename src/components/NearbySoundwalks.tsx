@@ -21,6 +21,7 @@ interface NearbySoundwalksProps {
     location: ILocation | void;
 }
 
+// TODO: limit amount show up if it becomes an issue 
 const NearbySoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
     const { state } = React.useContext(appContext);
     const { soundwalks, user: { did3 } } = state;
@@ -46,6 +47,7 @@ const NearbySoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) =
                 // Filter distances under 100 meters 
                 if (distance <= 100) {
                     slides.push(
+                        // TODO: add lazyloading to this with react-lazyload when you have more elements
                         <SwiperSlide key={`slide-${index}`}>
                             <MapDetails zoom={12} mapCenter={mapCenter} username={soundwalks[index].author} name={soundwalks[index].message.name}></MapDetails>
                         </SwiperSlide>
