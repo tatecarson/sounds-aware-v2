@@ -1,17 +1,25 @@
-import React, { useEffect, useState } from 'react';
-import useAsyncEffect from "use-async-effect";
-import { useHistory } from "react-router-dom";
 import {
-  IonContent, IonPage, IonFab, IonFabButton, IonIcon, IonToolbar, IonHeader,
-  IonTitle, IonFabList, IonAlert, IonToast
+  IonAlert,
+  IonContent,
+  IonFab,
+  IonFabButton,
+  IonFabList,
+  IonHeader,
+  IonIcon,
+  IonPage,
+  IonTitle,
+  IonToast,
+  IonToolbar
 } from '@ionic/react';
-import { create, addCircle, chevronUpCircleOutline, trashOutline } from 'ionicons/icons';
-import useGeolocation from '@rooks/use-geolocation';
+import React, { useEffect, useState } from 'react';
+import { addCircle, chevronUpCircleOutline, create, trashOutline } from 'ionicons/icons';
+import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
 
 import CreateSoundwalkMap from '../components/CreateSoundwalkMap'
-
 import appContext from "../services/appContext";
-import { removeSoundwalk, selectSoundwalk } from '../services/walkActions';
+import useAsyncEffect from "use-async-effect";
+import useGeolocation from '@rooks/use-geolocation';
+import { useHistory } from "react-router-dom";
 
 const Create: React.FC = () => {
   const { state, dispatch } = React.useContext(appContext);
@@ -26,6 +34,7 @@ const Create: React.FC = () => {
   const [showNoStopsToast, setShowNoStopsToast] = useState(false);
 
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
+  const [locationState, setLocationState] = useState(null);
 
   const location = useGeolocation()
 
@@ -156,6 +165,8 @@ const Create: React.FC = () => {
           showStoppingPlace={showStoppingPlace}
           setShowStoppingPlace={setShowStoppingPlace}
           location={location}
+          locationState = {locationState}
+          setLocationState = {setLocationState}
         ></CreateSoundwalkMap>
 
       </IonContent>

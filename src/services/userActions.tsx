@@ -56,6 +56,8 @@ export const login = ({ state, dispatch }: AppContext) => async (
         //     firstModerator: walletAddress,
         //     members: false
         // })
+        console.log("🚀 ~ file: userActions.tsx ~ line 59 ~ thread", thread)
+        
         const userDid3 = thread._user.DID;
 
         console.time("join soundwalk space")

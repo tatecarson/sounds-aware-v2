@@ -4,10 +4,7 @@ import { playCircleOutline, stopCircleOutline } from 'ionicons/icons';
 
 import './PlayBar.css'
 
-const PlayBar: React.FC = () => {
-  const [rangeValue, setRangeValue] = useState(0);
-  const [playValue, setPlayValue] = useState(true);
-
+const PlayBar: React.FC<any> = ({playValue, rangeValue, setPlayValue, setRangeValue}) => {
   let playButton;
 
   if (playValue) {

@@ -1,5 +1,5 @@
-import { Dispatch } from "react";
 import { AppAction } from "./actions";
+import { Dispatch } from "react";
 
 declare global {
     interface Window {
@@ -154,4 +154,6 @@ export interface MapProps {
     showStoppingPlace: boolean;
     setShowStoppingPlace: (showStoppingPlace: boolean) => void;
     location: ILocation | void;
+    locationState: any; 
+    setLocationState: any; 
 }
