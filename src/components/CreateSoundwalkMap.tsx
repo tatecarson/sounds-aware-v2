@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { initialStopsState, MapProps, Stop } from '../types/app'
-import { Drawer, ANCHOR } from "baseui/drawer";
+import './Map.css';
+
+import { ANCHOR, Drawer } from "baseui/drawer";
+import { MapProps, Stop, initialStopsState } from '../types/app'
+import React, { useEffect, useState } from 'react';
+import ReactMapboxGl, { Feature, Layer } from 'react-mapbox-gl';
+
 import { GeolocateControl } from "mapbox-gl";
-import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
-import appContext from "../services/appContext";
 import MySoundwalks from './MySoundwalks';
 import StoppingPlace from './StoppingPlace'
-import './Map.css';
+import appContext from "../services/appContext";
 
 const geolocation = new GeolocateControl({
     positionOptions: {
@@ -49,21 +51,21 @@ const useIsMounted = () => {
     return isMounted;
 };
 
-const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
+const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationState, setLocationState, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState<Stop>(initialStopsState)
     const [zoom, setZoom] = useState(12)
-    const [locationState, setLocationState] = useState(location);
+    // const [locationState, setLocationState] = useState(location);
     const isMountedRef = useIsMounted();
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
-    useEffect(() => {
-        if (stops.length > 0 && isMountedRef.current) {
-            setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
-        } else if (location) {
-            setLocationState({ lat: location.lat, lng: location.lng })
-        }
-    }, [stops, location, isMountedRef])
+    // useEffect(() => {
+    //     if (stops.length > 0 && isMountedRef.current) {
+    //         setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
+    //     } else if (location) {
+    //         setLocationState({ lat: location.lat, lng: location.lng })
+    //     }
+    // }, [stops, location, isMountedRef])
 
     const route = stops && stops.map((stop: Stop) => [stop.message.location.lng, stop.message.location.lat])
 
@@ -71,7 +73,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
         setShowModal(true);
         setShowStoppingPlace(true);
         setShowMySoundwalks(false);
-        setZoom(14);
+        setZoom(16);
     }
 
     const renderDrawerContent = (stop: Stop) => {
@@ -84,8 +86,8 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
 
     return (
         <>
-            {
-                locationState && <Map
+          {
+              locationState &&  <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[zoom]}
@@ -96,22 +98,19 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, showModal, s
                     onStyleLoad={(map) => {
                         map.resize()
                         map.addControl(geolocation, 'top-left')
+                        // TODO: add Listener position changes here 
+                        geolocation.on('geolocate', (event:any) => {
+                            let { longitude, latitude } = event.coords
+
+                            setLocationState({ lat: latitude, lng: longitude })
+
+                        })
                     }}
                 >
                     <Layer type="line" layout={lineLayout} paint={linePaint}>
                         <Feature coordinates={route} />
                     </Layer>
-                    <Layer
-                        type="circle"
-                        id="position-marker"
-                        paint={POSITION_CIRCLE_PAINT}
-                    >
 
-                        <Feature
-                            coordinates={[locationState.lng, locationState.lat]}
-                        />
-
-                    </Layer>
                     {
                         stops && <Layer type="symbol" id="marker" layout={{ 'icon-image': 'marker-15' }}>
                             {/* Check for no stops and filter out old soundwalks with no location property */}
