@@ -1,33 +1,9 @@
-import React, { Suspense, lazy } from 'react';
-import Context from "./services/appContext";
-import { Redirect, Route } from 'react-router-dom';
-import {
-  IonApp,
-  IonIcon,
-  IonLabel,
-  IonRouterOutlet,
-  IonTabBar,
-  IonTabButton,
-  IonTabs,
-  IonLoading,
-} from '@ionic/react';
-
-import { IonReactHashRouter } from '@ionic/react-router';
-import { searchOutline, walkOutline, home } from 'ionicons/icons';
-
-import { initialState } from "./types/app";
-import appReducer from "./services/appReducer";
-import useAsyncEffect from "use-async-effect";
-import { initApp } from "./services/walkActions";
-
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
-
 /* Basic CSS for apps built with Ionic */
 import '@ionic/react/css/normalize.css';
 import '@ionic/react/css/structure.css';
 import '@ionic/react/css/typography.css';
-
 /* Optional CSS utils that can be commented out */
 import '@ionic/react/css/padding.css';
 import '@ionic/react/css/float-elements.css';
@@ -35,13 +11,32 @@ import '@ionic/react/css/text-alignment.css';
 import '@ionic/react/css/text-transformation.css';
 import '@ionic/react/css/flex-utils.css';
 import '@ionic/react/css/display.css';
-
 /* Theme variables */
 import './theme/variables.css';
-import VConsole from 'vconsole';
 
+import {
+  IonApp,
+  IonIcon,
+  IonLabel,
+  IonLoading,
+  IonRouterOutlet,
+  IonTabBar,
+  IonTabButton,
+  IonTabs,
+} from '@ionic/react';
+import React, { Suspense, lazy } from 'react';
+import { Redirect, Route } from 'react-router-dom';
+import { home, searchOutline, walkOutline } from 'ionicons/icons';
+
+import Context from "./services/appContext";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { IonReactHashRouter } from '@ionic/react-router';
+import VConsole from 'vconsole';
+import appReducer from "./services/appReducer";
+import { initApp } from "./services/walkActions";
+import { initialState } from "./types/app";
 import retry from './utils/retry'
+import useAsyncEffect from "use-async-effect";
 
 // code-splitting 
 const Home = lazy(() => retry(() => import('./pages/Home')));
@@ -52,7 +47,7 @@ const NewSoundwalk = lazy(() => retry(() => import('./pages/NewSoundwalk')))
 const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace')))
 
 // Turn on for mobile testing
-const mobileTest = false;
+const mobileTest = true;
 
 interface IProps {
   children: React.ReactNode;

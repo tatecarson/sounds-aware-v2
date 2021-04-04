@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
 import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
-import useGeolocation from '@rooks/use-geolocation';
-import NearbySoundwalks from '../components/NearbySoundwalks';
+import React, { useEffect } from 'react';
+
 import AllSoundwalks from '../components/AllSoundwalks';
+import NearbySoundwalks from '../components/NearbySoundwalks';
 import { showTabs } from '../utils/tabs';
+import useGeolocation from '@rooks/use-geolocation';
 
 const Discover: React.FC = () => {
   useEffect(() => showTabs())
@@ -26,7 +27,6 @@ const Discover: React.FC = () => {
         {/* Nearby */}
         <NearbySoundwalks name={'hi'} location={location} />
         {/* BrowseAll */}
-        {/* TODO: do me next--show ones that are close and list all below */}
         <AllSoundwalks name={'placeholder'} location={location}></AllSoundwalks>
       </IonContent>
     </IonPage>

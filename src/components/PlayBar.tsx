@@ -1,16 +1,20 @@
-import React, { useState } from 'react';
-import { IonIcon, IonRange, IonFooter, IonToolbar, IonItem, IonButton } from "@ionic/react"
-import { playCircleOutline, stopCircleOutline } from 'ionicons/icons';
-
 import './PlayBar.css'
 
-const PlayBar: React.FC<any> = ({playValue, rangeValue, setPlayValue, setRangeValue}) => {
+import { IonButton, IonFooter, IonIcon, IonItem, IonRange, IonToolbar } from "@ionic/react"
+import React, { useState } from 'react';
+import { playCircleOutline, stopCircleOutline } from 'ionicons/icons';
+
+const PlayBar: React.FC<any> = ({stop, start, rangeValue, setRangeValue}) => {
   let playButton;
+  // Playbar state 
+  const [playValue, setPlayValue] = useState(true);
 
   if (playValue) {
     playButton = <IonIcon icon={playCircleOutline} slot="icon-only"></IonIcon>
+    stop()
   } else {
     playButton = <IonIcon icon={stopCircleOutline} slot="icon-only"></IonIcon>
+    start()
   }
 
   return (
