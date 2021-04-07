@@ -1,13 +1,12 @@
-// All Soundwalks 
+// All Soundwalks
 
 import React, { useEffect, useState } from 'react';
-import { getDistance } from 'geolib';
-import LazyLoad from 'react-lazyload';
 
-import appContext from "../services/appContext";
-import MapDetails from './MapDetails'
 import { ILocation } from '../types/app';
-
+import LazyLoad from 'react-lazyload';
+import MapDetails from './MapDetails'
+import appContext from "../services/appContext";
+import { getDistance } from 'geolib';
 
 interface NearbySoundwalksProps {
     name: string;
@@ -31,7 +30,8 @@ const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
     const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
 
     if (locationState) {
-        otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
+        // showing even ones youmade because it didn't work
+        soundwalks.map(soundwalks => soundwalks.message.mapCenter)
             .forEach((mapCenter, index: number) => {
                 const distance = getDistance({ latitude: locationState.lat, longitude: locationState.lng }, { latitude: mapCenter![0], longitude: mapCenter![1] })
 
@@ -53,7 +53,7 @@ const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
             <div className="ion-padding">
                 <h2>Browse All</h2>
                 {maps}
-            // TODO: show more when scrolling bellow viewport
+            {/* // TODO: show more when scrolling bellow viewport */}
 
             </div>
         </>

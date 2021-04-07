@@ -1,9 +1,17 @@
-import Box from "3box";
-import { AppContext, ConfigFile, AppState, SoundwalkName, Stop } from '../types/app'
 import {
-    SET_CONFIG, ADD_SOUNDWALK, GET_SOUNDWALKS, GET_ALL_STOPS, PICK_SOUNDWALK,
-    DELETE_SOUNDWALK, ADD_SOUNDWALK_THREAD, REMOVE_SOUNDWALK_STOP, SET_GEOLOCATION
+    ADD_SOUNDWALK,
+    ADD_SOUNDWALK_THREAD,
+    DELETE_SOUNDWALK,
+    GET_ALL_STOPS,
+    GET_SOUNDWALKS,
+    PICK_SOUNDWALK,
+    REMOVE_SOUNDWALK_STOP,
+    SET_CONFIG,
+    SET_GEOLOCATION
 } from '../types/actions'
+import { AppContext, AppState, ConfigFile, SoundwalkName, Stop } from '../types/app'
+
+import Box from "3box";
 
 export const initApp = ({ state, dispatch }: AppContext) => async () => {
     const boxPromise = Box.create();
@@ -137,14 +145,20 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 
 // Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
-    const { space, soundwalks } = state;
+    const { space, soundwalks, spaceName, adminWallet } = state;
 
     const pickedAddress = soundwalks.filter(item => item.message.name === soundwalkName).map(sw => sw.message.address)[0]
+    console.log("🚀 ~ file: walkActions.tsx ~ line 143 ~ selectSoundwalk ~ pickedAddress", pickedAddress)
 
     if (pickedAddress) {
         const selectedSoundwalkThread = await space.joinThreadByAddress(pickedAddress)
-        const stops = await selectedSoundwalkThread.getPosts();
+        
+        console.log("🚀 ~ file: walkActions.tsx ~ line 147 ~ selectSoundwalk ~ selectedSoundwalkThread", selectedSoundwalkThread)
+        // const stops = await selectedSoundwalkThread.getPosts();
+        const stops = await Box.getThreadByAddress(pickedAddress)
+        console.log("🚀 ~ file: walkActions.tsx ~ line 149 ~ selectSoundwalk ~ stops", stops)
 
+     
         // add to the users state to get back later
         await space.public.set("selectedSoundwalk", soundwalkName)
 

@@ -1,17 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import SwiperCore, { Scrollbar } from 'swiper';
-import { Swiper, SwiperSlide } from 'swiper/react';
-
-import { getDistance } from 'geolib';
-
-import appContext from "../services/appContext";
-import MapDetails from './MapDetails';
 import './NearbySoundwalks.css'
-
 // Import Swiper styles
 import 'swiper/swiper.scss';
 import 'swiper/components/scrollbar/scrollbar.scss';
+
+import React, { useEffect, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import SwiperCore, { Scrollbar } from 'swiper';
+
 import { ILocation } from '../types/app';
+import MapDetails from './MapDetails';
+import appContext from "../services/appContext";
+import { getDistance } from 'geolib';
 
 // install Swiper components
 SwiperCore.use([Scrollbar]);
@@ -36,9 +35,11 @@ const NearbySoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) =
     }, [location])
 
     const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
+    console.log("🚀 ~ file: NearbySoundwalks.tsx ~ line 39 ~ otherUsersWalks", otherUsersWalks)
 
     if (locationState) {
-        otherUsersWalks.map(soundwalks => soundwalks.message.mapCenter)
+        // showing even ones youmade because it didn't work
+        soundwalks.map(soundwalks => soundwalks.message.mapCenter)
             .forEach((mapCenter, index: number) => {
                 const distance = getDistance({ latitude: locationState.lat, longitude: locationState.lng }, { latitude: mapCenter![0], longitude: mapCenter![1] })
 

@@ -36,7 +36,7 @@ const Create: React.FC = () => {
   const [deletedSoundwalk, setDeletedSoundwalk] = useState(false);
   const [locationState, setLocationState] = useState(null);
 
-  const location = useGeolocation()
+  const location:any = useGeolocation()
 
   const { soundwalks, user: { selectedSoundwalk, selectedSoundwalkThread: { stops } } } = state;
 
@@ -46,6 +46,13 @@ const Create: React.FC = () => {
     setShowMySoundwalks(true);
     setShowStoppingPlace(false);
   }
+
+  useEffect(() => {
+    //  set before the user has clicked the location button
+    if (location) {
+      setLocationState(location)
+    }
+  }, [location])
 
   const handleDeleteSoundwalk = async () => {
     try {

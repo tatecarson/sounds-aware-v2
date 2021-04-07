@@ -1,6 +1,6 @@
 import './Play.css';
 
-import { Filter, Freeverb, Listener, Loop, NoiseSynth, Panner3D, PitchShift, Player, Sampler, Transport, now, start } from "tone";
+import { Context, Destination, Filter, Freeverb, Listener, Loop, NoiseSynth, Panner3D, PitchShift, Player, Sampler, Transport, getContext, setContext, start } from "tone";
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -153,12 +153,11 @@ const Play: React.FC = () => {
         Listener.positionX.value = -2000
       }
     }
-
-    console.log("Listener: ",  Listener.positionZ.value)
-
   }, [locationState])
 
   useEffect(() => {
+
+    // NOTE: still feeds back with this setting 
     panner.current = new Panner3D({
       panningModel: "HRTF",
       distanceModel: "linear",
@@ -170,13 +169,14 @@ const Play: React.FC = () => {
       coneOuterGain: 0.4,
     }).toDestination();
 
-    // Listener.positionX.value = -20000
+    Listener.positionX.value = -20000
 
-    reverb.current = new Freeverb({
-      roomSize: 0.7,
-      dampening: 4300,
-      wet: 0.5,
-    }).connect(panner.current);
+    // reverb.current = new Freeverb({
+    //   roomSize: 0.7,
+    //   dampening: 4300,
+    //   wet: 0.5,
+    // }).toDestination()
+    // .connect(panner.current);
 
     let urls = {
       A4: "sus_A4_r01_main.wav",
@@ -203,14 +203,15 @@ const Play: React.FC = () => {
       urls,
       baseUrl: "../assets/hand-chimes/",
       // onload: () => setLoaded(true),
-    }).connect(reverb.current);
+    }).connect(panner.current)
+    // .connect(reverb.current);
 
     sampler.current.attack = 0.5;
     sampler2.current = new Sampler({
       urls,
       baseUrl: "../assets/hand-chimes/",
       onload: () => console.log("buffers 2 loaded!"),
-    }).connect(reverb.current);
+    }).connect(panner.current)
     sampler2.current.attack = 0.5;
 
     highpass.current = new Filter(1800, 'highpass')
@@ -219,13 +220,13 @@ const Play: React.FC = () => {
     highpass2.current = new Filter(1800, 'highpass')
     lowpass2.current = new Filter(500, "lowpass")
 
-    bandpass.current = new Filter()
-    bandpass.current.set({
-      cutoff: 2000,
-      type: "peaking",
-      gain: 25,
-      Q: 21
-    })
+    // bandpass.current = new Filter()
+    // bandpass.current.set({
+    //   cutoff: 2000,
+    //   type: "peaking",
+    //   gain: 25,
+    //   Q: 21
+    // })
     pitchShift.current = new PitchShift({
       "pitch": 5,
       "windowSize": 0.04,
@@ -246,20 +247,22 @@ const Play: React.FC = () => {
         "sustain": 0.5,
         "release": 3
       }
-    }).chain(pitchShift.current, lowpass.current, highpass.current, reverb.current)
+    }).chain( pitchShift.current, lowpass.current, highpass.current, panner.current )
+ 
 
-    wind.current.chain(pitchShift.current, lowpass2.current, highpass2.current, reverb.current)
+    wind.current.chain(pitchShift.current, lowpass2.current, highpass2.current, panner.current)
 
     highpass2.current.gain.value = -10
 
     // source - https://freesound.org/people/le_abbaye_Noirlac/sounds/129428/
-    leavesRuslting.current = new Player("../assets/rustlingLeaves.mp3").connect(reverb.current)
+    leavesRuslting.current = new Player("../assets/rustlingLeaves.mp3").connect(panner.current)
     leavesRuslting.current.autostart = true;
     leavesRuslting.current.volume.value = -60;
 
     // source - "Ambience, Seaside Waves, Close, A.wav" by InspectorJ (www.jshaw.co.uk) of Freesound.org
     // https://freesound.org/people/InspectorJ/sounds/400632/
-    waves.current = new Player("../assets/waves.mp3").connect(reverb.current)
+    waves.current = new Player("../assets/waves.mp3").connect(panner.current)
+    // testing with this off to see if its the problem
     waves.current.autostart = true;
     waves.current.volume.value = -60;
 
@@ -293,8 +296,6 @@ const Play: React.FC = () => {
         console.log('wind trigger attack 1')
         windTriggered = true;
       }
-
-
 
       // Trigger the wind attack when the interval is fast but only once until the next release
       if (event1.current.interval < 3) {
