@@ -45,6 +45,8 @@ const Create = lazy(() => retry(() => import('./pages/Create')))
 const Play = lazy(() => retry(() => import('./pages/Play')))
 const NewSoundwalk = lazy(() => retry(() => import('./pages/NewSoundwalk')))
 const NewStoppingPlace = lazy(() => retry(() => import('./pages/NewStoppingPlace')))
+const Tutorial = lazy(() => retry(() => import('./pages/Tutorial')))
+
 
 // Turn on for mobile testing
 const mobileTest = false;
@@ -100,6 +102,7 @@ const App: React.FC = () => {
                               <Route path="/play" component={Play} exact={true} />
                               <Route path="/new-stopping-place" component={NewStoppingPlace} exact={true} />
                               <Route path="/new-soundwalk" component={NewSoundwalk} exact={true} />
+                              <Route path="/tutorial" component={Tutorial} exact={true} />
                             </>
                           ) : <Redirect exact to="/home" />
                         }

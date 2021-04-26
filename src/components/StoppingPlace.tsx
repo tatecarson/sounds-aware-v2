@@ -1,13 +1,15 @@
-import React from 'react';
-import { useLocation } from 'react-router-dom'
-import { IonHeader, IonToolbar, IonButtons, IonButton, IonTitle, IonContent } from '@ionic/react';
-import { IonIcon } from '@ionic/react'
-import { trashOutline } from 'ionicons/icons'
-import appContext from "../services/appContext";
-
 import './StoppingPlace.css'
-import { removeSurvey } from '../services/walkActions';
+
+import { IonButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/react';
+
+import { IonIcon } from '@ionic/react'
+import Nexus from "nexusui";
+import React from 'react';
 import { Stop } from '../types/app';
+import appContext from "../services/appContext";
+import { removeSurvey } from '../services/walkActions';
+import { trashOutline } from 'ionicons/icons'
+import { useLocation } from 'react-router-dom'
 
 interface OwnProps {
   onDismissModal: () => void;
@@ -36,6 +38,10 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
   }
 
   const stopName = stop?.message?.name
+
+  const surveyResults = Object.values(stop.message).filter(values => parseFloat(values))
+
+
   return (
     <>
       <IonHeader translucent={true}>
@@ -62,9 +68,7 @@ const StoppingPlace: React.FC<SessionListFilterProps> = ({ onDismissModal, stop 
           {onHome && <h2>{stopName}</h2>}
         </div>
         {stop && <div className="ion-padding location-detail">
-          <p>original recording</p>
-          <audio src={stop.message.Record} controls></audio>
-          <p>Restoration score: 0.8</p>
+          <p>Restoration score: {Nexus.average(surveyResults)}</p>
           <p>By: {stop.author}</p>
         </div>}
       </IonContent>

@@ -1,12 +1,17 @@
+import './Home.css';
+import "./Tutorial.scss"
+
+import { IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonLoading, IonPage, IonTitle, IonToolbar, useIonModal } from '@ionic/react';
 import React, { useState } from 'react';
-import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle, IonLoading } from '@ionic/react';
+import { getAllStops, getSoundwalks, selectSoundwalk } from "../services/walkActions";
+
 import Map from '../components/Map'
+import Tutorial from "./Tutorial"
+import { WALLET_TYPE } from "../types/app";
+import appContext from "../services/appContext";
+import { helpCircleOutline } from 'ionicons/icons'
 import { login } from "../services/userActions";
 import useAsyncEffect from "use-async-effect";
-import './Home.css';
-import appContext from "../services/appContext";
-import { WALLET_TYPE } from "../types/app";
-import { selectSoundwalk, getSoundwalks, getAllStops } from "../services/walkActions";
 import useGeolocation from '@rooks/use-geolocation';
 
 const Home: React.FC = () => {
@@ -50,14 +55,31 @@ const Home: React.FC = () => {
     }
   }, [gotSoundwalk])
 
+  const handleDismiss = () => {
+    dismiss();
+  };
+
+  const [present, dismiss] = useIonModal(Tutorial, {
+    onDismiss: handleDismiss,
+  });
+
   return (
     <IonPage>
-      <IonContent>
         <IonHeader>
           <IonToolbar>
             <IonTitle>{state.user.walletAddress}</IonTitle>
           </IonToolbar>
         </IonHeader>
+      <IonContent>
+
+        <IonFab vertical="top" horizontal="end" slot="fixed" edge>
+          <IonFabButton onClick={() => {
+            present({
+              cssClass: 'modal-class',
+            });
+          }}><IonIcon icon={helpCircleOutline} /></IonFabButton>
+        </IonFab>
+
         {loading ? (
           <IonLoading
             cssClass='my-custom-class'
