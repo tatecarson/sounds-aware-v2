@@ -1,8 +1,9 @@
-import { LOG_IN, LOG_OUT, UPDATE_AUTH } from "../types/actions";
-import { WALLET_TYPE } from "../types/app"
 import { AppContext, User } from "../types/app";
+import { LOG_IN, LOG_OUT, UPDATE_AUTH } from "../types/actions";
+
 import Box from "3box";
 import Portis from '@portis/web3';
+import { WALLET_TYPE } from "../types/app"
 import Web3 from 'web3';
 
 export const login = ({ state, dispatch }: AppContext) => async (

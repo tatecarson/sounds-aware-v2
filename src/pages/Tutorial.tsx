@@ -1,16 +1,14 @@
 import './Tutorial.scss';
 
 import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonPage, IonSlide, IonSlides, IonToolbar } from '@ionic/react';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-import { RouteComponentProps } from 'react-router';
 import { arrowForward } from 'ionicons/icons';
 
 const Tutorial: React.FC<{onDismiss: () => void}> = ({onDismiss}) => {
-  const [showSkip, setShowSkip] = useState(true);
+
+
   const slideRef = useRef<HTMLIonSlidesElement>(null);
-
-
 
 
   return (
@@ -18,13 +16,14 @@ const Tutorial: React.FC<{onDismiss: () => void}> = ({onDismiss}) => {
       <IonHeader no-border>
         <IonToolbar>
           <IonButtons slot="end">
-           <IonButton color='primary' onClick={() => onDismiss()}>Close</IonButton>
+            
+           <IonButton  color='primary' onClick={() => onDismiss()}>Close</IonButton>
           </IonButtons>
         </IonToolbar>
       </IonHeader>
       <IonContent fullscreen>
 
-        <IonSlides ref={slideRef} pager={false}>
+        <IonSlides ref={slideRef} pager={true}>
           <IonSlide>
             {/* <img src="assets/img/ica-slidebox-img-1.png" alt="" className="slide-image" /> */}
             <h2 className="slide-title">

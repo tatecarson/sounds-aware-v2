@@ -65,11 +65,11 @@ const Home: React.FC = () => {
 
   return (
     <IonPage>
-        <IonHeader>
-          <IonToolbar>
-            <IonTitle>{state.user.walletAddress}</IonTitle>
-          </IonToolbar>
-        </IonHeader>
+      <IonHeader>
+        <IonToolbar>
+          <IonTitle>{state.user.walletAddress}</IonTitle>
+        </IonToolbar>
+      </IonHeader>
       <IonContent>
 
         <IonFab vertical="top" horizontal="end" slot="fixed" edge>
@@ -84,8 +84,8 @@ const Home: React.FC = () => {
           <IonLoading
             cssClass='my-custom-class'
             isOpen={loading}
-            // onDidDismiss={() => setLoading(false)}
-            message={'Please wait...'}
+            // onDidDismiss={() => present()}
+            message={'Please wait while we download your data.'}
           />
         ) :
           (<Map height="100%" location={location}></Map>)

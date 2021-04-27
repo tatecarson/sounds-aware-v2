@@ -1,7 +1,7 @@
 import './Play.css';
 
-import { Context, Destination, Filter, Freeverb, Listener, Loop, NoiseSynth, Panner3D, PitchShift, Player, Sampler, Transport, getContext, setContext, start } from "tone";
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { Filter, Listener, Loop, NoiseSynth, Panner3D, PitchShift, Player, Sampler, Transport, start } from "tone";
+import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIonViewDidEnter, useIonViewDidLeave, useIonViewWillEnter, useIonViewWillLeave } from '@ionic/react';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   chords,
@@ -406,6 +406,7 @@ const Play: React.FC = () => {
       Transport.stop();
     }
   }
+
 
   return (
     <IonPage>

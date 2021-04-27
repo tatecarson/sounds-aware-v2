@@ -1,8 +1,8 @@
 import './Map.css';
 
-import { ANCHOR, Drawer } from "baseui/drawer";
+import { IonModal, useIonAlert } from '@ionic/react';
 import { MapProps, Stop, initialStopsState } from '../types/app'
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ReactMapboxGl, { Feature, Layer } from 'react-mapbox-gl';
 
 import { GeolocateControl } from "mapbox-gl";
@@ -55,19 +55,27 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState<Stop>(initialStopsState)
     const [zoom, setZoom] = useState(12)
-    // const [locationState, setLocationState] = useState(location);
+    const [ watchState, setWatchState ] = useState<Boolean>(false) 
     const isMountedRef = useIsMounted();
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
-    // useEffect(() => {
-    //     if (stops.length > 0 && isMountedRef.current) {
-    //         setLocationState({ lng: stops[0].message.location.lng, lat: stops[0].message.location.lat })
-    //     } else if (location) {
-    //         setLocationState({ lat: location.lat, lng: location.lng })
-    //     }
-    // }, [stops, location, isMountedRef])
+    const [present] = useIonAlert();
 
     const route = stops && stops.map((stop: Stop) => [stop.message.location.lng, stop.message.location.lat])
+    
+    useEffect(() => {
+        if(!watchState) {
+            present({
+                cssClass: 'my-css',
+                header: 'Enable Location Sharing',
+                message: 'Please share your location by clicking the button in the top left corner.',
+                buttons: [
+                  { text: 'Ok', handler: (d) => console.log('ok pressed') },
+                ],
+                onDidDismiss: (e) => console.log('did dismiss'),
+              })
+        }
+    }, [watchState])
 
     const onClickMarker = () => {
         setShowModal(true);
@@ -86,8 +94,8 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
 
     return (
         <>
-          {
-              locationState &&  <Map
+            {
+                locationState && <Map
                     // eslint-disable-next-line
                     style="mapbox://styles/mapbox/streets-v8"
                     zoom={[zoom]}
@@ -98,11 +106,19 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
                     onStyleLoad={(map) => {
                         map.resize()
                         map.addControl(geolocation, 'top-left')
-                        // TODO: add Listener position changes here 
-                        geolocation.on('geolocate', (event:any) => {
+                         
+                        // @ts-ignore
+                        if(!geolocation._watchState) {
+                            setWatchState(true)
+                        }
+                     
+                        geolocation.on('geolocate', (event: any) => {
                             let { longitude, latitude } = event.coords
 
                             setLocationState({ lat: latitude, lng: longitude })
+                            // @ts-ignore
+                        console.log(geolocation._watchState)
+                     
 
                         })
                     }}
@@ -128,14 +144,11 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
                     }
                 </Map>
             }
-            <Drawer
-                isOpen={showModal}
-                autoFocus
-                onClose={() => setShowModal(false)}
-                anchor={ANCHOR.bottom}
-            >
+
+            <IonModal isOpen={showModal} cssClass='my-custom-class'>
                 {renderDrawerContent(pressStop)}
-            </Drawer>
+            </IonModal>
+
         </>
     );
 };

@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
-import { Drawer, ANCHOR } from "baseui/drawer";
-import ReactMapboxGl, { Layer, Feature } from 'react-mapbox-gl';
-import appContext from "../services/appContext";
 import './Map.css';
+
+import { ILocation, Stop, initialStopsState } from '../types/app';
+import React, { useState } from 'react';
+import ReactMapboxGl, { Feature, Layer } from 'react-mapbox-gl';
+
+import { IonModal } from '@ionic/react';
 import StoppingPlace from '../components/StoppingPlace'
-import { ILocation, initialStopsState, Stop } from '../types/app';
+import appContext from "../services/appContext";
 
 interface MapProps {
     height: string;
@@ -50,17 +52,13 @@ const Map: React.FC<MapProps> = ({ height, location }) => {
                         </Layer>
                     }
                 </MapDisplay>}
-            <Drawer
-                isOpen={showModal}
-                autoFocus
-                onClose={() => setShowModal(false)}
-                anchor={ANCHOR.bottom}
-            >
+
+            <IonModal isOpen={showModal} cssClass='my-custom-class'>
                 <StoppingPlace stop={pressStop}
                     onDismissModal={() => setShowModal(false)}
 
                 />
-            </Drawer>
+            </IonModal>
         </>
     );
 

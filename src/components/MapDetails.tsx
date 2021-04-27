@@ -1,14 +1,14 @@
-// map thumbnail plus username of soundwalk creator 
-
-import React, { SyntheticEvent } from 'react';
-import { useHistory } from "react-router-dom";
-import appContext from "../services/appContext";
-import { selectSoundwalk } from '../services/walkActions'
+// map thumbnail plus username of soundwalk creator
 
 import { IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle } from '@ionic/react'
-import Username from './Username'
-import clamp from '../utils/math';
 import { MapCenter, SelectedSoundwalk } from '../types/app';
+import React, { SyntheticEvent } from 'react';
+
+import Username from './Username'
+import appContext from "../services/appContext";
+import clamp from '../utils/math';
+import { selectSoundwalk } from '../services/walkActions'
+import { useHistory } from "react-router-dom";
 
 interface ContainerProps {
     zoom: number;
@@ -26,7 +26,7 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
     const lat = mapCenter[1] < -85 ? clamp(mapCenter[1], -90, 90) : 30
 
 
-    const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${lng},${lat},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
+    const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${mapCenter[1]},${mapCenter[0]},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
 
 
     const handleSelectSoundwalk = async (soundwalkName: SelectedSoundwalk) => {
@@ -53,12 +53,11 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
                     history.push('/play')
                 })
             }}>
-                {/* TODO: lazy load these images.. this is too slow */}
-                {/* https://www.npmjs.com/package/react-lazyload */}
+           
                 <img src={mapURL} alt="this is a map" onError={addDefaultSrc} />
                 <IonCardHeader>
                     <IonCardTitle>{name}</IonCardTitle>
-                    <IonCardSubtitle>Card Subtitle</IonCardSubtitle>
+                    {/* <IonCardSubtitle>Card Subtitle</IonCardSubtitle> */}
                 </IonCardHeader>
                 <IonCardContent>
                     <Username name={username} details="@Brie"></Username>
