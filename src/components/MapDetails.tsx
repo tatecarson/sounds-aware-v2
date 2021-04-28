@@ -20,7 +20,8 @@ const MapDetails: React.FC<ContainerProps> = ({ zoom, mapCenter, username, name 
     const { state, dispatch } = React.useContext(appContext);
     const history = useHistory();
 
-    const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${mapCenter[1]},${mapCenter[0]},${zoom},0/300x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
+    // 350 w to fill up card on wider devices
+    const mapURL = `https://api.mapbox.com/styles/v1/mapbox/streets-v8/static/${mapCenter[1]},${mapCenter[0]},${zoom},0/350x200?access_token=pk.eyJ1IjoidGFjYXJzb24iLCJhIjoiY2tlcmZ2NzlnM2V2aDJzbzdpbzVuOTAyOSJ9.K2Qa_skDVKi93fDCQ93zUg`
 
 
     const handleSelectSoundwalk = async (soundwalkName: SelectedSoundwalk) => {

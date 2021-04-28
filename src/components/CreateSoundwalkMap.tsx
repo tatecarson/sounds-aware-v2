@@ -51,12 +51,13 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
                 header: 'Enable Location Sharing',
                 message: 'Please share your location by clicking the button in the top left corner.',
                 buttons: [
-                  { text: 'Ok', handler: (d) => console.log('ok pressed') },
+                    { text: 'Ok', handler: (d) => console.log('ok pressed') },
                 ],
                 onDidDismiss: (e) => console.log('did dismiss'),
-              })
+            })
         }
-    }, [watchState, present])
+        // eslint-disable-next-line
+    }, [watchState ])
 
     const onClickMarker = () => {
         setShowModal(true);
