@@ -1,17 +1,17 @@
-import React from 'react';
-import { useHistory } from "react-router-dom";
-import { IonContent, IonPage, IonHeader, IonToolbar, IonTitle } from '@ionic/react';
-import useGeolocation from '@rooks/use-geolocation'
-import appContext from "../services/appContext";
-import * as Survey from "survey-react";
 import "survey-react/survey.css";
-import { init as customWidget } from '../utils/microphone';
-import { json } from "../data/survey_json";
+
+import * as Survey from "survey-react";
+
+import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+
+import React from 'react';
 import { addSurvey } from '../services/walkActions';
+import appContext from "../services/appContext";
+import { json } from "../data/survey_json";
+import useGeolocation from '@rooks/use-geolocation'
+import { useHistory } from "react-router-dom";
 
 Survey.StylesManager.applyTheme("stone");
-
-customWidget(Survey)
 
 const NewStoppingPlace: React.FC = () => {
     const { state, dispatch } = React.useContext(appContext);
