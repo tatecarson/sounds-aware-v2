@@ -145,7 +145,7 @@ export const removeSoundwalk = ({ state, dispatch }: AppContext) => async (sound
 
 // Selects soundwalk from create and discover page 
 export const selectSoundwalk = ({ state, dispatch }: AppContext) => async (soundwalkName: string) => {
-    const { space, soundwalks, spaceName, adminWallet } = state;
+    const { space, soundwalks } = state;
 
     const pickedAddress = soundwalks.filter(item => item.message.name === soundwalkName).map(sw => sw.message.address)[0]
     console.log("🚀 ~ file: walkActions.tsx ~ line 143 ~ selectSoundwalk ~ pickedAddress", pickedAddress)

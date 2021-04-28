@@ -2,7 +2,7 @@ import './Map.css';
 
 import { IonModal, useIonAlert } from '@ionic/react';
 import { MapProps, Stop, initialStopsState } from '../types/app'
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactMapboxGl, { Feature, Layer } from 'react-mapbox-gl';
 
 import { GeolocateControl } from "mapbox-gl";
@@ -32,31 +32,12 @@ const linePaint = {
     'line-width': 12
 }
 
-const POSITION_CIRCLE_PAINT = {
-    'circle-stroke-width': 4,
-    'circle-radius': 10,
-    'circle-blur': 0.15,
-    'circle-color': '#3770C6',
-    'circle-stroke-color': 'white'
-};
-
-const useIsMounted = () => {
-    const isMounted = React.useRef(false);
-    React.useEffect(() => {
-        isMounted.current = true;
-        return () => {
-            isMounted.current = false;
-        };
-    }, []);
-    return isMounted;
-};
-
 const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationState, setLocationState, showModal, setShowModal, showMySoundwalks, setShowMySoundwalks, showStoppingPlace, setShowStoppingPlace }) => {
     const { state } = React.useContext(appContext);
     const [pressStop, setPressStop] = useState<Stop>(initialStopsState)
     const [zoom, setZoom] = useState(12)
     const [ watchState, setWatchState ] = useState<Boolean>(false) 
-    const isMountedRef = useIsMounted();
+
     const { user: { selectedSoundwalkThread: { stops } } } = state
 
     const [present] = useIonAlert();
@@ -75,7 +56,7 @@ const CreateSoundwalkMap: React.FC<MapProps> = ({ height, location, locationStat
                 onDidDismiss: (e) => console.log('did dismiss'),
               })
         }
-    }, [watchState])
+    }, [watchState, present])
 
     const onClickMarker = () => {
         setShowModal(true);

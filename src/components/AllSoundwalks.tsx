@@ -15,7 +15,7 @@ interface NearbySoundwalksProps {
 
 const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
     const { state } = React.useContext(appContext);
-    const { soundwalks, user: { did3 } } = state;
+    const { soundwalks } = state;
     const [locationState, setLocationState] = useState(location);
 
 
@@ -27,7 +27,7 @@ const AllSoundwalks: React.FC<NearbySoundwalksProps> = ({ name, location }) => {
         }
     }, [location])
 
-    const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
+    // const otherUsersWalks = soundwalks.filter(soundwalk => soundwalk.author !== did3)
 
     if (locationState) {
         // showing even ones youmade because it didn't work

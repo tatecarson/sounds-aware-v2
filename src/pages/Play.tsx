@@ -1,7 +1,7 @@
 import './Play.css';
 
 import { Filter, Listener, Loop, NoiseSynth, Panner3D, PitchShift, Player, Sampler, Transport, start } from "tone";
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIonViewDidEnter, useIonViewDidLeave, useIonViewWillEnter, useIonViewWillLeave } from '@ionic/react';
+import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   chords,
@@ -45,13 +45,11 @@ const Play: React.FC = () => {
   const wind: any = useRef(null);
   const event1: any = useRef(null)
   const event2: any = useRef(null)
-  const reverb: any = useRef(null)
   const panner: any = useRef(null)
   const highpass: any = useRef(null)
   const lowpass: any = useRef(null)
   const highpass2: any = useRef(null)
   const lowpass2: any = useRef(null)
-  const bandpass: any = useRef(null)
   const pitchShift: any = useRef(null)
 
   const { user: { selectedSoundwalk } } = state
@@ -153,7 +151,7 @@ const Play: React.FC = () => {
         Listener.positionX.value = -2000
       }
     }
-  }, [locationState])
+  }, [locationState, Util, stops])
 
   useEffect(() => {
 
@@ -170,13 +168,6 @@ const Play: React.FC = () => {
     }).toDestination();
 
     Listener.positionX.value = -20000
-
-    // reverb.current = new Freeverb({
-    //   roomSize: 0.7,
-    //   dampening: 4300,
-    //   wet: 0.5,
-    // }).toDestination()
-    // .connect(panner.current);
 
     let urls = {
       A4: "sus_A4_r01_main.wav",
@@ -202,9 +193,7 @@ const Play: React.FC = () => {
     sampler.current = new Sampler({
       urls,
       baseUrl: "../assets/hand-chimes/",
-      // onload: () => setLoaded(true),
     }).connect(panner.current)
-    // .connect(reverb.current);
 
     sampler.current.attack = 0.5;
     sampler2.current = new Sampler({
@@ -220,13 +209,6 @@ const Play: React.FC = () => {
     highpass2.current = new Filter(1800, 'highpass')
     lowpass2.current = new Filter(500, "lowpass")
 
-    // bandpass.current = new Filter()
-    // bandpass.current.set({
-    //   cutoff: 2000,
-    //   type: "peaking",
-    //   gain: 25,
-    //   Q: 21
-    // })
     pitchShift.current = new PitchShift({
       "pitch": 5,
       "windowSize": 0.04,
@@ -382,7 +364,7 @@ const Play: React.FC = () => {
 
     event1.current.humanize = true;
     event2.current.humanize = true;
-  }, [chord, average, rustleAverage, wavesAverage])
+  }, [chord, average, rustleAverage, wavesAverage ])
 
   // TODO: add bit that makes it start on mobile 
   const startTransport = async () => {

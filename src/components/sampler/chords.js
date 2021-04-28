@@ -1,15 +1,12 @@
 import Nexus from "nexusui";
 import Srl from "total-serialism";
-
 import { plot } from "../../utils/music";
 
 const Gen = Srl.Generative;
 const Mod = Srl.Transform;
-const TL = Srl.Translate;
 const Util = Srl.Utility;
 const Algo = Srl.Algorithmic;
 const Stat = Srl.Statistic;
-const Rand = Srl.Stochastic;
 
 // let notes = Gen.spreadInclusive(9, 38, 50);
 // Messing with this gets really different results.

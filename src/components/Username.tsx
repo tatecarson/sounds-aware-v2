@@ -1,5 +1,6 @@
-import { IonAvatar, IonItem, IonLabel } from '@ionic/react'
-import React, { useEffect } from 'react';
+import { IonItem, IonLabel } from '@ionic/react'
+
+import React from 'react';
 
 interface ContainerProps {
     name: string;

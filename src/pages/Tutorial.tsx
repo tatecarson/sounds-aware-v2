@@ -1,7 +1,7 @@
 import './Tutorial.scss';
 
 import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonPage, IonSlide, IonSlides, IonToolbar } from '@ionic/react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 import { arrowForward } from 'ionicons/icons';
 

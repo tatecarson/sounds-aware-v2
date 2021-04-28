@@ -1,6 +1,6 @@
 import './PlayBar.css'
 
-import { IonButton, IonFooter, IonIcon, IonItem, IonToolbar, useIonViewDidEnter, useIonViewWillEnter } from "@ionic/react"
+import { IonButton, IonFooter, IonIcon, IonItem, IonToolbar, useIonViewDidEnter } from "@ionic/react"
 import React, { useState } from 'react';
 import { playCircleOutline, stopCircleOutline } from 'ionicons/icons';
 
